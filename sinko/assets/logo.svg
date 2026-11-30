@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 76" role="img" aria-label="Sinkó Csaba kőfaragó és műkőkészítő">
+  <path d="M9 68V28a23 23 0 0 1 46 0v40z" fill="#3f5247"/>
+  <path d="M14.5 64V28.5a17.5 17.5 0 0 1 35 0V64" fill="none" stroke="#b08d4f" stroke-width="1.4"/>
+  <path d="M40.5 25.5c-2.2-3.4-5.4-5-8.9-5-4.8 0-8.3 2.9-8.3 7.2 0 9.4 17.6 7 17.6 17.6 0 5.2-4.1 8.6-9.4 8.6-4.1 0-7.4-1.9-9.4-5.4" fill="none" stroke="#f3efe6" stroke-width="4.6" stroke-linecap="square"/>
+  <rect x="3" y="68" width="58" height="7" fill="#b08d4f"/>
+  <rect x="3" y="68" width="58" height="1.6" fill="#8a6c38"/>
+  <text x="74" y="43" font-family="'Arial Narrow', Archivo, Arial, sans-serif" font-stretch="condensed" font-weight="700" font-size="30" letter-spacing="1.5" fill="#1f2527">SINKÓ CSABA</text>
+  <rect x="75" y="53" width="18" height="2" fill="#b08d4f"/>
+  <text x="99" y="58" font-family="Arial, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#566060">KŐFARAGÓ · MŰKŐKÉSZÍTŐ</text>
+</svg>
