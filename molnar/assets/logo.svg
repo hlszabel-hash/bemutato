@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" role="img" aria-label="Molnár Kőfaragó, Keszthely, 1951">
+  <path d="M14 70V26c0-9 7-16 16-16s16 7 16 16v44z" fill="#262d2b"/>
+  <path d="M22 70V28c0-5 3.6-9 8-9s8 4 8 9v42" fill="none" stroke="#9a7b4f" stroke-width="1.5"/>
+  <rect x="8" y="70" width="44" height="6" fill="#262d2b"/>
+  <text x="64" y="44" font-family="Georgia, 'Times New Roman', serif" font-size="27" letter-spacing="3" fill="#1f2826">MOLNÁR</text>
+  <text x="65" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="3.2" fill="#59625d">KŐFARAGÓ · KESZTHELY · 1951</text>
+</svg>
