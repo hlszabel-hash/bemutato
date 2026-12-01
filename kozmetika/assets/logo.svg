@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Belvárosi Kozmetika">
+  <path d="M8 62V30a24 24 0 0 1 48 0v32z" fill="#4A1F2E"/>
+  <path d="M13 58V30.5a19 19 0 0 1 38 0V58" fill="none" stroke="#C9A57A" stroke-width="1.2"/>
+  <text x="32" y="47" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic" fill="#F6E7E3">BK</text>
+</svg>
