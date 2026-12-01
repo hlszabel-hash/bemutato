@@ -4,6 +4,8 @@
 (function () {
   var C = window.SE_CONFIG, A = window.SE_ADMIN, sb = null, user = null, msgs = [], filter = 'all';
   var acc = A.accent || '#7cc4a4', home = A.home || '../';
+  /* a kiemelő színen fekete vagy fehér felirat olvasható jobban */
+  var accT = (function (h) { h = String(h).replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16); return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? '#111' : '#fff'; })(acc);
   if (location.protocol === 'file:' && home.slice(-1) === '/') home += 'index.html'; /* helyi fájlként a mappa helyett az oldal nyíljon meg */
   var DEMO = !A.production && /[?&]demo\b/.test(location.search); /* éles oldalon nincs bemutató admin */
   function ago(h) { return new Date(Date.now() - h * 3600e3).toISOString(); }
@@ -19,12 +21,14 @@
   document.title = A.name + ' – Admin';
   var css = document.createElement('style');
   css.textContent = [
-    ':root{--a:' + acc + ';--bg:#f3f4f6;--card:#fff;--ink:#15181c;--mut:#6b7280;--line:#e5e7eb}',
+    ':root{--a:' + acc + ';--bg:#f3f4f6;--card:#fff;--ink:#15181c;--mut:#6b7280;--line:#e5e7eb;--hov:#c9cdd3;--field:#f7f8fa;--fline:#d6d9de;--lab:#555;--head:#111418;--pri:#15181c;--priT:#fff;--bad:#b4432f;color-scheme:light}',
+    /* sötét admin a sötét weboldalakhoz: SE_ADMIN.dark = true (opcionálisan bg: az oldal háttérszíne) */
+    A.dark ? ':root{--bg:' + (A.bg || '#15191d') + ';--card:color-mix(in srgb,var(--bg) 86%,#fff);--ink:#e8ebee;--mut:#9aa3ad;--line:color-mix(in srgb,var(--bg) 72%,#fff);--hov:color-mix(in srgb,var(--bg) 55%,#fff);--field:color-mix(in srgb,var(--bg) 80%,#fff);--fline:color-mix(in srgb,var(--bg) 65%,#fff);--lab:#b8c0c8;--head:color-mix(in srgb,var(--bg) 70%,#000);--pri:var(--a);--priT:#fff;--bad:#ff8a7a;color-scheme:dark}header img{background:transparent!important;padding:0!important}' : '',
     '*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}',
-    'button,.btn{font:700 14px system-ui,sans-serif;border-radius:10px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}',
-    'button:hover,.btn:hover{border-color:#c9cdd3}.pri{background:var(--ink);color:#fff;border-color:var(--ink)}.pri:hover{opacity:.9}',
-    '.danger{color:#b4432f}',
-    'header{background:#111418;color:#fff;padding:0 24px;height:64px;display:flex;align-items:center;gap:14px}',
+    'button,.btn{font:700 14px system-ui,sans-serif;border-radius:10px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}',
+    'button:hover,.btn:hover{border-color:var(--hov)}.pri{background:var(--pri);color:var(--priT);border-color:var(--pri)}.pri:hover{opacity:.9}',
+    '.danger{color:var(--bad)}',
+    'header{background:var(--head);color:#fff;padding:0 24px;height:64px;display:flex;align-items:center;gap:14px}',
     'header img{max-height:38px;max-width:140px;background:#fff;border-radius:6px;padding:3px}header b{font-size:16px}header span{color:#9ca3af;margin-right:auto}',
     'header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}',
     'main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}',
@@ -35,19 +39,19 @@
     '.card .row{display:flex;flex-wrap:wrap;gap:8px}',
     '.accent{border-top:4px solid var(--a)}',
     'h2{font-size:20px;margin:0}.bar{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}.bar h2{margin-right:auto}',
-    '.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0}.seg .on{background:var(--ink);color:#fff}',
-    '.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;display:grid;gap:6px}',
+    '.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0}.seg .on{background:var(--pri);color:var(--priT);border-color:var(--pri)}',
+    '.msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;display:grid;gap:6px}',
     '.msg.unread{border-left:5px solid var(--a)}.msg .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.msg .top b{font-size:16px}.msg .top small{color:var(--mut);margin-left:auto}',
     '.msg .txt{white-space:pre-wrap}.msg .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.msg .row button,.msg .row a{padding:7px 12px;font-size:13px}',
-    '.empty{text-align:center;color:var(--mut);padding:40px;background:#fff;border:1px dashed var(--line);border-radius:14px}',
-    '.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 30px;width:min(380px,100%)}',
+    '.empty{text-align:center;color:var(--mut);padding:40px;background:var(--card);border:1px dashed var(--line);border-radius:14px}',
+    '.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 30px;width:min(380px,100%)}',
     '.login img{max-height:64px;max-width:200px;display:block;margin:0 auto 12px}.login h1{font-size:22px;text-align:center;margin:0}.login p{text-align:center;color:var(--mut);margin:4px 0 16px}',
-    'label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#555;margin:14px 0 6px}',
-    'input{width:100%;background:#f7f8fa;border:1px solid #d6d9de;border-radius:10px;padding:11px 12px;font:inherit}',
-    '.login button{width:100%;justify-content:center;margin-top:18px}.err{color:#b4432f;min-height:1.3em;margin-top:10px;font-size:14px}',
+    'label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lab);margin:14px 0 6px}',
+    'input{width:100%;background:var(--field);border:1px solid var(--fline);border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink)}',
+    '.login button{width:100%;justify-content:center;margin-top:18px}.err{color:var(--bad);min-height:1.3em;margin-top:10px;font-size:14px}',
     '.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111418;color:#fff;padding:11px 20px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}.toast.show{opacity:1}',
     '.help{font-size:14px;color:var(--mut)}.help li{margin:4px 0}',
-    '.tag{justify-self:start;background:var(--a);color:#111;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}'
+    '.tag{justify-self:start;background:var(--a);color:' + accT + ';font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}'
   ].join('\n');
   document.head.appendChild(css);
   var toastEl = document.createElement('div'); toastEl.className = 'toast'; document.body.appendChild(toastEl);
@@ -75,7 +79,7 @@
   function dash(u) {
     user = u;
     document.body.innerHTML =
-      (DEMO ? '<div style="background:' + acc + ';color:#111;text-align:center;font:600 14px system-ui,sans-serif;padding:9px 14px">Bemutató admin felület: a „Minta” üzenetek csak illusztrációk, a bemutató oldalon Ön által küldött üzenet pedig felül jelenik meg. Élesben ide érkeznek a weboldal valódi üzenetei.</div>' : '') + '<header>' + (A.logo ? '<img src="' + esc(A.logo) + '" alt="">' : '') + '<b>' + esc(A.name) + '</b><span>Admin felület</span>' +
+      (DEMO ? '<div style="background:' + acc + ';color:' + accT + ';text-align:center;font:600 14px system-ui,sans-serif;padding:9px 14px">Bemutató admin felület: a „Minta” üzenetek csak illusztrációk, a bemutató oldalon Ön által küldött üzenet pedig felül jelenik meg. Élesben ide érkeznek a weboldal valódi üzenetei.</div>' : '') + '<header>' + (A.logo ? '<img src="' + esc(A.logo) + '" alt="">' : '') + '<b>' + esc(A.name) + '</b><span>Admin felület</span>' +
       '<button id="out">Kijelentkezés</button></header><main>' +
       '<div class="grid">' +
       '<div class="card accent"><h3>Új üzenetek</h3><div class="big" id="cUnread">–</div><p>Kapcsolati űrlapról érkezett, még el nem olvasott üzenetek.</p></div>' +
