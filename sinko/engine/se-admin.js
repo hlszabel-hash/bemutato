@@ -45,7 +45,8 @@
     'input{width:100%;background:#f7f8fa;border:1px solid #d6d9de;border-radius:10px;padding:11px 12px;font:inherit}',
     '.login button{width:100%;justify-content:center;margin-top:18px}.err{color:#b4432f;min-height:1.3em;margin-top:10px;font-size:14px}',
     '.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111418;color:#fff;padding:11px 20px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}.toast.show{opacity:1}',
-    '.help{font-size:14px;color:var(--mut)}.help li{margin:4px 0}'
+    '.help{font-size:14px;color:var(--mut)}.help li{margin:4px 0}',
+    '.tag{justify-self:start;background:var(--a);color:#111;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}'
   ].join('\n');
   document.head.appendChild(css);
   var toastEl = document.createElement('div'); toastEl.className = 'toast'; document.body.appendChild(toastEl);
@@ -73,7 +74,7 @@
   function dash(u) {
     user = u;
     document.body.innerHTML =
-      (DEMO ? '<div style="background:' + acc + ';color:#111;text-align:center;font:600 14px system-ui,sans-serif;padding:9px 14px">Bemutató admin felület: a lenti üzenetek csak minták. Élesben itt jelennek meg a weboldalról érkező valódi üzenetek.</div>' : '') + '<header>' + (A.logo ? '<img src="' + esc(A.logo) + '" alt="">' : '') + '<b>' + esc(A.name) + '</b><span>Admin felület</span>' +
+      (DEMO ? '<div style="background:' + acc + ';color:#111;text-align:center;font:600 14px system-ui,sans-serif;padding:9px 14px">Bemutató admin felület: a „Minta” üzenetek csak illusztrációk, a bemutató oldalon Ön által küldött üzenet pedig felül jelenik meg. Élesben ide érkeznek a weboldal valódi üzenetei.</div>' : '') + '<header>' + (A.logo ? '<img src="' + esc(A.logo) + '" alt="">' : '') + '<b>' + esc(A.name) + '</b><span>Admin felület</span>' +
       '<button id="out">Kijelentkezés</button></header><main>' +
       '<div class="grid">' +
       '<div class="card accent"><h3>Új üzenetek</h3><div class="big" id="cUnread">–</div><p>Kapcsolati űrlapról érkezett, még el nem olvasott üzenetek.</p></div>' +
@@ -104,7 +105,11 @@
     });
   }
   function loadMsgs() {
-    if (DEMO) { msgs = SAMPLE; drawMsgs(); return; }
+    if (DEMO) {
+      var mine = []; try { mine = JSON.parse(localStorage.getItem('se-demo-msgs:' + A.id) || '[]'); } catch (e) { }
+      msgs = mine.map(function (m, i) { return { id: 1000 + i, name: m.name, contact: m.contact, message: m.message, created_at: m.created_at, is_read: false, mine: true }; }).concat(SAMPLE);
+      drawMsgs(); return;
+    }
     sb.from(C.messages).select('*').eq('site_id', A.id).order('created_at', { ascending: false }).limit(500).then(function (r) {
       if (r.error) { $('#list').innerHTML = '<div class="empty">Nem sikerült betölteni: ' + esc(r.error.message) + '</div>'; return; }
       msgs = r.data; drawMsgs();
@@ -116,14 +121,14 @@
     if (!list.length) { $('#list').innerHTML = '<div class="empty">' + (msgs.length ? 'Nincs ilyen üzenet.' : 'Még nem érkezett üzenet a weboldalról.') + '</div>'; return; }
     $('#list').innerHTML = list.map(function (m) {
       var c = m.contact, isMail = /@/.test(c), reply = isMail ? '<a class="btn" href="mailto:' + esc(c) + '?subject=' + encodeURIComponent('Válasz: ' + A.name) + '">Válasz e-mailben</a>' : (/\d{6,}/.test(c.replace(/\D/g, '')) ? '<a class="btn" href="tel:' + esc(c.replace(/[^\d+]/g, '')) + '">Hívás</a>' : '');
-      return '<div class="msg' + (m.is_read ? '' : ' unread') + '" data-id="' + m.id + '"><div class="top"><b>' + esc(m.name) + '</b><span>' + esc(c) + '</span><small>' + fmt(m.created_at) + '</small></div>' +
+      return '<div class="msg' + (m.is_read ? '' : ' unread') + '" data-id="' + m.id + '">' + (m.mine ? '<span class="tag">Az Ön üzenete a bemutató oldalról</span>' : '') + '<div class="top"><b>' + esc(m.name) + '</b><span>' + esc(c) + '</span><small>' + fmt(m.created_at) + '</small></div>' +
         '<div class="txt">' + esc(m.message) + '</div><div class="row">' + reply +
         '<button data-act="toggle">' + (m.is_read ? 'Olvasatlannak jelöl' : 'Olvasottnak jelöl') + '</button><button data-act="del" class="danger">Törlés</button></div></div>';
     }).join('');
     $('#list').querySelectorAll('button[data-act]').forEach(function (b) {
       b.onclick = function () {
         var id = +b.closest('.msg').dataset.id, m = msgs.find(function (x) { return x.id === id; });
-        if (DEMO) { if (b.dataset.act === 'toggle') m.is_read = !m.is_read; else if (confirm('Biztosan törli ezt az üzenetet? (Bemutató: csak itt tűnik el.)')) msgs = msgs.filter(function (x) { return x.id !== id; }); drawMsgs(); return; }
+        if (DEMO) { if (b.dataset.act === 'toggle') m.is_read = !m.is_read; else if (confirm('Biztosan törli ezt az üzenetet? (Bemutató: csak itt tűnik el.)')) { msgs = msgs.filter(function (x) { return x.id !== id; }); if (m.mine) { try { localStorage.setItem('se-demo-msgs:' + A.id, JSON.stringify(msgs.filter(function (x) { return x.mine; }).map(function (x) { return { name: x.name, contact: x.contact, message: x.message, created_at: x.created_at }; }))); } catch (e) { } } } drawMsgs(); return; }
         if (b.dataset.act === 'toggle') sb.from(C.messages).update({ is_read: !m.is_read }).eq('id', id).then(function (r) { if (r.error) return toast(r.error.message); m.is_read = !m.is_read; drawMsgs(); });
         else if (confirm('Biztosan törli ezt az üzenetet? Nem visszavonható.')) sb.from(C.messages).delete().eq('id', id).then(function (r) { if (r.error) return toast(r.error.message); msgs = msgs.filter(function (x) { return x.id !== id; }); drawMsgs(); toast('Üzenet törölve'); });
       };

@@ -45,6 +45,16 @@
         if (!body.name || body.contact.length < 3 || !body.message) { st.textContent = 'Kérjük, töltse ki a nevet, az elérhetőséget és az üzenetet.'; st.dataset.state = 'err'; return; }
         var btn = f.querySelector('button[type="submit"], button:not([type])'); if (btn) btn.disabled = true;
         st.textContent = 'Küldés…'; st.dataset.state = '';
+        if (S.demoBadge) {
+          /* bemutató oldal: az üzenet ebben a böngészőben a bemutató adminban jelenik meg */
+          try { var k = 'se-demo-msgs:' + S.id, arr = JSON.parse(localStorage.getItem(k) || '[]'); arr.unshift({ name: body.name, contact: body.contact, message: body.message, created_at: new Date().toISOString() }); localStorage.setItem(k, JSON.stringify(arr.slice(0, 20))); } catch (err) { }
+          fetch(C.supabaseUrl + '/rest/v1/' + C.messages, { method: 'POST', headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(body) }).catch(function () { });
+          setTimeout(function () {
+            if (btn) btn.disabled = false; f.reset(); st.dataset.state = 'ok';
+            st.innerHTML = 'Köszönjük! Üzenetét megkaptuk, hamarosan jelentkezünk.<br><small style="font-weight:500">Bemutató: az üzenet már ott van az admin felületen – <a href="admin/?demo" style="color:inherit">nézze meg itt</a>.</small>';
+          }, 600);
+          return;
+        }
         fetch(C.supabaseUrl + '/rest/v1/' + C.messages, {
           method: 'POST',
           headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
