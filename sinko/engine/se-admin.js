@@ -4,7 +4,7 @@
 (function () {
   var C = window.SE_CONFIG, A = window.SE_ADMIN, sb = null, user = null, msgs = [], filter = 'all';
   var acc = A.accent || '#7cc4a4', home = A.home || '../';
-  var DEMO = /[?&]demo\b/.test(location.search);
+  var DEMO = !A.production && /[?&]demo\b/.test(location.search); /* éles oldalon nincs bemutató admin */
   function ago(h) { return new Date(Date.now() - h * 3600e3).toISOString(); }
   var SAMPLE = (A.demoMessages || [
     { name: 'Minta Anna', contact: 'anna.minta@example.com', message: 'Jó napot! Szeretnék árajánlatot kérni. Mikor tudnánk egyeztetni?' },

@@ -11,7 +11,7 @@
   var src0 = document.currentScript && document.currentScript.src || '';
   var base = src0.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
   var ver = (src0.match(/\?v=[^&#]*/) || [''])[0]; /* gyorsítótár-törlő verzió, a publish.mjs teszi rá */
-  var DEMO = /[?&]demo\b/.test(location.search);          /* bemutató szerkesztő: belépés és mentés nélkül */
+  var DEMO = !S.production && /[?&]demo\b/.test(location.search); /* bemutató szerkesztő: belépés és mentés nélkül (éles oldalon kikapcsolva) */
   var EDIT = DEMO || /[?&]edit\b/.test(location.search);
   var SE = window.SE = { site: S, config: C, edit: EDIT, demo: DEMO, base: base };
 

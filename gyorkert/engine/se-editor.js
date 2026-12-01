@@ -241,7 +241,9 @@
     tb.innerHTML = h;
     var r = (item || img).getBoundingClientRect(); tb.classList.add('on');
     var x = Math.min(scrollX + r.right - tb.offsetWidth, scrollX + innerWidth - tb.offsetWidth - 8);
-    tb.style.left = Math.max(8, x) + 'px'; tb.style.top = Math.max(64 + scrollY, scrollY + r.top - tb.offsetHeight - 6) + 'px';
+    /* fölé tesszük; ha ott nincs hely (pl. a fejléc menüpontjai a szerkesztősáv alatt), akkor alá, hogy ne takarja az elemet */
+    var above = r.top - tb.offsetHeight - 6;
+    tb.style.left = Math.max(8, x) + 'px'; tb.style.top = scrollY + (above >= 64 ? above : r.bottom + 6) + 'px';
   }
   document.addEventListener('mouseover', function (e) {
     if (root.classList.contains('se-prev') || !user || e.target.closest('.se-tb')) return;
