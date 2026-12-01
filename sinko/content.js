@@ -5,6 +5,14 @@ window.SE_DEFAULTS = {
     description: "Gránit és műkő síremlékek készítése és felújítása Szeged-Tápén, Csongrád-Csanád vármegyében. Urnasírok, betűvésés, hiányzó elemek pótlása, valamint konyhapultok, lépcsők, párkányok."
   },
   brand: { name: "Sinkó Csaba", tag: "kőfaragó és műkőkészítő · Szeged-Tápé" },
+  menu: [
+    { label: "Szolgáltatások", href: "#munkak" },
+    { label: "Rólam", href: "#rolam" },
+    { label: "Munkáim", href: "#kepek" },
+    { label: "Kérdések", href: "#kerdesek" },
+    { label: "Kapcsolat", href: "#kapcsolat" }
+  ],
+  theme: {},
   hero: {
     title: "Síremlékek gránitból és műkőből, a tápéi műhelyből",
     text: "Új síremléket készítek az alapoktól a fejkőig, és a régieket is rendbe hozom. Csendben, pontosan, a család kívánsága szerint.",

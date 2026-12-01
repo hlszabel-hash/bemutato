@@ -40,7 +40,14 @@
     '.se-login input{width:100%;box-sizing:border-box;background:#f4f5f7;border:1px solid #d6d9de;border-radius:10px;padding:11px 12px;font:inherit}',
     '.se-login button{width:100%;margin-top:18px;background:#111418;color:#fff;padding:12px}',
     '.se-login .err{color:#b4432f;font-size:14px;min-height:1.2em;margin-top:10px}',
-    '@media(max-width:760px){.se-bar .t,.se-bar .n{display:none}.se-bar{gap:6px;padding:0 10px}.se-bar button,.se-bar a{padding:8px 11px}}'
+    '.se-bar .ic{font-size:18px;line-height:1;padding:7px 12px}.se-bar .ic:disabled{opacity:.35;transform:none;cursor:default}',
+    '.se-colors{position:fixed;top:66px;right:14px;z-index:2147483001;width:min(320px,calc(100vw - 28px));background:#fff;color:#16191d;border-radius:16px;padding:16px 16px 12px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);font:400 14px system-ui,sans-serif}',
+    '.se-colors b{font-size:16px}.se-colors p{margin:4px 0 10px;color:#666;font-size:13px}',
+    '.se-colors label{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #eee}',
+    '.se-colors input{width:40px;height:32px;padding:0;border:1px solid #ccc;border-radius:8px;background:none;cursor:pointer}',
+    '.se-colors label button{border:0;background:#f1f2f4;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:15px}',
+    '.se-colors .done{margin-top:10px;width:100%;border:0;background:#111418;color:#fff;border-radius:10px;padding:10px;font:700 14px system-ui,sans-serif;cursor:pointer}',
+    '@media(max-width:760px){.se-bar .t,.se-bar .n,.se-bar .se-st,#seadm{display:none}.se-bar{gap:5px;padding:0 8px;overflow-x:auto}.se-bar button,.se-bar a{padding:8px 10px;flex:none}.se-bar .ic{padding:7px 10px}}'
   ].join('\n');
   document.head.appendChild(css);
   root.classList.add('se-edit');
@@ -56,14 +63,64 @@
   /* ---------- felső sáv ---------- */
   var bar = el('div', { 'class': 'se-bar' },
     '<span class="n">' + SE.esc(S.name) + '</span>' +
-    (DEMO ? '<span class="t"><b>Bemutató szerkesztő</b> · kattintson bármelyik szövegre vagy képre – a változások nem mentődnek</span>' : '<span class="t"><b>Szerkesztő mód</b> · kattints bármelyik szövegre vagy képre</span>') +
+    (DEMO ? '<span class="t"><b>Bemutató szerkesztő</b> · kattintson bármelyik szövegre vagy képre – a változások nem mentődnek</span>' : '<span class="t"><b>Szerkesztő mód</b> · kattintson bármelyik szövegre vagy képre</span>') +
     '<span class="se-st" id="sest">Minden mentve</span>' +
+    '<button type="button" class="ic" id="seundo" title="Visszavonás (Ctrl+Z)" aria-label="Visszavonás" disabled>↶</button>' +
+    '<button type="button" class="ic" id="seredo" title="Újra (Ctrl+Y)" aria-label="Újra" disabled>↷</button>' +
+    (S.themeFields ? '<button type="button" id="secol">Színek</button>' : '') +
     '<a href="admin/' + (DEMO ? '?demo' : '') + '" id="seadm">Admin</a>' +
     '<button type="button" id="seprev">Előnézet</button>' +
     '<button type="button" class="save" id="sesave" disabled>Mentés</button>' +
     '<button type="button" id="seout">Kilépés</button>');
   document.body.appendChild(bar);
   function setDirty(v) { dirty = v; document.getElementById('sesave').disabled = !v; var s = document.getElementById('sest'); s.textContent = v ? 'Nem mentett változások' : 'Minden mentve'; s.className = 'se-st' + (v ? ' dirty' : ''); }
+
+  /* ---------- visszavonás / újra ---------- */
+  var hist = [], hi = -1, snapT = null, undoB = document.getElementById('seundo'), redoB = document.getElementById('seredo');
+  function updHist() { undoB.disabled = hi <= 0; redoB.disabled = hi >= hist.length - 1; }
+  function resetHist() { hist = [clone(DATA)]; hi = 0; updHist(); }
+  function snap() {
+    clearTimeout(snapT); if (!hist.length) return;
+    var j = JSON.stringify(DATA); if (JSON.stringify(hist[hi]) === j) return;
+    hist = hist.slice(0, hi + 1); hist.push(JSON.parse(j)); if (hist.length > 80) hist.shift(); hi = hist.length - 1; updHist();
+  }
+  function snapLater() { clearTimeout(snapT); snapT = setTimeout(snap, 600); }
+  function go(d) {
+    snap(); var n = hi + d; if (n < 0 || n >= hist.length) return;
+    hi = n; if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    DATA = clone(hist[hi]); rerender(); setDirty(true); updHist(); refreshColors();
+    toast(d < 0 ? 'Visszavonva' : 'Újra alkalmazva');
+  }
+  undoB.addEventListener('click', function () { go(-1); });
+  redoB.addEventListener('click', function () { go(1); });
+  addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey)) return; var k = e.key.toLowerCase();
+    if (k === 'z' && !e.shiftKey) { e.preventDefault(); go(-1); }
+    else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); go(1); }
+  });
+
+  /* ---------- színek ---------- */
+  var colPanel = null;
+  function themeOf() { if (!DATA.theme || typeof DATA.theme !== 'object') DATA.theme = {}; return DATA.theme; }
+  function refreshColors() {
+    if (!colPanel) return;
+    colPanel.querySelectorAll('input[data-k]').forEach(function (i) { var f = S.themeFields.find(function (x) { return x.key === i.dataset.k; }); i.value = (DATA.theme && DATA.theme[f.key]) || f.def; });
+  }
+  function toggleColors() {
+    if (colPanel) { colPanel.remove(); colPanel = null; return; }
+    colPanel = el('div', { 'class': 'se-colors', role: 'dialog', 'aria-label': 'Színek' },
+      '<b>Színek</b><p>Az új szín azonnal látszik az oldalon.</p>' + S.themeFields.map(function (f) {
+        return '<label><input type="color" data-k="' + f.key + '"><span>' + SE.esc(f.label) + '</span><button type="button" data-r="' + f.key + '" title="Eredeti szín">↺</button></label>';
+      }).join('') + '<button type="button" class="done">Kész</button>');
+    document.body.appendChild(colPanel); refreshColors();
+    colPanel.addEventListener('input', function (e) { var i = e.target.closest('input[data-k]'); if (!i) return; themeOf()[i.dataset.k] = i.value; SE.applyTheme(DATA.theme); setDirty(true); snapLater(); });
+    colPanel.addEventListener('click', function (e) {
+      var r = e.target.closest('button[data-r]');
+      if (r) { delete themeOf()[r.dataset.r]; SE.applyTheme(DATA.theme); refreshColors(); setDirty(true); snap(); }
+      if (e.target.closest('.done')) toggleColors();
+    });
+  }
+  if (S.themeFields) document.getElementById('secol').addEventListener('click', toggleColors);
 
   /* ---------- szerkeszthetővé tétel ---------- */
   function serialize(node) {
@@ -84,7 +141,7 @@
       var multi = e.hasAttribute('data-ml');
       e.addEventListener('input', function () {
         var v = e.hasAttribute('data-em') ? serialize(e) : (multi ? e.innerText : e.textContent.replace(/\s+/g, ' '));
-        setP(DATA, e.getAttribute('data-p'), v); setDirty(true);
+        setP(DATA, e.getAttribute('data-p'), v); setDirty(true); snapLater();
       });
       e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !multi) { ev.preventDefault(); e.blur(); } if (ev.key === 'Escape') e.blur(); });
       e.addEventListener('paste', function (ev) { ev.preventDefault(); var t = (ev.clipboardData || window.clipboardData).getData('text/plain'); if (!multi) t = t.replace(/\s+/g, ' '); document.execCommand('insertText', false, t); });
@@ -128,17 +185,17 @@
   function replaceImg(img) {
     pickFiles(false, function (fs) {
       if (!fs[0]) return; toast('Kép feltöltése…');
-      upload(fs[0]).then(function (url) { setP(DATA, img.getAttribute('data-pi'), url); img.src = url; setDirty(true); toast('Kép kicserélve – ne felejts el menteni!'); })
+      upload(fs[0]).then(function (url) { setP(DATA, img.getAttribute('data-pi'), url); img.src = url; setDirty(true); snap(); toast('Kép kicserélve – ne felejtse el menteni!'); })
         .catch(function (e) { toast('Hiba a feltöltésnél: ' + e.message, 1); });
     });
   }
   function altPath(p) { return /\.(src|img)$/.test(p) ? p.replace(/\.(src|img)$/, '.alt') : p + 'Alt'; }
-  function editAlt(img) { var p = altPath(img.getAttribute('data-pi')); var v = prompt('Mi látható a képen? (a Google és a gyengénlátók ezt olvassák)', getP(DATA, p) || ''); if (v != null) { setP(DATA, p, v); img.alt = v; setDirty(true); } }
+  function editAlt(img) { var p = altPath(img.getAttribute('data-pi')); var v = prompt('Mi látható a képen? (a Google és a gyengénlátók ezt olvassák)', getP(DATA, p) || ''); if (v != null) { setP(DATA, p, v); img.alt = v; setDirty(true); snap(); } }
   function uploadMany(files, list) {
     files = files.filter(function (f) { return /^image\//.test(f.type); }); if (!files.length) return; var n = 0, arr = getP(DATA, list);
     toast('Feltöltés: 0/' + files.length + '…');
     files.reduce(function (p, f) { return p.then(function () { return upload(f).then(function (url) { arr.push({ src: url, alt: '' }); n++; toast('Feltöltés: ' + n + '/' + files.length + '…'); }); }); }, Promise.resolve())
-      .then(function () { rerender(); setDirty(true); toast(n + ' kép hozzáadva – ne felejts el menteni!'); })
+      .then(function () { rerender(); setDirty(true); snap(); toast(n + ' kép hozzáadva – ne felejtse el menteni!'); })
       .catch(function (e) { if (n) { rerender(); setDirty(true); } toast('Hiba a feltöltésnél: ' + e.message, 1); });
   }
   document.addEventListener('click', function (e) {
@@ -165,7 +222,7 @@
     else if (kind === 'add') arr.splice(i + 1, 0, blankLike(arr[i]));
     else if (kind === 'del') { if (arr.length <= 1) return toast('Az utolsó elemet nem lehet törölni', 1); if (!confirm('Biztosan törlöd ezt az elemet?')) return; arr.splice(i, 1); }
     else return;
-    hide(); rerender(); setDirty(true);
+    hide(); rerender(); setDirty(true); snap();
   }
   tb.addEventListener('mousedown', function (e) { e.preventDefault(); });
   tb.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { e.stopPropagation(); act(b.dataset.a); } });
@@ -219,7 +276,7 @@
     user = u; var lg = document.querySelector('.se-login'); if (lg) lg.remove();
     sb.from(C.table).select('data').eq('id', S.id).maybeSingle().then(function (r) {
       if (r.error) return toast('Betöltési hiba: ' + r.error.message, 1);
-      SE.render(SE.merge(r.data && r.data.data));
+      SE.render(SE.merge(r.data && r.data.data)); resetHist();
       if (!(r.data && r.data.data)) { setDirty(true); toast('Az oldal még nincs elmentve az adatbázisba – nyomj egyszer a Mentésre!'); }
     });
   }
@@ -240,7 +297,7 @@
     });
   }
   if (DEMO) {
-    user = { demo: true }; enable();
+    user = { demo: true }; enable(); resetHist();
     setTimeout(function () { toast('Próbálja ki: kattintson egy szövegre és írja át, vagy egy képre a cseréhez.'); }, 400);
     return;
   }

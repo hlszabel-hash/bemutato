@@ -26,8 +26,14 @@
   SE.clone = function (o) { return JSON.parse(JSON.stringify(o)); };
   SE.merge = function (d) { var o = SE.clone(S.defaults); if (d) for (var k in d) if (d[k] != null) o[k] = d[k]; return o; };
 
+  /* színtéma: data.theme kulcsai --t-<kulcs> CSS változóként kerülnek az oldalra */
+  SE.applyTheme = function (th) {
+    th = th || {}; var r = document.documentElement.style;
+    (S.themeFields || []).forEach(function (f) { if (th[f.key]) r.setProperty('--t-' + f.key, th[f.key]); else r.removeProperty('--t-' + f.key); });
+  };
   SE.render = function (data) {
     SE.data = data;
+    SE.applyTheme(data.theme);
     S.render(data, SE);
     bindForms();
     if (SE.afterRender) SE.afterRender();
