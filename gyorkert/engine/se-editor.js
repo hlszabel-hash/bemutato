@@ -68,7 +68,7 @@
     '<button type="button" class="ic" id="seundo" title="Visszavonás (Ctrl+Z)" aria-label="Visszavonás" disabled>↶</button>' +
     '<button type="button" class="ic" id="seredo" title="Újra (Ctrl+Y)" aria-label="Újra" disabled>↷</button>' +
     (S.themeFields ? '<button type="button" id="secol">Színek</button>' : '') +
-    '<a href="' + SE.dir('admin/') + (DEMO ? '?demo' : '') + '" id="seadm">Admin</a>' +
+    '<a href="' + SE.adm(DEMO) + '" id="seadm">Admin</a>' +
     '<button type="button" id="seprev">Előnézet</button>' +
     '<button type="button" class="save" id="sesave" disabled>Mentés</button>' +
     '<button type="button" id="seout">Kilépés</button>');
