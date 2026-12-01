@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tringa Borpince – Szekszárd</title>
+<meta name="description" content="2001 óta működő szekszárdi családi pincészet a Kerékhegy tetején. Borkóstoló előzetes egyeztetéssel, online rendelés, díjnyertes vörösborok.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Winery", "LocalBusiness"],
+  "name": "Tringa Borpince",
+  "description": "2001-ben alapított szekszárdi családi pincészet a Kerékhegy tetején. Kékfrankos, Merlot, Cabernet Sauvignon, Cabernet Franc és házasítások.",
+  "foundingDate": "2001",
+  "address": { "@type": "PostalAddress", "streetAddress": "Kerékhegy, hrsz. 01367/55", "postalCode": "7100", "addressLocality": "Szekszárd", "addressCountry": "HU" },
+  "telephone": "+36309599861",
+  "email": "tringa@tringaborpince.hu",
+  "url": "http://tringaborpince.hu/",
+  "logo": "http://tringaborpince.hu/images/logo/sitelogo_end.png",
+  "sameAs": ["https://hu-hu.facebook.com/TringaBorpince/"],
+  "founder": { "@type": "Person", "name": "Gál Antal" }
+}
+</script>
+<style>
+  :root{--wine:var(--t-wine,#3b1220);--wine2:#56192c;--loess:#e7dabd;--loess2:var(--t-bg,#f2ead8);--gold:var(--t-accent,#cfab5f);--ink:#2a171c;--muted:#6b5a55;--line:rgba(59,18,32,.18)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:17px/1.7 Jost,system-ui,sans-serif;color:var(--ink);background:var(--loess2);overflow-x:clip}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.08;margin:0;font-optical-sizing:auto}
+  h1 em,h2 em{font-style:italic;color:var(--gold)}
+  h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+  h3{font-weight:500}
+  p{margin:0 0 1em}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .btn{display:inline-block;font:500 .98rem Jost,sans-serif;letter-spacing:.02em;padding:14px 26px;text-decoration:none;border:1px solid currentColor;cursor:pointer;background:none;color:inherit}
+  .btn-gold{background:var(--gold);border-color:var(--gold);color:#2a171c}
+  .btn-gold:hover{background:#dcbb72}
+  .btn-line:hover{background:rgba(255,255,255,.1)}
+  .btn-wine{background:var(--wine);border-color:var(--wine);color:#f6ecd6}
+  .btn-wine:hover{background:var(--wine2)}
+
+  /* fejléc + hero */
+  .bar{position:absolute;top:0;left:0;right:0;z-index:20;color:#f3e8cf}
+  .bar .wrap{display:flex;align-items:center;gap:24px;height:96px}
+  .bar .logo img{height:60px;width:auto}
+  .bar nav{margin-left:auto;display:flex;gap:26px;font-size:.98rem}
+  .bar nav a{text-decoration:none}
+  .bar nav a:hover{color:var(--gold)}
+  .hero{position:relative;min-height:min(100vh,860px);display:flex;align-items:flex-end;color:#f6ecd6;background:var(--wine)}
+  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,8,15,.55) 0%,rgba(30,8,15,.3) 30%,rgba(45,12,24,.78) 62%,rgba(59,18,32,.95) 92%)}
+  .hero .wrap{position:relative;z-index:1;padding-bottom:80px;padding-top:140px;width:100%}
+  .hero h1{font-size:clamp(2.7rem,7.4vw,6rem);max-width:11em;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(30,8,15,.6)}
+  .hero p{max-width:36em;font-size:1.13rem;color:#ead9c0;margin:24px 0 32px}
+  .hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+  .hero .fade{animation:fade 1.2s ease both}
+  .hero .fade+.fade{animation-delay:.2s}.hero .fade+.fade+.fade{animation-delay:.4s}
+  @keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  section{padding:104px 0}
+
+  /* történet */
+  .story{background:var(--loess)}
+  .story .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:72px;align-items:start}
+  .story h2{color:var(--wine);margin-bottom:28px}
+  .story h2 em{color:var(--wine2)}
+  .story [data-ml]{white-space:pre-line;font-size:1.08rem}
+  .story figure{margin:8px 0 0;background:var(--loess2);padding:14px 14px 0;transform:rotate(1.2deg);box-shadow:0 1px 0 var(--line)}
+  .story figure img{width:100%;aspect-ratio:185/130;object-fit:cover}
+  .story figcaption{font:italic 400 .98rem "Bodoni Moda",serif;padding:12px 2px 14px;color:var(--muted)}
+  .grapes{list-style:none;padding:0;margin:36px 0 0;display:flex;flex-wrap:wrap;gap:0}
+  .grapes li{font:italic 400 1.25rem "Bodoni Moda",serif;color:var(--wine);padding:2px 18px 2px 0;margin:0 18px 8px 0;border-right:1px solid var(--line)}
+  .grapes li:last-child{border:0}
+  .pano{margin-top:72px}
+  .pano img{width:100%;height:clamp(150px,22vw,250px);object-fit:cover}
+
+  /* díjak */
+  .awards{background:var(--wine);color:#efe2c8}
+  .awards .grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:64px;align-items:center}
+  .awards .bottle{background:var(--loess2);aspect-ratio:1/1.15;display:grid;place-items:center;padding:24px}
+  .awards .bottle img{max-height:100%;mix-blend-mode:multiply}
+  .awards h2{color:#f6ecd6;margin-bottom:36px}
+  .awards ol{list-style:none;padding:0;margin:0}
+  .awards li{display:grid;grid-template-columns:88px 1fr;gap:20px;padding:22px 0;border-top:1px solid rgba(207,171,95,.35)}
+  .awards li:last-child{border-bottom:1px solid rgba(207,171,95,.35)}
+  .awards .yr{font:400 1.7rem "Bodoni Moda",serif;color:var(--gold)}
+  .awards h3{font-size:1.4rem;color:#f6ecd6}
+  .awards p{margin:4px 0 0;color:#cdb9a0;font-style:italic}
+
+  /* borlap */
+  .wines .head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+  .wines h2{color:var(--wine)}
+  .wines .head p{margin:0;color:var(--muted)}
+  .cellar{display:grid;grid-template-columns:1fr 1fr 220px;gap:48px 56px}
+  .group h3{font-size:1.5rem;font-style:italic;color:var(--wine);margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--wine)}
+  .group ul{list-style:none;padding:0;margin:0}
+  .group li{display:flex;align-items:baseline;gap:10px;padding:7px 0}
+  .group li .n{flex:0 1 auto}
+  .group li::after{content:"";order:1;flex:1 1 20px;border-bottom:1px dotted rgba(59,18,32,.45);transform:translateY(-4px)}
+  .group li .p{order:2;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+  .cellar .side{grid-column:3;grid-row:1/span 2;display:flex;flex-direction:column;gap:20px}
+  .cellar .side img{mix-blend-mode:multiply;max-height:340px;align-self:center}
+  .shop{background:var(--wine);color:#efe2c8;padding:24px}
+  .shop p{font-size:.96rem;margin-bottom:16px}
+  .shop .btn{width:100%;text-align:center}
+
+  /* látogatás */
+  .visit{background:var(--wine2);color:#efe2c8;padding-bottom:0}
+  .visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .visit h2{color:#f6ecd6;margin-bottom:20px}
+  .visit .lead{color:#e2cfb4;font-size:1.08rem}
+  .visit dl{margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:26px 32px}
+  .visit dt{font:italic 500 1.25rem "Bodoni Moda",serif;color:var(--gold)}
+  .visit dd{margin:4px 0 0;color:#dcc9ae;font-size:.97rem}
+  .visit .ph img{width:100%;aspect-ratio:710/400;object-fit:cover}
+  .visit .ph .btn{margin-top:24px}
+  .trade{margin-top:88px;background:var(--wine);padding:40px 0}
+  .trade .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center}
+  .trade h3{font-size:1.6rem;color:#f6ecd6}
+  .trade p{margin:0;color:#dcc9ae}
+
+  /* galéria */
+  .gal-sec h2{color:var(--wine);margin-bottom:36px}
+  .gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+  .gal figure{margin:0}
+  .gal img{width:100%;height:100%;aspect-ratio:4/3.2;object-fit:cover}
+
+  /* kapcsolat */
+  .contact{background:var(--loess)}
+  .contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .contact h2{color:var(--wine);margin-bottom:16px}
+  .contact dl{margin:28px 0;display:grid;gap:16px}
+  .contact dt{font-size:.86rem;color:var(--muted)}
+  .contact dd{margin:0;font-size:1.12rem}
+  .contact dd a{text-decoration:none;border-bottom:1px solid var(--wine)}
+  .map{width:100%;height:300px;border:0;background:var(--line)}
+  form.ask{background:var(--loess2);padding:36px;display:grid;gap:16px;border-top:4px solid var(--wine)}
+  form.ask h3{font-size:1.7rem;color:var(--wine)}
+  form.ask label{display:grid;gap:6px;font-weight:500;font-size:.93rem}
+  form.ask input,form.ask textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid rgba(59,18,32,.3);background:#fff;color:var(--ink);width:100%;border-radius:0}
+  form.ask input:focus,form.ask textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--wine)}
+  form.ask textarea{min-height:140px;resize:vertical}
+  form.ask .btn{justify-self:start}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .se-form-status{margin:0;font-weight:500}
+  .se-form-status[data-state=ok]{color:#1e6b3d}.se-form-status[data-state=err]{color:#a3201b}
+  footer{background:#25090f;color:#bfa98f;padding:40px 0;font-size:.93rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+  footer img{height:44px;width:auto}
+  footer a{color:#f3e8cf}
+
+  .callfab{display:none}
+  .mtoggle{display:none}
+  .route{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:500;color:var(--wine);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px}.route:hover{color:var(--wine2)}.route svg{width:18px;height:18px}
+  .flogin{color:#bfa98f!important;text-decoration:none!important;border:1px solid #4a2530;padding:3px 12px;margin-left:10px}.flogin:hover{color:#fff!important}
+  html.se-edit .bar{top:58px}
+  html.se-edit .callfab{display:none!important}
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .bar nav{display:none}
+    .mtoggle{display:grid;place-items:center;margin-left:auto;width:46px;height:46px;background:rgba(37,9,15,.35);border:1px solid rgba(243,232,207,.45);color:#f3e8cf;cursor:pointer;padding:0;flex:0 0 auto}
+    .mtoggle span,.mtoggle span::before,.mtoggle span::after{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:transform .25s,background .2s}
+    .mtoggle span::before,.mtoggle span::after{content:"";position:absolute;left:0}
+    .mtoggle span::before{top:-6px}.mtoggle span::after{top:6px}
+    .bar.open .mtoggle span{background:transparent}
+    .bar.open .mtoggle span::before{transform:translateY(6px) rotate(45deg)}
+    .bar.open .mtoggle span::after{transform:translateY(-6px) rotate(-45deg)}
+    .bar.open nav{display:flex;flex-direction:column;gap:0;position:absolute;left:16px;right:16px;top:100%;background:var(--wine);border-top:2px solid var(--gold);padding:4px 22px 12px;box-shadow:0 24px 40px -18px rgba(0,0,0,.6)}
+    .bar.open nav a{padding:14px 0;border-bottom:1px solid rgba(243,232,207,.15);font-size:1.1rem}
+    .bar.open nav a:last-child{border-bottom:0}
+    .story .grid,.awards .grid,.wines .head,.visit .grid,.contact .grid,.trade .wrap{grid-template-columns:1fr;gap:40px}
+    .story figure{max-width:420px}
+    .awards .bottle{max-width:360px;aspect-ratio:1/1}
+    .cellar{grid-template-columns:1fr 1fr}
+    .cellar .side{grid-column:1/-1;grid-row:auto;flex-direction:row;align-items:center}
+    .cellar .side img{max-height:240px}
+    .gal{grid-template-columns:1fr 1fr}
+    .gal figure:first-child{grid-column:1/-1}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    section{padding:72px 0}
+    .bar .wrap{height:80px}
+    .bar .logo img{height:48px}
+    .hero .wrap{padding-bottom:56px}
+    .acts .btn{flex:1 1 100%;text-align:center}
+    form.ask .btn{justify-self:stretch;text-align:center}
+    .cellar{grid-template-columns:1fr;gap:40px}
+    .cellar .side{flex-direction:column}
+    .visit dl{grid-template-columns:1fr}
+    .awards li{grid-template-columns:64px 1fr;gap:14px}
+    .gal{grid-template-columns:1fr}
+    form.ask{padding:24px 20px}
+    .callfab{display:block;position:fixed;left:16px;right:16px;bottom:14px;z-index:40;text-align:center;background:var(--gold);color:#2a171c;font-weight:600;padding:14px;text-decoration:none;box-shadow:0 8px 24px rgba(37,9,15,.4)}
+    footer{padding-bottom:96px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Tringa Borpince – az oldal teteje"><img src="assets/logo.png" alt="Tringa Borpince Szekszárd" width="215" height="120"></a>
+    <nav id="nav" aria-label="Fő menü"></nav>
+    <button class="mtoggle" id="mtoggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <img id="heroImg" alt="" fetchpriority="high">
+  <div class="wrap" id="hero"></div>
+</section>
+
+<section class="story" id="tortenet"><div class="wrap" id="story"></div></section>
+<section class="awards"><div class="wrap" id="awards"></div></section>
+<section class="wines" id="borok"><div class="wrap" id="wines"></div></section>
+<section class="visit" id="latogatas"><div id="visit"></div></section>
+<section class="gal-sec"><div class="wrap" id="gallery"></div></section>
+
+<section class="contact" id="kapcsolat">
+  <div class="wrap grid">
+    <div id="con"></div>
+    <form class="ask" data-se-form>
+      <h3>Kóstoló, rendelés, ajánlatkérés</h3>
+      <label>Név<input name="name" autocomplete="name" required></label>
+      <label>Telefon vagy e-mail<input name="contact" autocomplete="email" required></label>
+      <label>Üzenet<textarea name="message" required placeholder="Pl.: 6 fős baráti társaság, kóstoló június 14-én délután, kb. 6–8 borral. Vagy: 12 palack Kékfrankos szállítással."></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn btn-wine">Üzenet küldése</button>
+      <p class="se-form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callfab" id="callfab" href="tel:+36309599861">Hívás most</a>
+
+<script src="content.js?v=mx4hyg03"></script>
+<script>
+window.SE_SITE = { id: "tringa-borpince-szekszard", name: "Tringa Borpince", accent: "#cfab5f", logo: "assets/logo.svg", demoBadge: true,
+  themeFields: [
+    { key: "accent", label: "Kiemelő szín (arany: gombok, címek)", def: "#cfab5f" },
+    { key: "wine", label: "Fő szín (bordó: sötét sávok)", def: "#3b1220" },
+    { key: "bg", label: "Háttérszín", def: "#f2ead8" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d.meta.description);
+    var c = d.contact;
+
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + SE.LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), bar = document.querySelector('.bar');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var o = bar.classList.toggle('open'); tg.setAttribute('aria-expanded', o); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { bar.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+
+    /* hero */
+    var h = d.hero, hi = $('heroImg');
+    hi.src = h.img; hi.alt = h.alt; hi.setAttribute('data-pi', 'hero.img');
+    $('hero').innerHTML = T('h1', 'hero.title', h.title, 'fade', 1) + T('p', 'hero.text', h.text, 'fade') +
+      '<div class="acts fade"><a class="btn btn-gold" href="#kapcsolat">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn btn-line" href="#borok">' + T('span', 'hero.btn2', h.btn2) + '</a></div>';
+
+    /* történet */
+    var s = d.story;
+    $('story').innerHTML = '<div class="grid"><div>' + T('h2', 'story.title', s.title, 'rv', 1) + T('p', 'story.text', s.text, '', 0, 'data-ml') +
+      '<ul class="grapes">' + s.grapes.map(function (v, i) { return '<li' + SE.LI('story.grapes', i) + ' data-p="story.grapes.' + i + '">' + esc(v) + '</li>'; }).join('') + '</ul></div>' +
+      '<figure class="rv">' + SE.IMG('story.img', s.img, s.alt) + '<figcaption>A birtokközpont a Kerékhegyen</figcaption></figure></div>' +
+      '<div class="pano rv"><img src="' + esc(s.pano) + '" alt="' + esc(s.panoAlt) + '" data-pi="story.pano" loading="lazy"></div>';
+
+    /* díjak */
+    var a = d.awards;
+    $('awards').innerHTML = '<div class="grid"><div class="bottle rv">' + SE.IMG('awards.img', a.img, a.alt) + '</div><div>' + T('h2', 'awards.title', a.title, '', 1) +
+      '<ol>' + a.items.map(function (x, i) { var p = 'awards.items.' + i; return '<li' + SE.LI('awards.items', i) + '>' + T('span', p + '.year', x.year, 'yr') + '<div>' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text) + '</div></li>'; }).join('') + '</ol></div></div>';
+
+    /* borlap */
+    var w = d.wines;
+    $('wines').innerHTML = '<div class="head">' + T('h2', 'wines.title', w.title, 'rv', 1) + T('p', 'wines.intro', w.intro) + '</div><div class="cellar">' +
+      w.groups.map(function (g, i) {
+        var p = 'wines.groups.' + i;
+        return '<div class="group"' + SE.LI('wines.groups', i) + '>' + T('h3', p + '.name', g.name) + '<ul>' + g.items.map(function (x, j) {
+          var q = p + '.items.' + j; return '<li' + SE.LI(p + '.items', j) + '>' + T('span', q + '.name', x.name, 'n') + T('span', q + '.price', x.price, 'p') + '</li>';
+        }).join('') + '</ul></div>';
+      }).join('') +
+      '<div class="side">' + SE.IMG('wines.bottle', w.bottle, w.bottleAlt) + '<div class="shop">' + T('p', 'wines.shopText', w.shopText) +
+      '<a class="btn btn-gold" href="' + esc(w.shopUrl) + '" target="_blank" rel="noopener">' + T('span', 'wines.shopBtn', w.shopBtn) + '</a></div></div></div>';
+
+    /* látogatás */
+    var v = d.visit, t = d.trade;
+    $('visit').innerHTML = '<div class="wrap grid"><div>' + T('h2', 'visit.title', v.title, 'rv', 1) + T('p', 'visit.text', v.text, 'lead') +
+      '<dl>' + v.items.map(function (x, i) { var p = 'visit.items.' + i; return '<div' + SE.LI('visit.items', i) + '>' + T('dt', p + '.title', x.title) + T('dd', p + '.text', x.text) + '</div>'; }).join('') + '</dl></div>' +
+      '<div class="ph rv">' + SE.IMG('visit.img', v.img, v.alt) + '<a class="btn btn-gold" href="#kapcsolat">Időpontot egyeztetek</a></div></div>' +
+      '<div class="trade"><div class="wrap">' + T('h3', 'trade.title', t.title) + T('p', 'trade.text', t.text) + '</div></div>';
+
+    /* galéria */
+    var g = d.gallery;
+    $('gallery').innerHTML = T('h2', 'gallery.title', g.title, 'rv', 1) + '<div class="gal" data-gallery="gallery.images">' + g.images.map(function (x, i) {
+      return '<figure' + SE.LI('gallery.images', i) + '>' + SE.IMG('gallery.images.' + i + '.src', x.src, x.alt) + '</figure>';
+    }).join('') + '</div>';
+
+    /* kapcsolat */
+    $('con').innerHTML = T('h2', 'contact.title', c.title, 'rv', 1) + T('p', 'contact.text', c.text) + '<dl>' +
+      '<div><dt>Telefon</dt><dd><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a> (' + T('span', 'contact.person', c.person) + ')</dd></div>' +
+      '<div><dt>E-mail</dt><dd><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></dd></div>' +
+      '<div><dt>Cím</dt><dd>' + T('span', 'contact.address', c.address) + '</dd></div>' +
+      '<div><dt>Facebook</dt><dd><a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Tringa Borpince</a></dd></div></dl>' +
+      '<a class="route" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Tringa Borpince, Szekszárd, Kerékhegy') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>' + T('span', 'contact.route', c.route || 'Útvonaltervezés') + '</a>' +
+      '<iframe class="map" id="map" title="Térkép: Tringa Borpince, Szekszárd" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+    $('map').setAttribute('src', 'https://www.google.com/maps?q=' + encodeURIComponent('Tringa Borpince, Szekszárd, Kerékhegy') + '&output=embed');
+    $('callfab').setAttribute('href', SE.tel(c.phone));
+    $('foot').innerHTML = '<img src="assets/logo.png" alt="Tringa Borpince" width="215" height="120">' + T('span', 'footer.text', d.footer.text) +
+      '<span><a href="' + SE.tel(c.phone) + '">' + esc(c.phone) + '</a>, <a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a><a class="flogin" href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></span>';
+
+    if (!window.IntersectionObserver) { [].forEach.call(document.querySelectorAll('.rv'), function (e) { e.classList.add('in'); }); return; }
+    window._rvObs = window._rvObs || new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); window._rvObs.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    [].forEach.call(document.querySelectorAll('.rv:not(.in)'), function (e) { window._rvObs.observe(e); });
+  } };
+</script>
+<script src="engine/se-config.js?v=mx4hyg03"></script>
+<script src="engine/se-core.js?v=mx4hyg03"></script>
+</body>
+</html>
