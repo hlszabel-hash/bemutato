@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Techno Autószerviz Miskolc – javítás, gumiszerviz, műszaki vizsga</title>
+<meta name="description" content="Márkafüggetlen autószerviz Miskolc-Martinkertvárosban 1994 óta: javítás, diagnosztika, gumiszerelés, futóműállítás és műszaki vizsgáztatás.">
+<meta name="theme-color" content="#1F2429">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "Techno Autószerviz",
+  "description": "Márkafüggetlen autószerviz, gumiszerviz és műszaki vizsgáztatás Miskolc-Martinkertvárosban, 1994 óta.",
+  "foundingDate": "1994",
+  "founder": { "@type": "Person", "name": "Kecskeméti Gyula" },
+  "telephone": "+36 46 357 893",
+  "email": "technoautoszerviz@gmail.com",
+  "address": { "@type": "PostalAddress", "streetAddress": "Martin Károly utca 33.", "postalCode": "3528", "addressLocality": "Miskolc", "addressCountry": "HU" },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00" }
+  ]
+}
+</script>
+<style>
+  :root{--steel:var(--t-bg,#1F2429);--plate:#272D33;--plate2:#30373E;--line:#3E464F;--txt:#E6E9EC;--mute:#A3ACB5;--red:var(--t-accent,#E5372B);--red2:#C42A1F;--w:1180px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--steel);color:var(--txt);font-family:"Barlow",system-ui,sans-serif;font-size:17.5px;line-height:1.6}
+  html,body{overflow-x:clip}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px var(--red)}
+  .wrap{max-width:var(--w);margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:"Chakra Petch",sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.005em}
+  h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+  h3{font-size:1.2rem}
+  em{font-style:normal;color:var(--red)}
+  .lead{color:var(--mute);font-size:1.08rem;max-width:58ch;margin:14px 0 0}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:1.05rem;text-decoration:none;border:2px solid var(--red);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+  .btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red2);border-color:var(--red2)}
+  .btn.out{border-color:#fff;color:#fff}.btn.out:hover{background:#fff;color:var(--steel)}
+
+  /* fejléc */
+  .top{position:sticky;top:0;z-index:50;background:rgba(31,36,41,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:22px;height:64px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand .mk{width:34px;height:34px;background:var(--red);display:grid;place-items:center;font-family:"Chakra Petch";font-weight:700;color:#fff;font-size:1.2rem;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+  .brand b{font-family:"Chakra Petch";font-weight:700;letter-spacing:.14em;font-size:1.1rem;display:block;line-height:1}
+  .brand small{color:var(--mute);font-size:.8rem}
+  .nav{display:flex;gap:22px;margin-left:auto;font-weight:500}
+  .nav a{text-decoration:none;color:var(--t-nav,var(--mute))}.nav a:hover{color:#fff}
+  .tcall{display:inline-flex;align-items:center;gap:8px;font-family:"Chakra Petch";font-weight:700;text-decoration:none;background:var(--red);color:#fff;padding:8px 14px;white-space:nowrap}
+  .tcall svg{width:16px;height:16px}
+  .mtoggle{display:none}
+  .tcall:hover{background:var(--red2)}
+
+  /* hero */
+  .hero{position:relative;min-height:min(86vh,760px);display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;overflow:hidden}
+  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(31,36,41,.95) 0%,rgba(31,36,41,.8) 45%,rgba(31,36,41,.25) 100%),linear-gradient(0deg,var(--steel) 0%,transparent 35%)}
+  .hero-in{padding:90px 22px 46px;width:100%}
+  .kick{font-family:"Chakra Petch";font-weight:500;color:var(--red);margin:0 0 16px;font-size:1.05rem}
+  .hero h1{font-size:clamp(2.5rem,6.4vw,5rem);max-width:15ch}
+  .hero p.txt{max-width:50ch;font-size:1.15rem;color:#D3D8DD;margin:22px 0 30px}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .badges{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:54px}
+  .badge{padding:18px 18px 4px 0;display:flex;gap:12px;align-items:flex-start}
+  .badge::before{content:"";flex:0 0 10px;height:10px;margin-top:8px;background:var(--red)}
+  .badge b{font-family:"Chakra Petch";font-weight:700;font-size:1.15rem;display:block;line-height:1.2}
+  .badge span{color:var(--mute);font-size:.95rem}
+
+  section{padding:96px 0}
+
+  /* munkalap */
+  .sheet{margin-top:44px;background:var(--plate);border:1px solid var(--line);position:relative}
+  .sheet-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line);font-family:"Chakra Petch";color:var(--mute);font-size:.95rem}
+  .sheet-head b{color:#fff}
+  .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .col{padding:24px 22px 28px;border-right:1px solid var(--line)}
+  .col:last-child{border-right:0}
+  .col h3{color:#fff;padding-bottom:12px;margin-bottom:6px;border-bottom:2px solid var(--red)}
+  .col ul{list-style:none;margin:0;padding:0}
+  .col li{display:flex;gap:11px;padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.35}
+  .col li:last-child{border-bottom:0}
+  .col li::before{content:"";flex:0 0 14px;height:14px;margin-top:3px;border:2px solid var(--mute);background:linear-gradient(135deg,transparent 45%,var(--red) 45%,var(--red) 60%,transparent 60%)}
+
+  /* vizsga */
+  .exam{background:var(--red);color:#fff;padding:0}
+  .exam .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0;padding:0 0 0 max(0px,calc((100% - var(--w))/2));max-width:none}
+  .exam-txt{padding:80px 56px 80px 22px}
+  .exam-txt p{font-size:1.15rem;max-width:50ch;margin:18px 0 28px}
+  .exam .btn{border-color:#fff;background:#fff;color:var(--red2)}
+  .exam .btn:hover{background:var(--steel);border-color:var(--steel);color:#fff}
+  .exam-img{position:relative;min-height:340px}
+  .exam-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  /* rólunk */
+  .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+  .about-grid p{margin:18px 0 0;color:#CED4DA;max-width:58ch}
+  .about-img{border:1px solid var(--line);padding:10px;background:var(--plate)}
+  .about-img img{width:100%;aspect-ratio:543/300;object-fit:cover}
+  .about-img figcaption{color:var(--mute);font-size:.88rem;padding:10px 4px 2px}
+  .points-t{margin-top:34px;font-family:"Chakra Petch";color:var(--mute);font-weight:500}
+  .points{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 0}
+  .points li{border:1px solid var(--line);background:var(--plate);padding:8px 14px;font-weight:600}
+
+  /* kapcsolat */
+  .contact{background:var(--plate);border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;margin-top:40px}
+  .hours div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .hours b{font-weight:600}
+  .info{margin-top:26px;display:grid;gap:16px}
+  .info .k{display:block;font-size:.85rem;color:var(--mute)}
+  .info a,.info .v{font-weight:600;font-size:1.08rem}
+  .info .entr{margin:4px 0 0;color:#fff;border-left:3px solid var(--red);padding-left:10px}
+  form{display:grid;gap:12px;background:var(--steel);border:1px solid var(--line);padding:28px}
+  form h3{font-size:1.6rem;margin-bottom:6px}
+  .fl{margin:0 0 6px;color:var(--mute)}
+  label{display:grid;gap:5px;font-weight:600;font-size:.92rem}
+  input,textarea{font:inherit;color:var(--txt);background:var(--plate2);border:1px solid var(--line);padding:12px 13px;border-radius:0;width:100%}
+  input:focus,textarea:focus{outline:2px solid var(--red);outline-offset:0}
+  textarea::placeholder{color:#7E8892}
+  .send{justify-self:start;border:0;cursor:pointer;font:inherit}
+  .send:disabled{opacity:.6}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .se-form-status{margin:0;font-weight:600}.se-form-status[data-state=ok]{color:#7DDB98}.se-form-status[data-state=err]{color:#FF8A80}
+  .map{display:block;width:100%;height:360px;border:0;margin-top:56px;filter:grayscale(1) invert(.9) contrast(.9)}
+  .route{display:inline-flex;align-items:center;gap:8px;margin-top:6px;color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}.route:hover{color:var(--red)}.route svg{width:18px;height:18px}
+  .flogin{color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:4px 12px}.flogin:hover{color:#fff;border-color:var(--red)}
+
+  footer{padding:32px 0 40px;color:var(--mute);font-size:.92rem;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+  footer p{margin:0}
+
+  .callbar{display:none}
+
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media (max-width:1000px){
+    .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .col:nth-child(2){border-right:0}
+    .col:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  }
+  @media (max-width:860px){
+    .nav{display:none}
+    .top .wrap{gap:12px}
+    .tcall{margin-left:auto}
+    .mtoggle{display:grid;place-items:center;width:44px;height:44px;background:none;border:1px solid var(--line);color:#fff;cursor:pointer;padding:0}
+    .mtoggle span,.mtoggle span::before,.mtoggle span::after{display:block;width:18px;height:2px;background:currentColor;position:relative;transition:transform .25s,background .2s}
+    .mtoggle span::before,.mtoggle span::after{content:"";position:absolute;left:0}
+    .mtoggle span::before{top:-6px}.mtoggle span::after{top:6px}
+    .top.open .mtoggle span{background:transparent}
+    .top.open .mtoggle span::before{transform:translateY(6px) rotate(45deg)}
+    .top.open .mtoggle span::after{transform:translateY(-6px) rotate(-45deg)}
+    .top.open .nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:var(--steel);border-bottom:2px solid var(--red);padding:4px 22px 14px;box-shadow:0 20px 30px -18px rgba(0,0,0,.7)}
+    .top.open .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.1rem;color:var(--t-nav,#fff)}
+    .top.open .nav a:last-child{border-bottom:0}
+    .exam .wrap,.about-grid,.contact-grid{grid-template-columns:1fr;gap:30px}
+    .exam-txt{padding:56px 22px}
+    .exam-img{min-height:240px}
+  }
+  @media (max-width:640px){
+    body{padding-bottom:62px}
+    section{padding:64px 0}
+    .tcall b{display:none}
+    .tcall{padding:0;width:44px;height:44px;justify-content:center}
+    .tcall svg{width:20px;height:20px}
+    .hero{min-height:0}
+    .hero-in{padding-top:56px;padding-bottom:30px}
+    .hero h1{font-size:2.35rem}
+    .hero p.txt{font-size:1.05rem;margin:16px 0 22px}
+    .ctas .btn{flex:1 1 100%;justify-content:center}
+    .badges{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+    .badge{padding:12px 0 0;display:block}
+    .badge::before{display:block;width:10px;height:10px;margin:0 0 8px}
+    .badge b{font-size:.98rem}.badge span{font-size:.8rem;line-height:1.3;display:block}
+    .exam-txt .btn,.send{width:100%;justify-content:center;justify-self:stretch}
+    .map{height:260px;margin-top:40px}
+    footer{padding-bottom:30px}
+    html.se-edit .callbar{display:none}
+    .cols{grid-template-columns:1fr}
+    .col{border-right:0;border-bottom:1px solid var(--line)}
+    .col:last-child{border-bottom:0}
+    form{padding:20px}
+    .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;height:58px;align-items:center;justify-content:center;background:var(--red);color:#fff;text-decoration:none;font-family:"Chakra Petch";font-weight:700;font-size:1.15rem}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Techno Autószerviz – oldal teteje"><span class="mk" aria-hidden="true">T</span><span><b>TECHNO</b><small>Autószerviz, Miskolc</small></span></a>
+    <nav class="nav" id="nav" aria-label="Fő navigáció"></nav>
+    <a class="tcall" id="tcall" href="#">Hívás</a>
+    <button class="mtoggle" id="mtoggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span></button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <img id="heroImg" alt="" fetchpriority="high">
+    <div class="wrap hero-in"><div id="hero"></div><div class="badges" id="badges"></div></div>
+  </div>
+
+  <section id="munkak"><div class="wrap" id="services"></div></section>
+
+  <section class="exam" id="vizsga"><div class="wrap" id="exam"></div></section>
+
+  <section id="rolunk"><div class="wrap about-grid" id="about"></div></section>
+
+  <section class="contact" id="kapcsolat">
+    <div class="wrap">
+      <div id="conHead"></div>
+      <div class="contact-grid">
+        <div id="con"></div>
+        <form data-se-form novalidate>
+          <div id="formHead"></div>
+          <label>Név<input name="name" autocomplete="name" required></label>
+          <label>Telefonszám vagy e-mail<input name="contact" autocomplete="tel" required></label>
+          <label>Autó típusa és a probléma<textarea name="message" rows="4" required placeholder="Pl. Suzuki Swift 2009, kopog a futómű; vagy: műszaki vizsga jövő héten"></textarea></label>
+          <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn red send" id="formBtn">Elküldés</button>
+          <p class="se-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <iframe class="map" id="map" title="Térkép" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#">Hívás</a>
+
+<script src="content.js?v=mx48pbb3"></script>
+<script>
+window.SE_SITE = { id: "techno-autoszerviz-miskolc", name: "Techno Autószerviz", accent: "#E5372B", logo: "assets/logo.svg", demoBadge: true,
+  themeFields: [
+    { key: "accent", label: "Fő szín (piros: gombok, vizsga sáv)", def: "#E5372B" },
+    { key: "bg", label: "Háttérszín", def: "#1F2429" },
+    { key: "nav", label: "Menüpontok színe", def: "#A3ACB5" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, $ = function (q) { return document.querySelector(q); }, esc = SE.esc;
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d.meta.description);
+    var h = d.hero, c = d.contact, short = c.phone;
+
+    $('#tcall').href = SE.tel(c.phone); $('#tcall').innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><b>' + esc(short) + '</b>'; $('#tcall').setAttribute('aria-label', 'Hívás: ' + c.phone);
+    $('#nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + SE.LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('#mtoggle'), top = $('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var o = top.classList.toggle('open'); tg.setAttribute('aria-expanded', o); };
+      $('#nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    $('#callbar').href = SE.tel(c.phone); $('#callbar').textContent = 'Hívás: ' + short;
+
+    var hi = $('#heroImg'); hi.src = h.img; hi.alt = h.alt; hi.setAttribute('data-pi', 'hero.img');
+    $('#hero').innerHTML = T('p', 'hero.kicker', h.kicker, 'kick') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 'txt', 0, 'data-ml') +
+      '<div class="ctas"><a class="btn red" href="' + SE.tel(h.phone) + '">' + T('span', 'hero.btnCall', h.btnCall) + ' ' + T('span', 'hero.phone', h.phone) + '</a>' +
+      '<a class="btn out" href="#kapcsolat">' + T('span', 'hero.btn', h.btn) + '</a></div>';
+    $('#badges').innerHTML = d.badges.map(function (b, i) { return '<div class="badge"' + SE.LI('badges', i) + '><div>' + T('b', 'badges.' + i + '.title', b.title) + T('span', 'badges.' + i + '.text', b.text) + '</div></div>'; }).join('');
+
+    var s = d.services;
+    $('#services').innerHTML = T('h2', 'services.title', s.title, 'rv', 1) + T('p', 'services.text', s.text, 'lead') +
+      '<div class="sheet"><div class="sheet-head"><span><b>Munkalap</b> – Techno Autószerviz</span><span>Személyautó és kisteherautó 3,5 t-ig</span></div><div class="cols">' +
+      s.groups.map(function (g, i) { var p = 'services.groups.' + i;
+        return '<div class="col"' + SE.LI('services.groups', i) + '>' + T('h3', p + '.title', g.title) + '<ul>' +
+          g.items.map(function (it, j) { return '<li' + SE.LI(p + '.items', j) + ' data-p="' + p + '.items.' + j + '">' + esc(it) + '</li>'; }).join('') + '</ul></div>'; }).join('') +
+      '</div></div>';
+
+    var e = d.exam;
+    $('#exam').innerHTML = '<div class="exam-txt">' + T('h2', 'exam.title', e.title, '', 1) + T('p', 'exam.text', e.text, '', 0, 'data-ml') +
+      '<a class="btn" href="#kapcsolat">' + T('span', 'exam.btn', e.btn) + '</a></div><div class="exam-img">' + SE.IMG('exam.img', e.img, e.alt) + '</div>';
+
+    var a = d.about;
+    $('#about').innerHTML = '<div>' + T('h2', 'about.title', a.title, 'rv', 1) + T('p', 'about.text', a.text, '', 0, 'data-ml') +
+      T('p', 'about.quoteTitle', a.quoteTitle, 'points-t') +
+      '<ul class="points">' + a.points.map(function (x, i) { return '<li' + SE.LI('about.points', i) + ' data-p="about.points.' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<figure class="about-img">' + SE.IMG('about.img', a.img, a.alt) + '<figcaption>A műhely a Martin Károly utcában</figcaption></figure>';
+
+    $('#conHead').innerHTML = T('h2', 'contact.title', c.title, 'rv', 1);
+    $('#con').innerHTML = '<div class="hours">' + c.hours.map(function (x, i) { return '<div' + SE.LI('contact.hours', i) + '>' + T('b', 'contact.hours.' + i + '.d', x.d) + T('span', 'contact.hours.' + i + '.h', x.h) + '</div>'; }).join('') + '</div>' +
+      '<div class="info">' +
+        '<div><span class="k">Cím</span>' + T('span', 'contact.address', c.address, 'v') + T('p', 'contact.entrance', c.entrance, 'entr') + '</div>' +
+        '<div><span class="k">Telefon</span><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a></div>' +
+        '<div><span class="k">E-mail</span><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></div>' +
+      '</div>';
+    $('#formHead').innerHTML = T('h3', 'form.title', d.form.title) + T('p', 'form.text', d.form.text, 'fl');
+    $('#formBtn').innerHTML = T('span', 'form.btn', d.form.btn);
+
+    var m = $('#map'), src = 'https://www.google.com/maps?q=' + encodeURIComponent(c.address) + '&output=embed';
+    if (m.getAttribute('src') !== src) m.setAttribute('src', src);
+    var rt = $('#route'); if (!rt) { rt = document.createElement('a'); rt.id = 'route'; rt.className = 'route'; rt.target = '_blank'; rt.rel = 'noopener'; $('#con .info').appendChild(rt); }
+    if (!rt.isConnected || !rt.closest('#con')) $('#con .info').appendChild(rt);
+    rt.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.address);
+    rt.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>' + T('span', 'contact.route', c.route || 'Útvonaltervezés');
+
+    $('#foot').innerHTML = T('p', 'footer.text', d.footer.text) + '<p>' + esc(c.address) + ' – <a href="' + SE.tel(c.phone) + '">' + esc(c.phone) + '</a> · <a class="flogin" href="' + (SE.dir ? SE.dir('admin/') : 'admin/') + '" rel="nofollow">Belépés</a></p>';
+
+    var els = document.querySelectorAll('.rv:not(.in)');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (x) { x.classList.add('in'); }); return; }
+    if (!window._rvObs) window._rvObs = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); window._rvObs.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (x) { window._rvObs.observe(x); });
+  } };
+</script>
+<script src="engine/se-config.js?v=mx48pbb3"></script>
+<script src="engine/se-core.js?v=mx48pbb3"></script>
+</body>
+</html>
