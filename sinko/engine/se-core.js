@@ -14,6 +14,8 @@
   var DEMO = !S.production && /[?&]demo\b/.test(location.search); /* bemutató szerkesztő: belépés és mentés nélkül (éles oldalon kikapcsolva) */
   var EDIT = DEMO || /[?&]edit\b/.test(location.search);
   var SE = window.SE = { site: S, config: C, edit: EDIT, demo: DEMO, base: base };
+  /* mappára mutató link: helyi fájlként (file://) megnyitva kell az index.html is, különben a böngésző a mappa listáját mutatja */
+  SE.dir = function (p) { return location.protocol === 'file:' ? p + 'index.html' : p; };
 
   /* ---------- segédek a render()-hez ---------- */
   SE.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -59,7 +61,7 @@
           fetch(C.supabaseUrl + '/rest/v1/' + C.messages, { method: 'POST', headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(body) }).catch(function () { });
           setTimeout(function () {
             if (btn) btn.disabled = false; f.reset(); st.dataset.state = 'ok';
-            st.innerHTML = 'Köszönjük! Üzenetét megkaptuk, hamarosan jelentkezünk.<br><small style="font-weight:500">Bemutató: az üzenet már ott van az admin felületen – <a href="admin/?demo" style="color:inherit">nézze meg itt</a>.</small>';
+            st.innerHTML = 'Köszönjük! Üzenetét megkaptuk, hamarosan jelentkezünk.<br><small style="font-weight:500">Bemutató: az üzenet már ott van az admin felületen – <a href="' + SE.dir('admin/') + '?demo" style="color:inherit">nézze meg itt</a>.</small>';
           }, 600);
           return;
         }
@@ -98,7 +100,7 @@
       '@media(max-width:600px){.se-demo-badge{left:10px;right:10px;bottom:74px;justify-content:space-between;padding:8px 8px 8px 14px;font-size:13px}.se-demo-badge span{display:none}}';
     document.head.appendChild(st);
     var b = document.createElement('div'); b.className = 'se-demo-badge'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Bemutató');
-    b.innerHTML = '<span>Bemutató oldal ·</span><a href="?demo">Szerkesztés kipróbálása</a><a href="admin/?demo">Admin</a><button type="button" aria-label="Bezárás">×</button>';
+    b.innerHTML = '<span>Bemutató oldal ·</span><a href="?demo">Szerkesztés kipróbálása</a><a href="' + SE.dir('admin/') + '?demo">Admin</a><button type="button" aria-label="Bezárás">×</button>';
     b.querySelector('button').onclick = function () { b.remove(); };
     document.body.appendChild(b);
   }

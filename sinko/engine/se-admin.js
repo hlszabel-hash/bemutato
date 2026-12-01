@@ -4,6 +4,7 @@
 (function () {
   var C = window.SE_CONFIG, A = window.SE_ADMIN, sb = null, user = null, msgs = [], filter = 'all';
   var acc = A.accent || '#7cc4a4', home = A.home || '../';
+  if (location.protocol === 'file:' && home.slice(-1) === '/') home += 'index.html'; /* helyi fájlként a mappa helyett az oldal nyíljon meg */
   var DEMO = !A.production && /[?&]demo\b/.test(location.search); /* éles oldalon nincs bemutató admin */
   function ago(h) { return new Date(Date.now() - h * 3600e3).toISOString(); }
   var SAMPLE = (A.demoMessages || [
