@@ -8,7 +8,9 @@
      form[data-se-form]       kapcsolati űrlap -> site_messages tábla (name, contact, message mezők) */
 (function () {
   var C = window.SE_CONFIG, S = window.SE_SITE;
-  var base = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
+  var src0 = document.currentScript && document.currentScript.src || '';
+  var base = src0.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+  var ver = (src0.match(/\?v=[^&#]*/) || [''])[0]; /* gyorsítótár-törlő verzió, a publish.mjs teszi rá */
   var DEMO = /[?&]demo\b/.test(location.search);          /* bemutató szerkesztő: belépés és mentés nélkül */
   var EDIT = DEMO || /[?&]edit\b/.test(location.search);
   var SE = window.SE = { site: S, config: C, edit: EDIT, demo: DEMO, base: base };
@@ -37,7 +39,7 @@
       if (f._se) return; f._se = 1;
       f.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (EDIT) return;
+        if (EDIT && !DEMO) return; /* valódi szerkesztésnél nem küldünk, bemutatóban igen */
         var st = f.querySelector('.se-form-status') || f.appendChild(Object.assign(document.createElement('p'), { className: 'se-form-status' }));
         var v = function (n) { var x = f.querySelector('[name="' + n + '"]'); return x ? x.value.trim() : ''; };
         if (f.querySelector('[name="website"]') && v('website')) return; /* csapda a robotoknak */
@@ -72,7 +74,7 @@
   }
 
   /* ---------- indulás ---------- */
-  function loadEditor() { var s = document.createElement('script'); s.src = base + 'se-editor.js'; document.body.appendChild(s); }
+  function loadEditor() { var s = document.createElement('script'); s.src = base + 'se-editor.js' + ver; document.body.appendChild(s); }
   function fetchContent() {
     return fetch(C.supabaseUrl + '/rest/v1/' + C.table + '?select=data&id=eq.' + encodeURIComponent(S.id), {
       headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + C.supabaseAnonKey }
