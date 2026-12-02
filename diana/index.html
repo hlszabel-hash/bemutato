@@ -105,6 +105,8 @@
   .roomgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
   .room{display:flex;flex-direction:column}
   .room img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:var(--arch)}
+  .noimg{width:100%;aspect-ratio:4/3.4;border-radius:var(--arch);background:linear-gradient(160deg,var(--pine2),var(--pine));color:var(--honey);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
+  .noimg b{font-family:inherit;font-size:1.6rem;color:#fff;font-weight:600}.noimg span{color:rgba(255,255,255,.75);font-size:.95rem}
   .room .tag{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 10px;border-bottom:2px solid var(--pine);padding-bottom:10px}
   .room h3{font-size:1.7rem;color:var(--pine)}
   .room .beds{color:var(--muted);font-size:.95rem}
@@ -293,7 +295,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callfab" id="callfab" href="tel:+3699329013">Hívás most</a>
 
-<script src="content.js?v=mx5ojnni"></script>
+<script src="content.js?v=mx5or3j9"></script>
 <script>
 window.SE_SITE = { id: "diana-panzio-sopron", name: "Diána Panzió és Vendéglő", accent: "#e3a33b", logo: "assets/logo.svg", demoBadge: true, zoom: "#about img, #rooms img, #resto img, #area img, #gallery img",
   themeFields: [
@@ -326,12 +328,19 @@ window.SE_SITE = { id: "diana-panzio-sopron", name: "Diána Panzió és Vendégl
     $('about').innerHTML = '<figure class="rv">' + SE.IMG('about.img', a.img, a.alt) + '</figure><div>' + T('h2', 'about.title', a.title, 'rv', 1) +
       T('p', 'about.text', a.text, 'lead', 0, 'data-ml') + '<ul class="ticks">' + list('li', 'about.points', a.points) + '</ul></div>';
 
-    /* szobák */
+    /* szobák – fotó nélküli szobánál díszes csempe (szerkesztéskor feltölthető helyőrző) */
+    var ED = /[?&](demo|edit)(&|=|$)/.test(location.search);
+    var PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340"><rect width="400" height="340" fill="#eef2ea"/><text x="200" y="180" font-family="sans-serif" font-size="22" fill="#55625b" text-anchor="middle">Kattints a fotó feltöltéséhez</text></svg>');
+    function roomImg(p, x) {
+      if (x.img) return SE.IMG(p + '.img', x.img, x.alt);
+      if (ED) return SE.IMG(p + '.img', PH, '');
+      return '<div class="noimg" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="18" r="6"/><circle cx="44" cy="18" r="6"/><circle cx="32" cy="34" r="4.5"/><path d="M8 52v-8a10 10 0 0 1 10-10h4M56 52v-8a10 10 0 0 0-10-10h-4M24 54v-5a8 8 0 0 1 16 0v5"/></svg><b>' + esc(x.name) + '</b><span>' + esc(x.beds) + ' · ideális családoknak</span></div>';
+    }
     var r = d.rooms;
     $('rooms').innerHTML = '<div class="head">' + T('h2', 'rooms.title', r.title, 'rv', 1) + T('p', 'rooms.intro', r.intro, 'lead') + '</div>' +
       '<div class="roomgrid">' + r.items.map(function (x, i) {
         var p = 'rooms.items.' + i;
-        return '<article class="room rv"' + SE.LI('rooms.items', i) + '>' + SE.IMG(p + '.img', x.img, x.alt) +
+        return '<article class="room rv"' + SE.LI('rooms.items', i) + '>' + roomImg(p, x) +
           '<div class="tag">' + T('h3', p + '.name', x.name) + T('span', p + '.beds', x.beds, 'beds') + '</div><ul>' +
           x.prices.map(function (v, j) { return '<li' + SE.LI(p + '.prices', j) + ' data-p="' + p + '.prices.' + j + '">' + esc(v) + '</li>'; }).join('') + '</ul></article>';
       }).join('') + '</div>' +
@@ -383,7 +392,7 @@ window.SE_SITE = { id: "diana-panzio-sopron", name: "Diána Panzió és Vendégl
     [].forEach.call(document.querySelectorAll('.rv:not(.in)'), function (e) { window._rvObs.observe(e); });
   } };
 </script>
-<script src="engine/se-config.js?v=mx5ojnni"></script>
-<script src="engine/se-core.js?v=mx5ojnni"></script>
+<script src="engine/se-config.js?v=mx5or3j9"></script>
+<script src="engine/se-core.js?v=mx5or3j9"></script>
 </body>
 </html>
