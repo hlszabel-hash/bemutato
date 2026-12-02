@@ -11,7 +11,7 @@ window.SE_DEFAULTS = {
     { label: "Munkáim", href: "#munkaim" },
     { label: "Időpont", href: "#idopont" }
   ],
-  brand: { name: "Belvárosi Kozmetika", sub: "és Sminktetováló Szalon", logo: "assets/logo.svg" },
+  brand: { name: "Belvárosi Kozmetika", sub: "és Sminktetováló Szalon", logo: "assets/logo-ecset.svg" },
   hero: {
     kicker: "Kozmetika Békéscsaba belvárosában",
     title: "Bőrápolás, smink és sminktetoválás egy kézből",
