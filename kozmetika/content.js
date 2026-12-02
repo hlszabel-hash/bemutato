@@ -18,8 +18,8 @@ window.SE_DEFAULTS = {
     text: "Dr. Vigné Matvon Mária szalonjában a gépi arckezelésektől a szempilla-építésen át a tartós szemöldökig mindenre időt szánunk. Hétfőtől szombatig, előre egyeztetett időpontban.",
     btn: "Időpontot kérek",
     btn2: "Árlista",
-    img: "assets/foto/szemoldok-tetovalas.jpg",
-    alt: "Frissen elkészült, természetes hatású szemöldöktetoválás"
+    img: "assets/foto/ecsetek.jpg",
+    alt: "Sminkecsetek rózsaszín és bordó háttéren"
   },
   pmu: {
     title: "Sminktetoválás",
