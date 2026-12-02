@@ -39,7 +39,7 @@ window.SE_DEFAULTS = {
         prices: ["1 fő – 17 000 Ft", "2 fő – 23 000 Ft", "3 fő – 29 000 Ft"] },
       { name: "Superior", beds: "3–4 ágyas szoba", img: "assets/szoba2.jpg", alt: "Tágas, világos szoba étkezőasztallal és franciaággyal",
         prices: ["1 fő – 18 000 Ft", "2 fő – 24 000 Ft", "3 fő – 31 000 Ft", "4 fő – 36 000 Ft"] },
-      { name: "Family", beds: "4–5 ágyas szoba", img: "", alt: "",
+      { name: "Family", beds: "4–5 ágyas szoba", img: "assets/szoba3.jpg", alt: "Családi szoba két egybenyíló helyiséggel",
         prices: ["2 fő – 29 000 Ft", "5 fő – 49 000 Ft"] }
     ],
     notes: [
