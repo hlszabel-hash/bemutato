@@ -106,11 +106,43 @@
     b.querySelector('button').onclick = function () { b.remove(); };
     document.body.appendChild(b);
   }
+  /* képnagyító: SE_SITE.zoom = a nagyítható képek CSS-választója (pl. "#gal img"); szerkesztéskor ki van kapcsolva */
+  function zoom() {
+    if (!S.zoom || EDIT) return;
+    var st = document.createElement('style');
+    st.textContent = S.zoom + '{cursor:zoom-in}' +
+      '.se-lb{position:fixed;inset:0;z-index:2147480500;background:rgba(10,10,12,.94);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}' +
+      '.se-lb.open{opacity:1;pointer-events:auto}.se-lb img{max-width:92vw;max-height:80vh;object-fit:contain;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}' +
+      '.se-lb button{position:absolute;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font:400 28px/1 system-ui,sans-serif;cursor:pointer}' +
+      '.se-lb button:hover{background:' + (S.accent || '#888') + '}.se-lb .x{top:18px;right:18px}.se-lb .pv{left:18px;top:50%;margin-top:-25px}.se-lb .nx{right:18px;top:50%;margin-top:-25px}' +
+      '.se-lb p{position:absolute;bottom:18px;left:0;right:0;margin:0;text-align:center;color:rgba(255,255,255,.8);font:400 15px/1.4 system-ui,sans-serif;padding:0 20px}' +
+      '@media(max-width:600px){.se-lb .pv,.se-lb .nx{top:auto;bottom:56px;margin:0}}';
+    document.head.appendChild(st);
+    var lb = document.createElement('div'); lb.className = 'se-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Kép nagyítva');
+    lb.innerHTML = '<button class="x" type="button" aria-label="Bezárás">×</button><button class="pv" type="button" aria-label="Előző">‹</button><img alt=""><button class="nx" type="button" aria-label="Következő">›</button><p></p>';
+    document.body.appendChild(lb);
+    var li = lb.querySelector('img'), lc = lb.querySelector('p'), list = [], cur = 0, ov = '';
+    function show(i) { cur = (i + list.length) % list.length; var im = list[cur]; li.src = im.currentSrc || im.src; li.alt = im.alt; lc.textContent = (im.alt ? im.alt + '  ' : '') + '(' + (cur + 1) + '/' + list.length + ')'; }
+    function close() { lb.classList.remove('open'); document.documentElement.style.overflow = ov; }
+    document.addEventListener('click', function (e) {
+      var im = e.target.closest && e.target.closest(S.zoom); if (!im || im.tagName !== 'IMG') return;
+      e.preventDefault(); list = [].slice.call(document.querySelectorAll(S.zoom)).filter(function (x) { return x.tagName === 'IMG'; });
+      var one = list.length < 2; lb.querySelector('.pv').style.display = lb.querySelector('.nx').style.display = one ? 'none' : '';
+      show(list.indexOf(im)); ov = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; lb.classList.add('open');
+    });
+    lb.querySelector('.x').onclick = close;
+    lb.querySelector('.pv').onclick = function (e) { e.stopPropagation(); show(cur - 1); };
+    lb.querySelector('.nx').onclick = function (e) { e.stopPropagation(); show(cur + 1); };
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    addEventListener('keydown', function (e) { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+    var tx = 0; lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50 && list.length > 1) show(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
+  }
   function boot() {
     SE.render(SE.merge(null)); /* azonnal az alapértelmezett tartalom, nincs villogás */
     if (DEMO) { fetchContent().then(loadEditor); return; }
     if (EDIT) { loadEditor(); return; }
-    fetchContent(); demoBadge();
+    fetchContent(); demoBadge(); zoom();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

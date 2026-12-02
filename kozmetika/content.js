@@ -105,9 +105,9 @@ window.SE_DEFAULTS = {
     images: [
       { src: "assets/foto/szempilla-epites.jpg", alt: "Szempilla-építés közelről" },
       { src: "assets/foto/alkalmi-smink.jpg", alt: "Alkalmi smink" },
-      { src: "assets/foto/menyasszonyi-smink.jpg", alt: "Menyasszonyi smink és frizura" },
-      { src: "assets/foto/szem-smink.jpg", alt: "Szemsmink részletek" },
-      { src: "assets/foto/smink-portre.jpg", alt: "Nappali smink" },
+      { src: "assets/foto/menyasszonyi-smink.jpg", alt: "Szemöldöktetoválás előtte és utána" },
+      { src: "assets/foto/szem-smink.jpg", alt: "Menyasszonyi smink és frizura" },
+      { src: "assets/foto/smink-portre.jpg", alt: "Szemsmink részletek" },
       { src: "assets/foto/sminktetovalas-munkak.jpg", alt: "Válogatás a szalon sminktetoválás munkáiból" }
     ]
   },
