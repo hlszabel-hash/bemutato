@@ -149,6 +149,7 @@
   .gal figure{margin:0;grid-column:span 2}
   .gal figure:nth-child(5n+1),.gal figure:nth-child(5n+2){grid-column:span 3}
   .gal img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+  .gal figure{overflow:hidden;border-radius:14px}.gal img{transition:transform .4s}.gal figure:hover img{transform:scale(1.04)}
 
   /* foglalás */
   .book{background:var(--pine);color:#dfe9e1}
@@ -292,9 +293,9 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callfab" id="callfab" href="tel:+3699329013">Hívás most</a>
 
-<script src="content.js?v=mx4hmbmf"></script>
+<script src="content.js?v=mx5ojnni"></script>
 <script>
-window.SE_SITE = { id: "diana-panzio-sopron", name: "Diána Panzió és Vendéglő", accent: "#e3a33b", logo: "assets/logo.svg", demoBadge: true,
+window.SE_SITE = { id: "diana-panzio-sopron", name: "Diána Panzió és Vendéglő", accent: "#e3a33b", logo: "assets/logo.svg", demoBadge: true, zoom: "#about img, #rooms img, #resto img, #area img, #gallery img",
   themeFields: [
     { key: "accent", label: "Kiemelő szín (méz: gombok, kiemelések)", def: "#e3a33b" },
     { key: "pine", label: "Fő szín (fenyőzöld: nyitókép, sötét sávok)", def: "#1d3a2e" },
@@ -382,7 +383,7 @@ window.SE_SITE = { id: "diana-panzio-sopron", name: "Diána Panzió és Vendégl
     [].forEach.call(document.querySelectorAll('.rv:not(.in)'), function (e) { window._rvObs.observe(e); });
   } };
 </script>
-<script src="engine/se-config.js?v=mx4hmbmf"></script>
-<script src="engine/se-core.js?v=mx4hmbmf"></script>
+<script src="engine/se-config.js?v=mx5ojnni"></script>
+<script src="engine/se-core.js?v=mx5ojnni"></script>
 </body>
 </html>
