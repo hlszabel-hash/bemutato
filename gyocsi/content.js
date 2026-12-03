@@ -10,7 +10,7 @@ window.SE_DEFAULTS = {
     title: "Dr. Gyócsi Katalin – fogorvos, szájsebész, Kaposvár",
     description: "Fogorvosi és szájsebészeti magánrendelés Kaposváron 1998 óta: implantátum, fogpótlás, esztétikus és konzerváló fogászat. Időpontkérés: +36 30 986 8125."
   },
-  brand: { name: "Dr. Gyócsi Katalin", role: "fogorvos, szájsebész", logo: "assets/logo.svg" },
+  brand: { name: "Dr. Gyócsi Katalin", role: "fogorvos, szájsebész", logo: "assets/logo-monogram.svg" },
   hero: {
     kicker: "Magánrendelés Kaposváron, 1998 óta",
     title: "Nyugodt kezelés, szakorvosi kézből",
