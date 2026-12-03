@@ -27,32 +27,22 @@ window.SE_DEFAULTS = {
   ] },
   services: {
     title: "Amit gyártunk és vállalunk",
-    text: "Üvegesként kezdtük, ma a fa nyílászárótól a tükörig szinte mindent egy helyen intézünk. Válassza ki, mire van szüksége – a részleteket telefonon vagy a helyszínen beszéljük meg.",
+    text: "Üvegesként kezdtük, ma a fa nyílászárótól a tükörig szinte mindent egy helyen intézünk. A részleteket telefonon vagy a helyszíni felméréskor beszéljük meg.",
     groups: [
-      { title: "Nyílászárók és épületasztalos-munkák", items: [
-        { title: "Fa bejárati és kültéri ajtók, ablakok", text: "H5 profilrendszerrel, hossztoldott borovi fenyőből, CE minősítéssel." },
-        { title: "Egyedi nyílászárók", text: "Más fafajtákból is, műemlék épületekhez, pincékhez, présházakhoz." },
-        { title: "Beltéri ajtók", text: "FRI-DOOR és SAX beltéri ajtók, Hörmann fémajtók forgalmazása." },
-        { title: "Lépcsők", text: "Elkészítjük és a helyszínen beszereljük." },
-        { title: "Kerítések, kertkapuk", text: "Gyártás és szerelés egy kézből." },
-        { title: "Spaletta, redőny, műanyag ablak", text: "Kiegészítők és alternatívák a fa nyílászáró mellé." }
-      ] },
-      { title: "Bútorgyártás", items: [
-        { title: "Irodai és kereskedelmi bútorok", text: "Pultok, irodaberendezés, üzletek bútorzata." },
-        { title: "Beépített szekrények", text: "Méretre, akár lépcső alá vagy ferde falhoz." },
-        { title: "Konyhabútorok, asztalok", text: "Egyedi méretben, a helyiséghez igazítva." }
-      ] },
-      { title: "Üveg és tükör", items: [
-        { title: "Hőszigetelt üvegezés", text: "2 és 3 rétegű Climaguard Premium üveg argon töltéssel, K = 0,5–1,4." },
-        { title: "Üvegfajták", text: "Sík-, katedrál-, drótbetétes és ragasztott biztonsági üveg." },
-        { title: "Helyszíni üvegezés és javítás", text: "Törött üveg cseréje, üvegezés a helyszínen." },
-        { title: "Tükrök és keretezés", text: "Tükör méretre vágva, tükör- és képkeretezés." }
-      ] },
-      { title: "Faanyag", items: [
-        { title: "Fűrész- és lemezáru", text: "OSB és egyéb lemezek, fűrészáru." },
-        { title: "Épületfa", text: "Rétegragasztott gerenda, KRH, BSH." }
-      ] }
-    ]
+      { title: "Ajtók és ablakok", img: "assets/munkak/ajto-ketszarnyu-uveges.jpg", alt: "Kétszárnyú, üvegbetétes fa bejárati ajtó",
+        text: "Fa bejárati ajtók és ablakok saját üzemből, CE minősítéssel – egyedi méretre, régi házhoz és műemlékhez is.",
+        items: ["Fa bejárati ajtók", "Fa ablakok H5 profillal", "Beltéri ajtók (FRI-DOOR, SAX)", "Hörmann fémajtók", "Spaletta, redőny", "Kerítések, kertkapuk"] },
+      { title: "Lépcsők", img: "assets/munkak/lepcso-vilagos.jpg", alt: "Világos fa lépcső fa korláttal",
+        text: "Fa lépcsők méretre gyártva, korláttal együtt, a helyszínen beszerelve.",
+        items: ["Beltéri fa lépcsők", "Korlátok", "Helyszíni beszerelés"] },
+      { title: "Egyedi bútorok", img: "assets/munkak/szekreny-lepcso-alatt.jpg", alt: "Lépcső alá épített szekrény matt üvegbetétes ajtókkal",
+        text: "Beépített szekrények akár lépcső alá vagy ferde falhoz, irodai és üzleti bútorok, konyhák.",
+        items: ["Beépített szekrények", "Irodai és üzleti bútorok", "Konyhabútorok, asztalok"] },
+      { title: "Üveg és tükör", img: "assets/munkak/muhely-uvegbehelyezes.jpg", alt: "Hőszigetelt üveg behelyezése ablakkeretbe a műhelyben",
+        text: "Üvegesként indultunk: hőszigetelt üvegezés, helyszíni üvegcsere, tükrök méretre vágva.",
+        items: ["2–3 rétegű hőszigetelt üveg argonnal", "Sík-, katedrál-, drótbetétes és biztonsági üveg", "Helyszíni üvegezés, javítás", "Tükör-, kép- és tükörkeretezés"] }
+    ],
+    note: "Faanyag is kapható: fűrész- és lemezáru, OSB, rétegragasztott gerenda (KRH, BSH)."
   },
   sites: {
     title: "Két telephely, egy csapat",
@@ -75,13 +65,28 @@ window.SE_DEFAULTS = {
   },
   gallery: {
     title: "Elkészült munkák",
-    text: "Lépcsők és lépcső alá épített szekrények a saját műhelyünkből.",
+    text: "Ajtók, ablakok, lépcsők és bútorok a saját műhelyünkből. Kattintson egy képre a nagyításhoz.",
+    cats: [{ id: "ajtok", label: "Ajtók" }, { id: "ablakok", label: "Ablakok" }, { id: "lepcsok", label: "Lépcsők" }, { id: "butorok", label: "Bútorok" }, { id: "muhely", label: "Műhely" }],
     images: [
-      { src: "assets/ref-4.jpg", alt: "Lépcső alatti beépített szekrény matt üvegbetétes ajtókkal" },
-      { src: "assets/ref-1.jpg", alt: "Világos fa lépcső korláttal, felülnézetből" },
-      { src: "assets/ref-6.jpg", alt: "Lépcső alá épített, üvegbetétes tárolószekrény" },
-      { src: "assets/ref-3.jpg", alt: "Sötétre pácolt fa lépcső fa korláttal" },
-      { src: "assets/ref-7.jpg", alt: "Lépcső alatti gardrób nyitott ajtókkal, akasztórúddal" }
+      { src: "assets/munkak/ajto-ketszarnyu-uveges.jpg", cat: "ajtok", alt: "Kétszárnyú, üvegbetétes fa bejárati ajtó" },
+      { src: "assets/munkak/lepcso-vilagos.jpg", cat: "lepcsok", alt: "Világos fa lépcső fa korláttal, felülnézetből" },
+      { src: "assets/munkak/ablak-ketszarnyu.jpg", cat: "ablakok", alt: "Kétszárnyú, pácolt fa ablak" },
+      { src: "assets/munkak/szekreny-lepcso-alatt.jpg", cat: "butorok", alt: "Lépcső alatti beépített szekrény matt üvegbetétes ajtókkal" },
+      { src: "assets/munkak/ajto-kazettas-uvegcsikos.jpg", cat: "ajtok", alt: "Kazettás fa bejárati ajtó keskeny üvegsávokkal" },
+      { src: "assets/munkak/muhely-uvegbehelyezes.jpg", cat: "muhely", alt: "Hőszigetelt üveg behelyezése ablakkeretbe a műhelyben" },
+      { src: "assets/munkak/ajto-atlos-uveges.jpg", cat: "ajtok", alt: "Fa bejárati ajtó átlós osztású üvegezéssel" },
+      { src: "assets/munkak/lepcso-sotet.jpg", cat: "lepcsok", alt: "Sötétre pácolt fa lépcső fa korláttal" },
+      { src: "assets/munkak/ablak-nyitott.jpg", cat: "ablakok", alt: "Nyitott fa ablak hőszigetelt üveggel" },
+      { src: "assets/munkak/szekreny-ferde.jpg", cat: "butorok", alt: "Lépcső alá épített, üvegbetétes tárolószekrény" },
+      { src: "assets/munkak/ajto-sotet-modern.jpg", cat: "ajtok", alt: "Sötét, modern fa ajtó matt üvegbetétekkel" },
+      { src: "assets/munkak/muhely-keret.jpg", cat: "muhely", alt: "Ablakkeret összeállítása a műhelyben" },
+      { src: "assets/munkak/ajto-ketszarnyu-tolgy.jpg", cat: "ajtok", alt: "Kétszárnyú, tölgyszínű fa ajtó üvegbetéttel" },
+      { src: "assets/munkak/gardrob-nyitott.jpg", cat: "butorok", alt: "Lépcső alatti gardrób nyitott ajtókkal, akasztórúddal" },
+      { src: "assets/munkak/ajto-nyers-ovalis.jpg", cat: "ajtok", alt: "Felületkezelés előtti fa ajtó ovális mintával" },
+      { src: "assets/munkak/muhely-uvegezes.jpg", cat: "muhely", alt: "Üvegezés vákuumos emelővel a műhelyben" },
+      { src: "assets/munkak/ajto-nyers-kazettas.jpg", cat: "ajtok", alt: "Felületkezelés előtti kazettás fa ajtó" },
+      { src: "assets/munkak/szekreny-lepcso-melle.jpg", cat: "butorok", alt: "Lépcső alatti szekrény nyitott polcokkal" },
+      { src: "assets/munkak/ajto-nyers-dombormintas.jpg", cat: "ajtok", alt: "Felületkezelés előtti fa ajtó díszmintával" }
     ]
   },
   quote: {

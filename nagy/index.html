@@ -49,8 +49,8 @@
   .top .wrap{display:flex;align-items:center;gap:22px;height:64px}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
   .brand img{width:40px;height:40px}
-  .brand b{font-size:1.15rem;font-weight:800;font-variation-settings:var(--semi);line-height:1.05}
-  .brand small{display:block;font-weight:400;font-size:.75rem;color:var(--mist);font-variation-settings:"wdth" 100}
+  .brand b{display:block;font-size:1.6rem;font-weight:800;font-variation-settings:var(--cond);line-height:1;letter-spacing:-.005em}.brand b::after{content:"";display:inline-block;width:.32em;height:.32em;background:var(--pine);margin-left:.12em}
+  .brand small{display:block;font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);font-variation-settings:"wdth" 100;margin-top:4px}
   .nav{display:flex;gap:22px;font-size:.95rem}
   .nav a{text-decoration:none;color:#D5DDDA}
   .nav a:hover{color:#fff}
@@ -79,16 +79,20 @@
 
   /* szolgáltatások */
   section{padding:clamp(70px,9vw,120px) 0}
-  .svc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(30px,5vw,80px);align-items:start}
-  .svc-head{position:sticky;top:100px}
-  .svc-head .lead{margin-top:22px}
-  .group{border-top:3px solid var(--ink);padding-top:18px;margin-bottom:46px}
-  .group:last-child{margin-bottom:0}
-  .group h3{font-size:1.75rem;font-weight:800;margin-bottom:8px}
-  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
-  .item{padding:16px 0;border-bottom:1px solid var(--line)}
-  .item h4{margin:0 0 4px;font-size:1.02rem;font-weight:700}
-  .item p{margin:0;color:var(--steel);font-size:.95rem;line-height:1.5}
+  .svc-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:44px}
+  .svc-head .lead{margin:0}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:#fff;border-radius:3px;overflow:hidden;display:flex;flex-direction:column;border-bottom:4px solid var(--pine)}
+  .card figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--line)}
+  .card figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .card:hover figure img{transform:scale(1.04)}
+  .card .cb{padding:20px 20px 22px}
+  .card h3{font-size:1.75rem;font-weight:800}
+  .card .cb>p{margin:10px 0 14px;color:var(--steel);font-size:.95rem;line-height:1.5}
+  .card ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+  .card li{padding:7px 0 7px 18px;border-top:1px solid var(--line);position:relative}
+  .card li::before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;background:var(--pine)}
+  .svc-note{margin:26px 0 0;color:var(--steel);font-size:.95rem}
 
   /* telephelyek */
   .sites{background:var(--ink);color:var(--paper)}
@@ -115,11 +119,15 @@
   /* galéria */
   .gal-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
   .gal-head .lead{margin:0}
-  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
-  .gal figure{margin:0;overflow:hidden;border-radius:3px;background:var(--line)}
-  .gal img{width:100%;aspect-ratio:4/5;object-fit:cover}
-  .gal figure:last-child:nth-child(3n+2){grid-column:span 2;position:relative}
-  .gal figure:last-child:nth-child(3n+2) img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+  .filt{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+  .filt button{font:inherit;font-weight:600;font-size:.92rem;padding:9px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .filt button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .filt button:hover{border-color:var(--pine-d)}
+  .gal{columns:4 220px;column-gap:14px;margin-top:26px}
+  .gal figure{margin:0 0 14px;break-inside:avoid;overflow:hidden;border-radius:3px;background:var(--line)}
+  .gal figure[hidden]{display:none}
+  .gal img{width:100%;height:auto;display:block;transition:transform .4s}
+  .gal figure:hover img{transform:scale(1.03)}
 
   /* ajánlat + kapcsolat */
   .quote{background:var(--paper);border-top:1px solid var(--line)}
@@ -167,8 +175,9 @@
     .top.open .nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:var(--ink);border-bottom:3px solid var(--pine);padding:4px 22px 12px;box-shadow:0 20px 30px -18px rgba(0,0,0,.6)}
     .top.open .nav a{padding:14px 0;border-bottom:1px solid #2E383D;font-size:1.1rem;color:#fff}
     .top.open .nav a:last-child{border-bottom:0}
-    .svc,.q-grid{grid-template-columns:1fr}
-    .svc-head{position:static}
+    .q-grid{grid-template-columns:1fr}
+    .svc-head{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr 1fr}
     .facts{grid-template-columns:1fr 1fr}
     .facts div:nth-child(3){padding-left:0;border-left:0}
     .facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18)}
@@ -183,10 +192,10 @@
     .q-form .btn{justify-self:stretch;justify-content:center}
     .brand small{display:none}
     .items,.plates,.why-grid{grid-template-columns:1fr}
-    .gal{grid-template-columns:1fr 1fr;gap:10px}
-    .gal figure:last-child:nth-child(n){grid-column:auto}
-    .gal figure:last-child:nth-child(odd){grid-column:span 2}
-    .gal figure:last-child:nth-child(n){position:static}.gal figure:last-child:nth-child(n) img{position:static;aspect-ratio:4/5;height:auto}.gal figure:last-child:nth-child(odd) img{aspect-ratio:16/10}
+    .gal{columns:2;column-gap:10px}.gal figure{margin-bottom:10px}
+    .cards{grid-template-columns:1fr}
+    .card{flex-direction:row}.card figure{width:38%;flex:none;aspect-ratio:auto}
+    .card .cb{padding:16px}.card h3{font-size:1.45rem}.card ul{display:none}
     .plate{padding:26px 20px 22px}
     .plate dl{grid-template-columns:1fr;gap:2px}
     .plate dd{margin-bottom:8px}
@@ -198,7 +207,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="assets/logo.svg" alt="" width="40" height="40"><span><b>Nagy és Társai</b><small>Fa- és Üvegipari Kft., Veszprém</small></span></a>
+    <a class="brand" href="#"><span><b>Nagy és Társai</b><small>Fa- és Üvegipari Kft., Veszprém</small></span></a>
     <nav class="nav" id="nav" aria-label="Fő menü"></nav>
     <a class="btn btn-pine" id="topCall" href="#">Hívás</a>
     <button class="mtoggle" id="mtoggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span></button>
@@ -212,9 +221,10 @@
 </section>
 
 <section id="szolgaltatasok">
-  <div class="wrap svc">
+  <div class="wrap">
     <div class="svc-head" id="svcHead"></div>
-    <div id="svcGroups"></div>
+    <div class="cards" id="svcGroups"></div>
+    <p class="svc-note" id="svcNote"></p>
   </div>
 </section>
 
@@ -229,6 +239,7 @@
 <section id="munkaink">
   <div class="wrap">
     <div class="gal-head" id="galHead"></div>
+    <div class="filt" id="galFilt" role="group" aria-label="Szűrés kategória szerint"></div>
     <div class="gal" id="gal"></div>
   </div>
 </section>
@@ -256,9 +267,9 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás most</a>
 
-<script src="content.js?v=mx4hu4uu"></script>
+<script src="content.js?v=2"></script>
 <script>
-window.SE_SITE = { id: "nagy-es-tarsai-veszprem", name: "Nagy és Társai Fa- és Üvegipari Kft.", accent: "#C98425", logo: "assets/logo.svg", demoBadge: true,
+window.SE_SITE = { id: "nagy-es-tarsai-veszprem", name: "Nagy és Társai Fa- és Üvegipari Kft.", accent: "#C98425", logo: "assets/logo.svg", demoBadge: true, zoom: "#gal figure:not([hidden]) img, #svcGroups img, #telephelyek img",
   themeFields: [
     { key: "accent", label: "Kiemelő szín (borostyán: gombok, Hívás sáv)", def: "#C98425" },
     { key: "ink", label: "Sötét szín (fejléc, sötét sávok)", def: "#1B2226" },
@@ -292,11 +303,11 @@ window.SE_SITE = { id: "nagy-es-tarsai-veszprem", name: "Nagy és Társai Fa- é
     $('#svcHead').innerHTML = T('h2', 'services.title', d.services.title, 'rv') + T('p', 'services.text', d.services.text, 'lead', 0, 'data-ml');
     $('#svcGroups').innerHTML = d.services.groups.map(function (g, gi) {
       var gp = 'services.groups.' + gi;
-      return '<div class="group"' + SE.LI('services.groups', gi) + '>' + T('h3', gp + '.title', g.title) +
-        '<div class="items">' + g.items.map(function (x, i) { var p = gp + '.items.' + i;
-          return '<div class="item"' + SE.LI(gp + '.items', i) + '>' + T('h4', p + '.title', x.title) + T('p', p + '.text', x.text) + '</div>'; }).join('') +
-        '</div></div>';
+      return '<article class="card rv"' + SE.LI('services.groups', gi) + '><figure>' + SE.IMG(gp + '.img', g.img, g.alt) + '</figure><div class="cb">' +
+        T('h3', gp + '.title', g.title) + T('p', gp + '.text', g.text, '', 0, 'data-ml') +
+        '<ul>' + (g.items || []).map(function (x, i) { return '<li' + SE.LI(gp + '.items', i) + ' data-p="' + gp + '.items.' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul></div></article>';
     }).join('');
+    $('#svcNote').innerHTML = d.services.note ? T('span', 'services.note', d.services.note) : '';
 
     /* telephelyek */
     var s = d.sites;
@@ -314,7 +325,15 @@ window.SE_SITE = { id: "nagy-es-tarsai-veszprem", name: "Nagy és Társai Fa- é
     /* galéria */
     $('#galHead').innerHTML = T('h2', 'gallery.title', d.gallery.title, 'rv') + T('p', 'gallery.text', d.gallery.text, 'lead');
     var g = $('#gal'); g.setAttribute('data-gallery', 'gallery.images');
-    g.innerHTML = d.gallery.images.map(function (x, i) { return '<figure' + SE.LI('gallery.images', i) + '>' + SE.IMG('gallery.images.' + i + '.src', x.src, x.alt) + '</figure>'; }).join('');
+    g.innerHTML = d.gallery.images.map(function (x, i) { return '<figure data-cat="' + esc(x.cat || '') + '"' + SE.LI('gallery.images', i) + '>' + SE.IMG('gallery.images.' + i + '.src', x.src, x.alt) + '</figure>'; }).join('');
+    /* kategória-szűrő (szerkesztéskor minden kép látszik) */
+    var cats = d.gallery.cats || [], fl = $('#galFilt');
+    if (!cats.length || SE.edit) { fl.innerHTML = ''; } else {
+      fl.innerHTML = '<button type="button" data-c="" aria-pressed="true">Mind</button>' + cats.map(function (c) { return '<button type="button" data-c="' + esc(c.id) + '" aria-pressed="false">' + esc(c.label) + '</button>'; }).join('');
+      fl.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var c = b.getAttribute('data-c');
+        [].forEach.call(fl.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+        [].forEach.call(g.children, function (f) { f.hidden = !!c && f.getAttribute('data-cat') !== c; }); };
+    }
 
     /* ajánlat + kapcsolat */
     $('#quoteHead').innerHTML = T('h2', 'quote.title', d.quote.title, 'rv') + T('p', 'quote.text', d.quote.text, 'lead', 0, 'data-ml');
@@ -336,7 +355,7 @@ window.SE_SITE = { id: "nagy-es-tarsai-veszprem", name: "Nagy és Társai Fa- é
     document.querySelectorAll('.rv:not(.in)').forEach(function (el) { window._rvIO ? window._rvIO.observe(el) : el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mx4hu4uu"></script>
-<script src="engine/se-core.js?v=mx4hu4uu"></script>
+<script src="engine/se-config.js?v=mx73dkqx"></script>
+<script src="engine/se-core.js?v=mx73dkqx"></script>
 </body>
 </html>
