@@ -40,11 +40,12 @@ window.SE_DEFAULTS = {
       { name: "Superior", beds: "3–4 ágyas szoba", img: "assets/szoba2.jpg", alt: "Tágas, világos szoba étkezőasztallal és franciaággyal",
         prices: ["1 fő – 18 000 Ft", "2 fő – 24 000 Ft", "3 fő – 31 000 Ft", "4 fő – 36 000 Ft"] },
       { name: "Family", beds: "4–5 ágyas szoba", img: "assets/szoba3.jpg", alt: "Családi szoba két egybenyíló helyiséggel",
-        prices: ["2 fő – 29 000 Ft", "5 fő – 49 000 Ft"] }
+        prices: ["2 fő – 29 000 Ft", "3 fő – 36 000 Ft", "4 fő – 43 000 Ft", "5 fő – 49 000 Ft"] }
     ],
     notes: [
       "3 éjszakától szobánként 1000 Ft-tal kedvezőbb az ár.",
-      "3 éves korig a gyerekek ingyen szállnak meg.",
+      "Egy gyermek 3 éves korig ingyenes, további egy gyermek 12 éves korig 1000 Ft/éj kedvezménnyel (a szülőkkel egy szobában).",
+      "Kiemelt időszakokban (pl. húsvét, pünkösd, augusztus 20., szilveszter) az árak 10–15%-kal magasabbak.",
       "Csoportoknak több éjszakára 7000 Ft/fő/éj.",
       "Idegenforgalmi adó: 800 Ft/fő/éj (18 év felett).",
       "Kisállat díj ellenében hozható: 7000 Ft/nap."
