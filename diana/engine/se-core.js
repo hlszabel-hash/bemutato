@@ -126,7 +126,8 @@
     function close() { lb.classList.remove('open'); document.documentElement.style.overflow = ov; }
     document.addEventListener('click', function (e) {
       var im = e.target.closest && e.target.closest(S.zoom); if (!im || im.tagName !== 'IMG') return;
-      e.preventDefault(); list = [].slice.call(document.querySelectorAll(S.zoom)).filter(function (x) { return x.tagName === 'IMG'; });
+      e.preventDefault(); var grp = S.zoom.split(',').filter(function (q) { try { return im.matches(q.trim()); } catch (er) { return false; } })[0] || S.zoom; /* csak az azonos csoport képei lapozhatók */
+      list = [].slice.call(document.querySelectorAll(grp)).filter(function (x) { return x.tagName === 'IMG'; });
       var one = list.length < 2; lb.querySelector('.pv').style.display = lb.querySelector('.nx').style.display = one ? 'none' : '';
       show(list.indexOf(im)); ov = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; lb.classList.add('open');
     });

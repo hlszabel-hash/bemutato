@@ -70,12 +70,18 @@ window.SE_DEFAULTS = {
   gallery: {
     title: "Pillanatok a kő világából",
     images: [
-      { src: "https://images.unsplash.com/photo-1703258574645-060c9a9cf918?w=1000&q=80", alt: "Kőfaragó mester vésővel és kalapáccsal dolgozik egy kőlapon" },
-      { src: "https://images.unsplash.com/photo-1774872160295-a2c5a5123ea2?w=1000&q=80", alt: "Vésett betűk csiszolt gránit felületen" },
-      { src: "https://images.unsplash.com/photo-1762423780730-982ac29da564?w=1000&q=80", alt: "Kőkereszt őszi temetőben, lehullott levelekkel" },
-      { src: "https://images.unsplash.com/photo-1776270126832-8a9fc6562b80?w=1000&q=80", alt: "Virágcsokor egy vörös gránit síremléken" },
-      { src: "https://images.unsplash.com/photo-1793485643051-c78d28a40282?w=1000&q=80", alt: "Kesztyűs kéz véső fölött, fekete-fehér fotó" },
-      { src: "https://images.unsplash.com/photo-1774872160313-2e9727d59eb3?w=1000&q=80", alt: "Világos szürke gránit emlékmű vésett felirattal" }
+      { src: "assets/munkak/voros-granit-kettos.jpg", alt: "Vörösesbarna gránit síremlék kéttónusú fejkővel" },
+      { src: "assets/munkak/fekete-granit-viragokkal.jpg", alt: "Fekete gránit síremlék vörös gránit talapzattal" },
+      { src: "assets/munkak/feher-ko-kereszttel.jpg", alt: "Világos kő síremlék kereszttel és virágokkal" },
+      { src: "assets/munkak/sotet-granit-ovalis.jpg", alt: "Sötét gránit síremlék íves fejkővel" },
+      { src: "assets/munkak/modern-hullamos.jpg", alt: "Modern, hullámvonalú gránit fejkövek" },
+      { src: "assets/munkak/lezer-utolso-vacsora.jpg", alt: "Lézerrel gravírozott Utolsó vacsora fekete gránitlapon" },
+      { src: "assets/munkak/feher-kereszt.jpg", alt: "Fehér kő síremlék faragott kereszttel" },
+      { src: "assets/munkak/hosi-emlekmu.jpg", alt: "Hősi emlékmű katonasziluettekkel és vésett nevekkel" },
+      { src: "assets/munkak/sziv-alaku.jpg", alt: "Szív alakú vörös gránit fejkő" },
+      { src: "assets/munkak/fekete-granit-kertben.jpg", alt: "Fekete gránit síremlék mécsestartóval" },
+      { src: "assets/munkak/mintazott-sztele.jpg", alt: "Erezett szürke gránit fejkő hullámos peremmel" },
+      { src: "assets/munkak/bemutato-sirkert.jpg", alt: "Kész síremlékek a keszthelyi bemutató sírkertben" }
     ]
   },
   visit: {
