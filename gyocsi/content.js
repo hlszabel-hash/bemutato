@@ -4,6 +4,7 @@ window.SE_DEFAULTS = {
     { label: "Kezelések", href: "#kezelesek" },
     { label: "A doktornő", href: "#rolam" },
     { label: "Időpontkérés menete", href: "#menete" },
+    { label: "Árak", href: "#arak" },
     { label: "Kapcsolat", href: "#idopont" }
   ],
   meta: {
@@ -67,6 +68,42 @@ window.SE_DEFAULTS = {
       { title: "Jelentkezés", text: "Hívja a rendelőt, vagy küldje el kérését az alábbi űrlapon." },
       { title: "Egyeztetés", text: "Visszajelzünk, és a rendelési időn belül közösen választunk időpontot." },
       { title: "Vizsgálat", text: "Az első alkalommal felmérjük az állapotot, és megbeszéljük a lehetőségeket." }
+    ]
+  },
+  prices: {
+    title: "Árak",
+    intro: "Tájékoztató árak. A pontos költséget a vizsgálat után, a kezelési terv egyeztetésekor beszéljük meg.",
+    groups: [
+      { title: "Vizsgálat és megelőzés", items: [
+        { name: "Szakorvosi vizsgálat, állapotfelmérés", price: "5 000 Ft" },
+        { name: "Panoráma röntgen", price: "5 000 Ft" },
+        { name: "Fogkőeltávolítás (ultrahangos)", price: "12 000 Ft" },
+        { name: "Barázdazárás", price: "5 000 Ft" },
+        { name: "Fogínyecsetelés, nyálkahártya-kezelés", price: "5 000 Ft" },
+        { name: "Fogfehérítés (éjszakai)", price: "52 000 – 62 000 Ft" }
+      ] },
+      { title: "Tömés és gyökérkezelés", items: [
+        { name: "Esztétikus (fogszínű) tömés", price: "20 000 – 25 000 Ft" },
+        { name: "Ideiglenes tömés", price: "7 000 Ft" },
+        { name: "Gyökércsatorna megnyitása (trepanálás)", price: "6 000 Ft" },
+        { name: "Ideiglenes (gyógyszeres) gyökértömés", price: "9 000 Ft" },
+        { name: "Gyökértömés", price: "15 000 Ft" }
+      ] },
+      { title: "Szájsebészet és implantáció", items: [
+        { name: "Foghúzás", price: "10 000 Ft" },
+        { name: "Feltárásos foghúzás", price: "20 000 Ft" },
+        { name: "Gyökércsúcs-eltávolítás (resectio)", price: "30 000 Ft" },
+        { name: "Fogbeültetés (implantátum)", price: "120 000 Ft-tól" }
+      ] },
+      { title: "Fogpótlás", items: [
+        { name: "Porcelán korona", price: "36 000 Ft" },
+        { name: "Fém korona", price: "30 000 Ft" },
+        { name: "Ideiglenes akril korona", price: "12 000 Ft" },
+        { name: "Csapos műcsonk", price: "15 000 Ft" },
+        { name: "Kivehető műanyag lemezes fogpótlás", price: "140 000 Ft" },
+        { name: "Kivehető fémlemezes fogpótlás", price: "160 000 Ft" },
+        { name: "Rejtett elhorgonyzású pótlás", price: "egyedi ajánlat szerint" }
+      ] }
     ]
   },
   contact: {

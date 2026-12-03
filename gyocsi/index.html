@@ -120,6 +120,16 @@
   .steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--teal-d);font-weight:600;display:grid;place-items:center}
   .steps h3{font-size:1.1rem}.steps p{color:var(--ink2);margin-top:4px}
 
+  /* árak */
+  .prices{background:var(--white);border-top:1px solid var(--line)}
+  .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
+  .pr-grid h3{font-size:1.08rem;color:var(--teal);padding-bottom:10px;border-bottom:1.5px solid var(--ink);margin-bottom:4px}
+  .pr-grid ul{list-style:none;margin:0 0 28px;padding:0}
+  .pr-grid li{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .pr-grid li .n{color:var(--ink2)}
+  .pr-grid li .dots{flex:1;border-bottom:1px dotted #b9c7c9;transform:translateY(-4px);min-width:12px}
+  .pr-grid li .p{font-weight:600;white-space:nowrap}
+
   /* kapcsolat */
   .contact{background:var(--ink);color:#E7F0F1}
   .contact h2{color:#fff}
@@ -182,6 +192,8 @@
     .cta .btn{flex:1 1 100%;justify-content:center}
     .brand b{font-size:1.3rem}.brand small{font-size:.6rem;letter-spacing:.12em}
     .svc article{grid-template-columns:1fr;gap:4px}
+    .pr-grid{grid-template-columns:1fr}
+    .pr-grid li{flex-wrap:wrap}.pr-grid li .dots{display:none}.pr-grid li .p{margin-left:auto}
     .axis,.row{grid-template-columns:74px 1fr;gap:10px}
     .sched{padding:22px 16px 18px}
     .bar{font-size:.7rem;min-width:0;padding:0 2px;gap:1px;letter-spacing:-.01em}
@@ -210,6 +222,11 @@
 
   <section id="menete"><div class="wrap visit-grid" id="visit"></div></section>
 
+  <section class="prices" id="arak"><div class="wrap">
+    <div class="s-head" id="prHead"></div>
+    <div class="pr-grid" id="pr"></div>
+  </div></section>
+
   <section class="contact" id="idopont"><div class="wrap c-grid">
     <div id="conInfo"></div>
     <form data-se-form aria-labelledby="formT">
@@ -226,7 +243,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="btn btn-p callfab" id="callfab"></a>
 
-<script src="content.js?v=2"></script>
+<script src="content.js?v=3"></script>
 <script>
 window.SE_SITE = { id: "dr-gyocsi-katalin-fogorvos-kaposvar", name: "Dr. Gyócsi Katalin fogorvos", accent: "#1F6F6B", logo: "assets/logo-monogram.svg", demoBadge: true,
   themeFields: [
@@ -293,6 +310,14 @@ window.SE_SITE = { id: "dr-gyocsi-katalin-fogorvos-kaposvar", name: "Dr. Gyócsi
       '<ol class="tl">' + ab.steps.map(function (x, i) { var p = 'about.steps.' + i;
         return '<li' + SE.LI('about.steps', i) + '>' + T('b', p + '.year', x.year) + T('span', p + '.text', x.text) + '</li>'; }).join('') + '</ol>';
 
+    var pr = d.prices;
+    if (pr) {
+      $('#prHead').innerHTML = T('h2', 'prices.title', pr.title) + T('p', 'prices.intro', pr.intro, '', 0, 'data-ml');
+      $('#pr').innerHTML = pr.groups.map(function (gr, gi) { var gp = 'prices.groups.' + gi;
+        return '<div class="rv"' + SE.LI('prices.groups', gi) + '>' + T('h3', gp + '.title', gr.title) + '<ul>' + gr.items.map(function (x, i) { var p = gp + '.items.' + i;
+          return '<li' + SE.LI(gp + '.items', i) + '>' + T('span', p + '.name', x.name, 'n') + '<span class="dots"></span>' + T('span', p + '.price', x.price, 'p') + '</li>'; }).join('') + '</ul></div>'; }).join('');
+    }
+
     var v = d.visit;
     $('#visit').innerHTML = '<div class="visit-img">' + SE.IMG('visit.img', v.img, v.alt) + '</div>' +
       '<div>' + T('h2', 'visit.title', v.title) + '<ol class="steps">' + v.items.map(function (x, i) { var p = 'visit.items.' + i;
@@ -318,7 +343,7 @@ window.SE_SITE = { id: "dr-gyocsi-katalin-fogorvos-kaposvar", name: "Dr. Gyócsi
     document.querySelectorAll('.rv:not(.in)').forEach(function (el) { if (window._rvObs) window._rvObs.observe(el); else el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mx72ivhg"></script>
-<script src="engine/se-core.js?v=mx72ivhg"></script>
+<script src="engine/se-config.js?v=mx72m7bt"></script>
+<script src="engine/se-core.js?v=mx72m7bt"></script>
 </body>
 </html>
