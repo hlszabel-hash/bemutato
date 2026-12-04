@@ -153,10 +153,12 @@
   .se-form-status{margin:0;min-height:1.4em}
   .se-form-status[data-state=ok]{color:#2f7a3c}.se-form-status[data-state=err]{color:#b23b25}
 
-  footer{background:var(--choc);color:#b9b4ad;padding:44px 0 100px;font-size:.98rem}
+  footer{background:#1f2327;color:#b9b4ad;padding:44px 0 100px;font-size:.98rem}
   footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
   footer b{font:300 1.05rem var(--wide);letter-spacing:.22em;text-transform:uppercase;color:var(--on-dark)}
   footer a{color:#b9b4ad}
+  .flogo img{width:170px;height:auto;margin:-10px 0 8px -8px}
+  footer .wrap{align-items:flex-end}
   .flogin{text-decoration:none;border:1px solid #454b51;padding:2px 12px;display:inline-block;margin-top:6px;border-radius:999px}.flogin:hover{color:#fff}
 
   .callbar{display:none}
@@ -245,7 +247,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=1"></script>
+<script src="content.js?v=2"></script>
 <script>
 /* az alkalom és a dátum az üzenet elejére kerül, így az adminban egyben látszik */
 document.addEventListener('submit', function (e) {
@@ -268,7 +270,7 @@ window.SE_SITE = { id: "torta-es-karamell-gyor", name: "Torta és Karamell", acc
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact;
 
-    $('brand').innerHTML = '<img src="assets/logo-tk-jel.jpg" alt="" width="44" height="44"><span class="wm"><b>Torta <i>és</i> Karamell</b>' + T('span', 'brand.tag', d.brand.tag) + '</span>';
+    $('brand').innerHTML = '<span class="wm"><b>Torta <i>és</i> Karamell</b>' + T('span', 'brand.tag', d.brand.tag) + '</span>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -319,12 +321,12 @@ window.SE_SITE = { id: "torta-es-karamell-gyor", name: "Torta és Karamell", acc
       '<li><span class="k">E-mail</span><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></li>' +
       '<li><span class="k">Facebook</span><a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Torta és Karamell</a></li></ul>';
 
-    $('foot').innerHTML = '<div><b>Torta és Karamell</b><br>' + T('span', 'footer.text', d.footer.text) + '</div>' +
+    $('foot').innerHTML = '<div class="flogo"><img src="assets/logo-torta-es-karamell-v2.jpg" alt="Torta és Karamell by Lengyel József logó" width="170" height="180" loading="lazy">' + T('span', 'footer.text', d.footer.text) + '</div>' +
       '<div>' + esc(v.address) + '<br><a href="' + SE.tel(c.phone) + '">' + esc(c.phone) + '</a></div>' +
       '<div>© ' + new Date().getFullYear() + ' Torta és Karamell by Lengyel József<br><a class="flogin" href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mx8jdj8k"></script>
-<script src="engine/se-core.js?v=mx8jdj8k"></script>
+<script src="engine/se-config.js?v=mx8jnrx0"></script>
+<script src="engine/se-core.js?v=mx8jnrx0"></script>
 </body>
 </html>
