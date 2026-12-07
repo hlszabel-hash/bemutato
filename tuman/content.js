@@ -15,8 +15,8 @@ window.SE_DEFAULTS = {
     text: "Egyedi konyhabútorokat és beépített bútorokat tervezek, gyártok és szerelek be Kerekegyházáról – Kecskemét és Budapest térségében. A helyszíni felmérés, a tanácsadás és az árajánlat díjtalan.",
     btn: "Díjtalan felmérést kérek",
     btn2: "Hívás",
-    img: "https://images.unsplash.com/photo-1512916194211-3f2b7f5f7de3?w=1400&q=80",
-    alt: "Fa frontos konyha világos munkalappal",
+    img: "assets/k3.webp",
+    alt: "Sötét fa frontos, U alakú konyha – saját munka",
     img2: "assets/k5.webp",
     alt2: "Fehér magasfényű konyha fekete munkalappal és félszigettel – saját munka"
   },
