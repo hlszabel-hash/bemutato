@@ -106,6 +106,22 @@
     b.querySelector('button').onclick = function () { b.remove(); };
     document.body.appendChild(b);
   }
+  /* kattintásszámláló: csak a nyilvános bemutatókon; névtelen (cég, telefon-e, mikor). Saját eszköz kizárása: egyszer megnyitni ?sajat végződéssel. */
+  (function () {
+    if (!S.demoBadge || S.production || location.protocol !== 'https:' || /^(localhost|127\.)/.test(location.hostname) || navigator.webdriver) return;
+    try {
+      if (/[?&]sajat\b/.test(location.search)) localStorage.setItem('se-sajat', '1');
+      if (localStorage.getItem('se-sajat')) return;
+    } catch (e) { }
+    var kind = DEMO ? 'szerkeszto' : 'oldal', key = 'se-latta:' + S.id + ':' + kind, t = 0;
+    function send() {
+      try { if (Date.now() - Number(localStorage.getItem(key) || 0) < 18e5) return; localStorage.setItem(key, Date.now()); } catch (e) { }
+      fetch(C.supabaseUrl + '/rest/v1/site_visits', { method: 'POST', keepalive: true, headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ site_id: S.id, kind: kind, mobile: matchMedia('(max-width:700px)').matches }) }).catch(function () { });
+    }
+    /* 4 másodperc látható oldal után számít, hogy a levélszűrő robotok kiessenek */
+    function arm() { clearTimeout(t); if (document.visibilityState === 'visible') t = setTimeout(send, 4000); }
+    document.addEventListener('visibilitychange', arm); arm();
+  })();
   function boot() {
     SE.render(SE.merge(null)); /* azonnal az alapértelmezett tartalom, nincs villogás */
     if (DEMO) { fetchContent().then(loadEditor); return; }
