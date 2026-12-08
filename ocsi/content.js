@@ -1,11 +1,11 @@
 /* Alapértelmezett tartalom – az admin "Alaphelyzet" gombja is ezt használja. */
 window.SE_DEFAULTS = {
   menu: [
-    { label: "Kínálat", href: "#kinalat" },
-    { label: "Sütemények", href: "#szeletaru" },
-    { label: "Rólunk", href: "#rolunk" },
-    { label: "Képek", href: "#tortak" },
-    { label: "Cukrászda", href: "#uzlet" }
+    { label: "Vitrin", href: "#vitrin" },
+    { label: "Torták", href: "#tortak" },
+    { label: "1982 óta", href: "#tortenet" },
+    { label: "Képek", href: "#kepek" },
+    { label: "Hol vagyunk", href: "#uzlet" }
   ],
   meta: {
     title: "Öcsi Cukrászda és Fagyizó – Győr-Szabadhegy, 1982 óta",
@@ -13,11 +13,19 @@ window.SE_DEFAULTS = {
   },
   brand: { name: "Öcsi Cukrászda", tag: "és Fagyizó · Győr, 1982 óta" },
   hero: {
-    kicker: "Családi cukrászda · Győr-Szabadhegy",
-    title: "Több mint *40 éve* a szabadhegyiek cukrászdája",
-    text: "Hagyományos krémesek, tortaszeletek, rendelhető torták és teasütemények – nyáron pedig fagylalt. Aranykoszorús mestercukrász keze alól.",
+    kicker: "Győr-Szabadhegy · Konini út 19.",
+    title: "A szabadhegyiek *cukrászdája* 1982 óta",
+    text: "Krémes, Dobos, Eszterházy és rendelésre készülő torták – nyáron pedig fagyi. Aranykoszorús mestercukrász keze alól, ugyanazon a sarkon, több mint 40 éve.",
     btn: "Tortát rendelek",
-    btn2: "Sütemények",
+    btn2: "Mi van ma a vitrinben?",
+    strip: [
+      { src: "assets/sutik/vitrin.jpg", alt: "A cukrászda vitrinje sokféle süteménnyel" },
+      { src: "assets/sutik/dobostorta-szeletek.jpg", alt: "Dobostorta-szeletek karamellás tetővel" },
+      { src: "assets/sutik/malnas-torta.jpg", alt: "Tejszínhabos málnás torta ostyarolókkal" },
+      { src: "assets/sutik/ekler.jpg", alt: "Csokoládés ekler" },
+      { src: "assets/sutik/fagylaltpult.jpg", alt: "Fagylaltpult sokféle ízzel" },
+      { src: "assets/sutik/gesztenyes-kupola.jpg", alt: "Gesztenyés kupola sütemény tányéron" }
+    ],
     img: "assets/hero-csokolade-torta.jpg",
     alt: "Szeletelt csokoládétorta málnával díszítve",
     img2: "assets/hero-kremes.jpg",
@@ -26,8 +34,8 @@ window.SE_DEFAULTS = {
     ratingText: "több mint 470 Google-értékelés alapján"
   },
   offer: {
-    kicker: "Kínálat",
-    title: "Minden, ami *cukrászda*",
+    kicker: "Rendelésre",
+    title: "Torta minden *alkalomra*",
     intro: "A napi kínálat mellett tortát, édes és sós teasüteményt is rendelhet – esküvőre, családi rendezvényre vagy ünnepre.",
     items: [
       { title: "Torták rendelésre", text: "Tejszínes, gyümölcsös, csokoládés torták a kívánt méretben és felirattal.", img: "assets/sutik/epres-tejszines-torta.jpg", alt: "Tejszínhabos epres torta ostyarolóval díszítve" },
@@ -37,8 +45,8 @@ window.SE_DEFAULTS = {
     ]
   },
   slices: {
-    kicker: "Rendelhető sütemények",
-    title: "Szeletáru és *teasütemény*",
+    kicker: "A vitrinben",
+    title: "Szeletek, amiket *előre is* rendelhet",
     intro: "Ezeket előre is megrendelheti – rendezvényre, családi ünnepre vagy csak egy vasárnapi ebéd mellé.",
     groups: [
       { title: "Szeletáru", items: ["Franciakrémes", "Simakrémes", "Rákóczi túrós", "Oroszkrém tortaszelet", "Hatlapos", "Pudingkocka", "Kinder tortaszelet", "Velencei tortaszelet", "Epres joghurt", "Málnás joghurt", "Narancsos sajttorta", "Eszterházy tortaszelet", "Feketeerdő tortaszelet", "Dobostorta szelet", "Csokoládé tortaszelet", "Tejszínes gesztenyeszelet", "Puncs szelet", "Mignonok: csokis, citromos, pisztáciás, puncsos", "Sacher tortaszelet", "Gesztenye szív, párizsi csúcs"] },
@@ -46,21 +54,21 @@ window.SE_DEFAULTS = {
     ]
   },
   about: {
-    kicker: "Rólunk",
+    kicker: "1982 óta",
     title: "Családi cukrászda *1982* óta",
     text: "Családi vállalkozásunkat 1982-ben nyitottuk meg Győr-Szabadhegyen, a Jereváni út és a Konini út sarkán. Akkor még a kis üzlet cukrászműhelyként is szolgált, 2002 óta pedig új, nagyobb cukrászdában várjuk a vendégeket.",
     text2: "Ősztől tavaszig a süteményeké és a tortáké a főszerep, nyáron a fagylalté. A fejlesztések mellett ma is a minőség és a megbízhatóság a legfontosabb. – Borbély János, aranykoszorús mestercukrász",
     img: "assets/cukraszda-pult.jpg",
     alt: "Az Öcsi Cukrászda pultja süteményekkel, a pult mögött a cukrász",
-    facts: [
-      { n: "1982", t: "óta családi kézben" },
-      { n: "4,7 ★", t: "több mint 470 értékelés" },
-      { n: "Arany", t: "koszorús mestercukrász" }
+    timeline: [
+      { y: "1982", t: "Megnyit a kis cukrászda a Jereváni út és a Konini út sarkán – az üzlet egyben cukrászműhely is." },
+      { y: "2002", t: "Átköltözünk az új, nagyobb cukrászdába, saját műhellyel és fagylaltpulttal." },
+      { y: "Ma", t: "Ugyanaz a család, ugyanaz a sarok: több mint 470 Google-értékelés, 4,7 csillag." }
     ]
   },
   gallery: {
     kicker: "Képek",
-    title: "A *pultból* és a műhelyből",
+    title: "Ma is *így* néz ki a pult",
     intro: "Torták, szeletes sütemények és desszertek a cukrászdából. Kattintson egy képre a nagyításhoz.",
     more: "Még több kép a Facebook-oldalunkon →",
     images: [

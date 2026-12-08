@@ -1,11 +1,11 @@
 /* Alapértelmezett tartalom – az admin "Alaphelyzet" gombja is ezt használja. */
 window.SE_DEFAULTS = {
   menu: [
-    { label: "Kínálat", href: "#kinalat" },
+    { label: "Órák", href: "#orak" },
+    { label: "Szabad időpontok", href: "#idopontok" },
     { label: "Rólunk", href: "#rolunk" },
-    { label: "Képek", href: "#tortak" },
-    { label: "Jelentkezés", href: "#menete" },
-    { label: "Lovarda", href: "#uzlet" }
+    { label: "Képek", href: "#kepek" },
+    { label: "Jelentkezés", href: "#jelentkezes" }
   ],
   meta: {
     title: "Tarka-Barka Lovasudvar – lovasoktatás Budapest X. kerületben",
@@ -26,14 +26,29 @@ window.SE_DEFAULTS = {
     ratingText: "több mint 250 Google-értékelés alapján"
   },
   offer: {
-    kicker: "Kínálat",
-    title: "Lovaglás *minden* szinten",
+    kicker: "Óráink",
+    title: "Melyik óra illik *Önhöz*?",
     intro: "Három kinti pálya, körkarám és fedeles pálya – így egész évben, időjárástól függetlenül lehet lovagolni.",
     items: [
       { title: "Lovasoktatás", text: "Kezdő szinttől a haladó és idomító órákig, egyéni foglalkozásokkal.", img: "assets/kepek/lovasoktatas-palyan.jpg", alt: "Lovasóra a kinti pályán" },
       { title: "Gyerekeknek", text: "Első lépések a lovak körül: ápolás, vezetés, lovaglás – biztonságosan.", img: "assets/kepek/gyerekek-a-lonal.jpg", alt: "Gyerekek egy ló mellett a fedeles pályán" },
       { title: "Lovas fotózás", text: "Emlékezetes képek nyugodt, fotózáshoz szokott lovainkkal – évszakonként új háttérrel.", img: "assets/kepek/feher-lo-havas.jpg", alt: "Fehér ló a havas erdőszélen a gazdájával" },
       { title: "Programok", text: "Ünnepi és szezonális programok, közös délutánok a lovardában kicsiknek és nagyoknak.", img: "assets/kepek/programok-szenabala.jpg", alt: "Gyerekek a szénabálánál a lovardában" }
+    ]
+  },
+  slots: {
+    kicker: "Szabad időpontok",
+    title: "Ezen a héten *még* van hely",
+    intro: "A szabad lovasóra-időpontokat eddig hosszú Facebook-posztokban soroltuk fel – itt egy pillantással látszik, melyik nap van még hely. Kattintson egy időpontra, és az űrlap kitöltődik.",
+    note: "Minta – a valódi időpontokat a lovarda hetente frissíti az admin felületen.",
+    days: [
+      { day: "Hétfő", times: "15:30, 16:00, 17:30" },
+      { day: "Kedd", times: "16:30, 17:00" },
+      { day: "Szerda", times: "15:00, 18:00" },
+      { day: "Csütörtök", times: "16:00, 16:30, 17:00" },
+      { day: "Péntek", times: "15:30" },
+      { day: "Szombat", times: "9:00, 9:30, 10:00, 11:30" },
+      { day: "Vasárnap", times: "10:00, 10:30" }
     ]
   },
   about: {
@@ -45,6 +60,7 @@ window.SE_DEFAULTS = {
     alt: "Lovas sötét pej lovával, takaróban, az őszi lovardában",
     facts: [
       { n: "3 + 1", t: "kinti pálya és fedeles" },
+      { n: "25 perc", t: "rövid órák kezdőknek" },
       { n: "4,7 ★", t: "Google-értékelés" },
       { n: "Egész", t: "évben lovagolhat" }
     ]

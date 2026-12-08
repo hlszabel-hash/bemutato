@@ -1,10 +1,10 @@
 /* Alapértelmezett tartalom – az admin "Alaphelyzet" gombja is ezt használja. */
 window.SE_DEFAULTS = {
   menu: [
-    { label: "Kínálat", href: "#kinalat" },
-    { label: "Rólam", href: "#rolunk" },
-    { label: "Virágok", href: "#tortak" },
-    { label: "Rendelés", href: "#menete" },
+    { label: "Alkalmak", href: "#alkalmak" },
+    { label: "A virágkötő", href: "#rolam" },
+    { label: "Munkáim", href: "#munkaim" },
+    { label: "Rendelés", href: "#rendeles" },
     { label: "Üzlet", href: "#uzlet" }
   ],
   meta: {
@@ -26,18 +26,19 @@ window.SE_DEFAULTS = {
     ratingText: "Google-értékelés · 100% ajánlja a Facebookon"
   },
   offer: {
-    kicker: "Kínálat",
-    title: "Minden *alkalomra*",
+    kicker: "Mire keres virágot?",
+    title: "Válassza ki az *alkalmat*",
     intro: "Írja meg, kinek és milyen alkalomra kéri – a színeket, a virágokat és a stílust együtt választjuk ki.",
     items: [
-      { title: "Csokrok", text: "Születésnapra, évfordulóra, csak úgy – szezonális virágokból, egyedi kötéssel.", img: "assets/viragok/csokor.jpg", alt: "Színes csokor narancssárga gerberával és sárga rózsákkal" },
-      { title: "Esküvői virág", text: "Menyasszonyi csokor, vőfélykitűző, asztaldísz – az elképzelés szerint.", img: "assets/viragok/eskuvoi-csokor.jpg", alt: "Fehér rózsás, eukaliptuszos menyasszonyi csokor" },
-      { title: "Koszorúk, asztaldíszek", text: "Adventi koszorúk és ünnepi asztaldíszek, szabad eladásra és rendelésre.", img: "assets/viragok/adventi-koszoru.jpg", alt: "Adventi koszorú gyertyákkal, bársonyszalaggal és termésekkel" },
-      { title: "Cserepes és ajándék", text: "Orchideák, cserepes növények és apró ajándékok az üzletben.", img: "assets/viragok/cserepes-orchideak.jpg", alt: "Fehér orchideák kaspóban az üzletben" }
+      { title: "Valentin-nap", occ: "Valentin-nap", text: "Rózsa, tulipán vagy valami egészen más – február 14-re érdemes időben szólni, a kiszállítást is megoldom.", img: "assets/viragok/piros-tulipan.jpg", alt: "Piros tulipánok csokorban" },
+      { title: "Csokrok", occ: "Csokor", text: "Születésnapra, évfordulóra, csak úgy – szezonális virágokból, egyedi kötéssel.", img: "assets/viragok/csokor.jpg", alt: "Színes csokor narancssárga gerberával és sárga rózsákkal" },
+      { title: "Esküvői virág", occ: "Esküvői virág", text: "Menyasszonyi csokor, vőfélykitűző, asztaldísz – az elképzelés szerint.", img: "assets/viragok/eskuvoi-csokor.jpg", alt: "Fehér rózsás, eukaliptuszos menyasszonyi csokor" },
+      { title: "Advent, ünnepek", occ: "Koszorú, asztaldísz", text: "Adventi koszorúk és ünnepi asztaldíszek, szabad eladásra és rendelésre.", img: "assets/viragok/adventi-koszoru.jpg", alt: "Adventi koszorú gyertyákkal, bársonyszalaggal és termésekkel" },
+      { title: "Cserepes és ajándék", occ: "Egyéb", text: "Orchideák, cserepes növények és apró ajándékok az üzletben.", img: "assets/viragok/cserepes-orchideak.jpg", alt: "Fehér orchideák kaspóban az üzletben" }
     ]
   },
   about: {
-    kicker: "Rólam",
+    kicker: "A virágkötő",
     title: "Minden csokrot *kézzel*, egyedileg kötök",
     text: "Sötét Norbert vagyok, a Flower Chef virágüzlet vezetője Szegeden, a Csongrádi sugárúton. Termékeim kis szériában, megrendelésre készülnek, így minden alkotásom a maga nemében egyszeri.",
     text2: "Esküvőkre a teljes virágdekorációt elkészítem – a menyasszonyi csokortól az asztaldíszekig –, ünnepekre pedig koszorúkat és asztaldíszeket kötök. Kiszállítást az ország egész területére vállalok.",
@@ -50,8 +51,8 @@ window.SE_DEFAULTS = {
     ]
   },
   gallery: {
-    kicker: "Virágok",
-    title: "A *műhelyből*",
+    kicker: "Munkáim",
+    title: "Frissen *kötve*",
     intro: "Csokrok, esküvői virágok, koszorúk és az üzlet hangulata. Kattintson egy képre a nagyításhoz.",
     more: "Még több virág a Facebook-oldalamon →",
     images: [
