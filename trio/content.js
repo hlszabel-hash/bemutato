@@ -2,11 +2,15 @@
 window.SE_DEFAULTS = {
   menu: [
     { label: "Kínálat", href: "#kinalat" },
+    { label: "Tortatervező", href: "#tervezo" },
     { label: "Rólunk", href: "#rolunk" },
-    { label: "Torták", href: "#tortak" },
-    { label: "Rendelés menete", href: "#menete" },
-    { label: "Cukrászda", href: "#uzlet" }
+    { label: "Képek", href: "#kepek" },
+    { label: "Cukrászda", href: "#cukraszda" }
   ],
+  valentine: {
+    title: "Valentin-nap: *február 14.*",
+    text: "Szívtorta, desszertdoboz kettőnek – rendelje meg időben, mert az ünnep előtti napokban gyorsan betelünk."
+  },
   meta: {
     title: "Trió Cukrászda – torták, sütemények, sós torták Cegléden",
     description: "Cegléd belvárosi cukrászdája az Alkotmány utcában: egyedi és formatorták, esküvői torta, sós torta, aprósütemény-tálak, cupcake. Rendelés telefonon, Messengeren vagy az oldalon."
