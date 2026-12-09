@@ -1,12 +1,23 @@
 /* Alapértelmezett tartalom – az admin "Alaphelyzet" gombja is ezt használja. */
 window.SE_DEFAULTS = {
   menu: [
-    { label: "Rendezvények", href: "#kinalat" },
-    { label: "Rólunk", href: "#rolunk" },
-    { label: "Képek", href: "#tortak" },
-    { label: "Ajánlatkérés", href: "#menete" },
-    { label: "Megközelítés", href: "#uzlet" }
+    { label: "Alkalmak", href: "#alkalmak" },
+    { label: "Helyszín", href: "#helyszin" },
+    { label: "Vasárnapi lakoma", href: "#lakoma" },
+    { label: "Képek", href: "#kepek" },
+    { label: "Ajánlatkérés", href: "#ajanlat" }
   ],
+  venues: [
+    { title: "Díszterem", text: "Fehér drapériás, elegáns terem esküvői vacsorához, céges estékhez, télen-nyáron.", img: "assets/hero-terem.jpg", alt: "Megterített díszterem fehér drapériával" },
+    { title: "Erdei kert tóval", text: "Szertartás a tóparton, koktél a pavilonnál, terített asztalok a fák alatt.", img: "assets/kert-pavilon.jpg", alt: "A kert pavilonnal és kerti bútorokkal" }
+  ],
+  sunday: {
+    kicker: "Minden vasárnap",
+    title: "Lordok *lakomája*",
+    text: "Vasárnapi svédasztal több mint 20 féle fogással, korlátlanul – családdal, barátokkal. Asztalfoglalás telefonon; az aktuális árat és a menüt a Facebookon tesszük közzé.",
+    img: "assets/kepek/oldalas.jpg",
+    alt: "Sült oldalas burgonyával"
+  },
   meta: {
     title: "Ambiente Rendezvényközpont a Balázs Lovastanyán – Kiskunhalas",
     description: "Esküvő, céges rendezvény, családi ünnep a Kiskunhalas melletti Balázs Lovastanyán, erdei kertben, saját konyhával. Vasárnapi svédasztal, szállás. Ajánlatkérés az oldalon."
