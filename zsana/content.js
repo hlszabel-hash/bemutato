@@ -1,12 +1,21 @@
 /* Alapértelmezett tartalom – az admin "Alaphelyzet" gombja is ezt használja. */
 window.SE_DEFAULTS = {
   menu: [
-    { label: "Szolgáltatások", href: "#kinalat" },
-    { label: "Rólam", href: "#rolunk" },
-    { label: "Kutyik", href: "#tortak" },
-    { label: "Időpontkérés", href: "#menete" },
-    { label: "Szalon", href: "#uzlet" }
+    { label: "Kezelések", href: "#kezelesek" },
+    { label: "Fogtisztítás", href: "#fogtisztitas" },
+    { label: "Képek", href: "#kepek" },
+    { label: "Időpont", href: "#idopont" }
   ],
+  teeth: {
+    kicker: "Ultrahangos fogtisztítás",
+    title: "Friss lehelet, *altatás nélkül*",
+    text: "A fogkő nemcsak csúnya: kellemetlen szagot és ínygyulladást is okozhat. Az ultrahangos fogkőeltávolítás kíméletes, a kutya ébren, nyugodt környezetben kapja.",
+    faq: [
+      { q: "Kell hozzá altatás?", a: "Nem. Az ultrahangos fogtisztítás altatás nélkül történik, türelemmel és sok pihenővel." },
+      { q: "Milyen gyakran érdemes?", a: "A fogkő mennyiségétől függ – az első alkalom után megbeszéljük, mikor érdemes visszajönni." },
+      { q: "Kérhető a kozmetikával együtt?", a: "Igen, egy alkalommal is megoldható. Időpontkéréskor jelezze." }
+    ]
+  },
   meta: {
     title: "Zsana Kutyakozmetika – kutyakozmetika Kecskeméten",
     description: "Teljes körű kutyakozmetika Kecskeméten, a Hornyik János körúton: fürdetés, nyírás, trimmelés, ultrahangos fogtisztítás, nevelési tanácsadás – cicáknak és nyusziknak is. Időpontkérés telefonon vagy az oldalon."
