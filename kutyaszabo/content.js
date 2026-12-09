@@ -1,11 +1,11 @@
 /* Alapértelmezett tartalom – az admin "Alaphelyzet" gombja is ezt használja. */
 window.SE_DEFAULTS = {
   menu: [
-    { label: "Szolgáltatások", href: "#kinalat" },
-    { label: "Rólunk", href: "#rolunk" },
-    { label: "Kutyik", href: "#tortak" },
-    { label: "Időpontkérés", href: "#menete" },
-    { label: "Szalon", href: "#uzlet" }
+    { label: "Szabásminta", href: "#szabasminta" },
+    { label: "Lookbook", href: "#lookbook" },
+    { label: "A mester", href: "#mester" },
+    { label: "Méretvétel", href: "#meretvetel" },
+    { label: "Szalon", href: "#szalon" }
   ],
   meta: {
     title: "A Kutyaszabó Kutyakozmetika – kutyakozmetika Kecskeméten",
@@ -26,8 +26,8 @@ window.SE_DEFAULTS = {
     ratingText: "Google-értékelés · 100% ajánlja a Facebookon"
   },
   offer: {
-    kicker: "Szolgáltatások",
-    title: "Minden, amire a *kutyájának* szüksége van",
+    kicker: "Szabásminta",
+    title: "Amit a *szalonban* szabunk",
     intro: "Kistestű és nagytestű kutyákat is várunk – a frizurát mindig megbeszéljük a gazdival.",
     items: [
       { title: "Ollós szőrformázás", text: "Kézi ollóval formázott, fajtára szabott frizura – uszkár, bichon, maltipoo és társaik.", img: "assets/kutyik/uszkar-golden.jpg", alt: "Formázott fekete uszkár és egy golden retriever a szalonban" },
@@ -37,8 +37,8 @@ window.SE_DEFAULTS = {
     ]
   },
   about: {
-    kicker: "Rólunk",
-    title: "Kecskeméti kutyakozmetika, *mesterszinten*",
+    kicker: "A mester",
+    title: "Ollóval, *mesterszinten*",
     text: "A Kutyaszabó Kecskemét belvárosában, a Kőhíd utcában várja a kutyusokat és gazdijaikat. Kutyakozmetikusunk ollós szőrformázásból mesteri szintű képzettséggel rendelkezik (Mastergroom of scissoring).",
     text2: "A szalon világos és nyugodt, minden kutyával annyi időt töltünk, amennyire szüksége van. Fontos nekünk, hogy jó élménnyel, szépen és boldogan menjenek haza.",
     img: "assets/szalon.jpg",
@@ -50,9 +50,9 @@ window.SE_DEFAULTS = {
     ]
   },
   gallery: {
-    kicker: "Kutyik",
-    title: "Frissen a *kozmetikából*",
-    intro: "Néhány vendégünk a kezelés után. Kattintson egy képre a nagyításhoz.",
+    kicker: "Lookbook",
+    title: "Ebben a *szezonban* szabtuk",
+    intro: "Néhány vendégünk frissen a kozmetikából. Lapozza oldalra, és kattintson egy képre a nagyításhoz.",
     more: "Még több kutyi a Facebook-oldalunkon →",
     images: [
       { src: "assets/hero-uszkar.jpg", alt: "Barack színű uszkár ollós frizurával" },
@@ -68,8 +68,8 @@ window.SE_DEFAULTS = {
     ]
   },
   order: {
-    kicker: "Időpontkérés",
-    title: "Így kérhet *időpontot*",
+    kicker: "Méretvétel",
+    title: "Így készül a *szabás*",
     intro: "Telefonon, e-mailben vagy az alábbi űrlapon kérhet időpontot.",
     steps: [
       { title: "Megkeres minket", text: "Írja meg a kutya fajtáját, korát és hogy milyen kezelést, frizurát szeretne." },
@@ -88,8 +88,8 @@ window.SE_DEFAULTS = {
     mapq: "A Kutyaszabó Kutyakozmetika, Kecskemét, Kőhíd utca 10."
   },
   contact: {
-    kicker: "Időpontkérés",
-    title: "Kérjen *időpontot*",
+    kicker: "Méretvétel",
+    title: "Kérjen *időpontot* – előbb vegyük fel a méreteket",
     text: "Írja meg röviden a kutya adatait, és hamarosan visszajelzünk egy szabad időponttal.",
     phone: "+36 20 615 3552",
     email: "a.kutyaszabo@gmail.com",
