@@ -1,11 +1,11 @@
 /* Alapértelmezett tartalom – az admin "Alaphelyzet" gombja is ezt használja. */
 window.SE_DEFAULTS = {
   menu: [
-    { label: "Kínálat", href: "#kinalat" },
-    { label: "Rólam", href: "#rolunk" },
-    { label: "Képek", href: "#tortak" },
-    { label: "Jelentkezés", href: "#menete" },
-    { label: "Helyszín", href: "#uzlet" }
+    { label: "Lovaglás", href: "#lovaglas" },
+    { label: "Melyik illik Önhöz?", href: "#valaszto" },
+    { label: "Rólam", href: "#rolam" },
+    { label: "Képek", href: "#kepek" },
+    { label: "Jelentkezés", href: "#jelentkezes" }
   ],
   meta: {
     title: "Szabó Levente lovasedző – lovasoktatás és tereplovaglás Cegléden",
