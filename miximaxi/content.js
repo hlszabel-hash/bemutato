@@ -1,11 +1,11 @@
 /* Alapértelmezett tartalom – az admin "Alaphelyzet" gombja is ezt használja. */
 window.SE_DEFAULTS = {
   menu: [
-    { label: "Szolgáltatások", href: "#kinalat" },
+    { label: "Kezelések", href: "#kezelesek" },
+    { label: "Kutyafal", href: "#kutyafal" },
     { label: "Rólunk", href: "#rolunk" },
-    { label: "Kutyik", href: "#tortak" },
-    { label: "Időpontkérés", href: "#menete" },
-    { label: "Szalon", href: "#uzlet" }
+    { label: "Időpont", href: "#idopont" },
+    { label: "Csepel", href: "#csepel" }
   ],
   meta: {
     title: "Mixi-Maxi Kutyakozmetika – kutyakozmetika Csepelen",
