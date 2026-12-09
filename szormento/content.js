@@ -1,11 +1,11 @@
 /* Alapértelmezett tartalom – az admin "Alaphelyzet" gombja is ezt használja. */
 window.SE_DEFAULTS = {
   menu: [
-    { label: "Szolgáltatások", href: "#kinalat" },
-    { label: "Rólam", href: "#rolunk" },
-    { label: "Képek", href: "#tortak" },
-    { label: "Időpontkérés", href: "#menete" },
-    { label: "Szalon", href: "#uzlet" }
+    { label: "Szolgáltatások", href: "#szolgaltatasok" },
+    { label: "Rólam", href: "#rolam" },
+    { label: "Képek", href: "#kepek" },
+    { label: "Időpont", href: "#idopont" },
+    { label: "Szalon", href: "#szalon" }
   ],
   meta: {
     title: "Szőrmentő kutya-cica kozmetika – Budapest VIII., Horváth Mihály tér",
@@ -39,10 +39,10 @@ window.SE_DEFAULTS = {
   about: {
     kicker: "Rólam",
     title: "Fróman Zoltán, *Szőrmentő*",
-    text: "A Szőrmentő közel két évtizede várja a kutyákat, cicákat és kisállatokat a VIII. kerületi Horváth Mihály téren. Egy baráti beszélgetésből indult, és azóta is ugyanazzal a gondossággal dolgozom.",
-    text2: "„Mert a tisztaság, nem puszta formaság, e nélkül nincsen makulátlan boldogság.” Hétköznap 10 és 18 óra között, bejelentkezés alapján dolgozom.",
-    img: "assets/hero-ausztral.jpg",
-    alt: "Ausztrál juhász a szalon piros padlóján",
+    text: "A Szőrmentő közel két évtizede várja a kutyákat, cicákat és kisállatokat a VIII. kerületi Horváth Mihály téren. Egy baráti beszélgetésből indult, és azóta is ugyanazzal a gondossággal dolgozom. Hétköznap 10 és 18 óra között, bejelentkezés alapján várom a kedvenceket.",
+    text2: "„Mert a tisztaság, nem puszta formaság, e nélkül nincsen makulátlan boldogság.”",
+    img: "assets/hero-golden-asztalon.jpg",
+    alt: "Golden retriever a kozmetikai asztalon a szalonban",
     facts: [
       { n: "4,7 ★", t: "Google-értékelés" },
       { n: "~20 év", t: "a Horváth Mihály téren" },
