@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sütikuckó – torták, esküvői torták, sütemények Kecskeméten</title>
+<meta name="description" content="Kecskeméti cukrászda és tortaműhely: esküvői és születésnapi torták, formatorták, szeletes sütemények.">
+<meta name="theme-color" content="#5b3420">
+<link rel="icon" href="assets/favicon-sutikucko.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Mulish:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Sütikuckó","telephone":"+36303829649","email":"sutikucko44@gmail.com",
+ "address":{"@type":"PostalAddress","streetAddress":"Aranyeső utca 8.","postalCode":"6000","addressLocality":"Kecskemét","addressCountry":"HU"},
+ "sameAs":["https://www.facebook.com/sutikucko"]}
+</script>
+<style>
+  :root{
+    --wood:var(--t-dark,#5b3420); --honey:var(--t-accent,#e0a12e); --cream:var(--t-bg,#fdf6ea);
+    --sage:#8aa37b; --rose:#f0cfc8; --ink:#33211a; --mute:#7a6558; --line:#ecdcc6;
+    --disp:"Yeseva One",Georgia,serif; --sans:"Mulish",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:74px}
+  body{margin:0;background:var(--cream);color:var(--ink);font:400 1.06rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{margin:0;font-family:var(--disp);font-weight:400;line-height:1.08}
+  h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+  h1 em,h2 em{font-style:normal;color:var(--honey)}
+  p{margin:0 0 1em}
+  .sm{display:inline-flex;align-items:center;gap:8px;font:800 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin:0 0 16px}
+  .sm::before{content:"";width:22px;height:2px;background:var(--honey);border-radius:2px}
+  .lead{color:var(--mute);max-width:36em;font-size:1.1rem}
+  section{padding:clamp(70px,9vw,120px) 0}
+  /* hullámos elválasztó */
+  .wave{height:28px;background:radial-gradient(circle at 14px -6px,transparent 18px,var(--wood) 19px) repeat-x;background-size:28px 28px}
+
+  .top{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:26px;height:70px}
+  .brand{margin-right:auto;text-decoration:none;display:flex;align-items:center;gap:12px}
+  .brand .hut{width:40px;height:40px;background:var(--wood);clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%);display:grid;place-items:end center;padding-bottom:6px;color:var(--honey);font:400 1.1rem var(--disp)}
+  .brand b{font:400 1.6rem/1 var(--disp);color:var(--wood)}
+  .nav{display:flex;gap:22px;font-weight:600;font-size:.95rem}
+  .nav a{text-decoration:none}.nav a:hover{color:var(--honey)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 .98rem var(--sans);padding:15px 26px;border-radius:14px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.honey{background:var(--honey);color:var(--ink)}
+  .btn.wood{background:var(--wood);color:var(--cream)}
+  .btn.line{border-color:var(--wood);color:var(--wood)}
+  .top .btn{padding:9px 18px;font-size:.9rem}
+
+  /* nyitó: tipográfia + futó képszalag */
+  .hero{padding:clamp(50px,7vw,90px) 0 0;text-align:center}
+  .hero .sm{justify-content:center}
+  .hero h1{font-size:clamp(2.8rem,6.6vw,5.8rem);max-width:13em;margin:0 auto 22px;color:var(--wood)}
+  .hero .t{max-width:38em;margin:0 auto 30px;color:var(--mute);font-size:1.15rem}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .rate{display:inline-flex;align-items:center;gap:10px;margin:26px 0 0;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:.92rem;color:var(--mute)}
+  .rate b{font:400 1.3rem var(--disp);color:var(--wood)}
+  .rate i{font-style:normal;color:var(--honey)}
+  .reel{margin-top:clamp(40px,6vw,70px);overflow:hidden;padding:0 0 10px}
+  .reel .tr{display:flex;gap:18px;width:max-content;animation:reel 46s linear infinite}
+  .reel:hover .tr{animation-play-state:paused}
+  .reel figure{margin:0;width:clamp(200px,22vw,290px);aspect-ratio:3/4;border-radius:999px 999px 24px 24px;overflow:hidden;flex:none;border:6px solid #fff;box-shadow:0 18px 30px -22px rgba(91,52,32,.6)}
+  .reel figure:nth-child(even){border-radius:24px 24px 999px 999px;margin-top:40px}
+  .reel img{width:100%;height:100%;object-fit:cover}
+  @keyframes reel{to{transform:translateX(-50%)}}
+
+  /* torták: harmonika */
+  .cakes{background:var(--wood);color:var(--cream)}
+  .cakes .sm{color:#d8c3a5}
+  .cakes .lead{color:#e3d2bd}
+  .cakes .head{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;align-items:end;margin-bottom:40px}
+  .acc{display:flex;gap:12px;height:520px}
+  .acc article{position:relative;flex:1;border-radius:26px;overflow:hidden;cursor:pointer;transition:flex .5s;min-width:0}
+  .acc article.on{flex:3.2}
+  .acc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .acc article::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(40,22,12,.9))}
+  .acc div{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:24px}
+  .acc h3{font-size:1.6rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acc p{margin:8px 0 0;color:#eadbc8;max-width:30em;opacity:0;transition:opacity .3s}
+  .acc article.on p{opacity:1}
+  .acc .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--honey);color:var(--ink);font:800 .9rem var(--sans);margin-bottom:10px}
+
+  /* hány szelet */
+  .slice .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,80px);align-items:start}
+  .rows{display:grid;gap:10px}
+  .rows button{display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 20px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,background .2s}
+  .rows button b{font:400 1.35rem var(--disp);color:var(--wood);white-space:nowrap}
+  .rows button span{font-weight:700}
+  .rows button small{color:var(--mute);font-size:.9rem}
+  .rows button[aria-pressed=true]{border-color:var(--honey);background:#fff5df}
+  .rows button[aria-pressed=true]::after{content:"✓";color:var(--honey);font-weight:800}
+  .cakeicon{display:flex;align-items:end;gap:6px;height:140px;margin-top:30px}
+  .cakeicon i{display:block;background:var(--rose);border-radius:8px 8px 4px 4px;border-bottom:6px solid var(--wood);transition:all .4s}
+
+  /* vélemények */
+  .rev{background:var(--sage);color:#fff}
+  .rev .sm{color:#f2f6ee}.rev .sm::before{background:#fff}
+  .rev h2 em{color:#fff3d6}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .quotes blockquote{margin:0;background:#fff;color:var(--ink);border-radius:24px;padding:28px 26px;position:relative}
+  .quotes blockquote::before{content:"“";position:absolute;top:-10px;left:20px;font:400 5rem/1 var(--disp);color:var(--honey)}
+  .quotes p{margin:14px 0 14px;font-size:1.02rem}
+  .quotes cite{font-style:normal;font-weight:800;color:var(--sage);font-size:.9rem}
+  .quotes .st{color:var(--honey);letter-spacing:2px}
+
+  /* rendelés */
+  .ord .wrap{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,6vw,80px);align-items:start}
+  .steps{list-style:none;margin:24px 0;padding:0;display:grid;gap:12px}
+  .steps li{display:grid;grid-template-columns:46px 1fr;gap:2px 14px}
+  .steps li::before{content:attr(data-n);grid-row:span 2;width:46px;height:46px;border-radius:50%;background:var(--rose);color:var(--wood);display:grid;place-items:center;font:400 1.3rem var(--disp)}
+  .steps b{font-weight:800}
+  .steps span{color:var(--mute);font-size:.95rem}
+  .tip{background:#fff5df;border-left:4px solid var(--honey);border-radius:6px;padding:12px 16px;font-size:.95rem}
+  form{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,36px);box-shadow:0 26px 50px -36px rgba(91,52,32,.6)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:grid;gap:6px;font-size:.9rem;font-weight:800}
+  input,textarea,select{font:400 1rem var(--sans);color:var(--ink);background:var(--cream);border:2px solid var(--line);padding:12px 14px;border-radius:12px;width:100%}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--honey)}
+  textarea{resize:vertical;min-height:100px}
+  form .btn{justify-self:start}
+  form.flash{animation:fl 1s}
+  @keyframes fl{30%{box-shadow:0 0 0 6px #fde3b0}}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .se-form-status{margin:0;min-height:1.4em}
+  .se-form-status[data-state=ok]{color:#4d7a3c}.se-form-status[data-state=err]{color:#b3261e}
+
+  /* kuckó */
+  .nook{background:#f6ead8}
+  .nook .wrap{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,6vw,90px);align-items:center}
+  .nook .pic img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;border:8px solid #fff;cursor:zoom-in;transform:rotate(-1.5deg)}
+  .facts{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0;margin:24px 0 0}
+  .facts li{background:#fff;border-radius:18px;padding:12px 18px}
+  .facts b{display:block;font:400 1.5rem/1.1 var(--disp);color:var(--wood)}
+  .facts span{font-size:.88rem;color:var(--mute)}
+
+  .pics .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 50px;margin-bottom:34px}
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .gal figure{margin:0;border-radius:20px;overflow:hidden}
+  .gal img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;transition:transform .5s}
+  .gal figure:hover img{transform:scale(1.05)}
+  .fbm{margin-top:22px;font-weight:800}
+  .fbm a{color:var(--wood)}
+
+  .where{padding-top:0}
+  .where .box{display:grid;grid-template-columns:5fr 7fr;border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+  .where .txt{padding:clamp(26px,4vw,48px)}
+  .addr{font:400 1.6rem/1.2 var(--disp);margin:0 0 14px;color:var(--wood)}
+  .hours,.clist{list-style:none;padding:0;margin:0 0 20px}
+  .hours li,.clist li{padding:4px 0;font-size:.96rem}
+  .clist a{font-weight:800;text-decoration:none}
+  .where iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+  footer{background:var(--wood);color:#e3d2bd;padding:44px 0 110px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 40px}
+  footer b{font:400 1.7rem var(--disp);color:var(--honey)}
+  footer a{color:#fff}
+  .flogin{text-decoration:none;border:1px solid #8a6650;padding:2px 12px;border-radius:999px}
+
+  .callbar,.mtoggle{display:none}
+  html.se-edit .callbar{display:none!important}
+
+  @media (max-width:900px){
+    .nav,.top .btn{display:none}
+    .mtoggle{display:grid;place-items:center;width:44px;height:44px;background:var(--wood);border:0;border-radius:12px;cursor:pointer;padding:0}
+    .mtoggle span,.mtoggle span::before,.mtoggle span::after{display:block;width:18px;height:2px;background:#fff;position:relative;transition:transform .25s}
+    .mtoggle span::before,.mtoggle span::after{content:"";position:absolute;left:0}
+    .mtoggle span::before{top:-6px}.mtoggle span::after{top:6px}
+    .top.open .mtoggle span{background:transparent}
+    .top.open .mtoggle span::before{transform:translateY(6px) rotate(45deg)}
+    .top.open .mtoggle span::after{transform:translateY(-6px) rotate(-45deg)}
+    .top.open .nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:var(--cream);padding:4px 22px 12px;border-bottom:1px solid var(--line)}
+    .top.open .nav a{padding:13px 0;border-bottom:1px solid var(--line);font-size:1.08rem}
+    .cakes .head,.slice .wrap,.ord .wrap,.nook .wrap,.where .box{grid-template-columns:1fr}
+    .acc{flex-direction:column;height:auto}
+    .acc article{flex:none;height:110px}
+    .acc article.on{flex:none;height:380px}
+    .cakeicon{display:none!important}
+    .acc article:not(.on) .n,.acc article:not(.on) p{display:none}
+    .acc article:not(.on) div{padding:18px 20px}
+    .quotes{grid-template-columns:1fr}
+    .gal{grid-template-columns:1fr 1fr}
+    .where iframe{min-height:300px}
+  }
+  @media (max-width:600px){
+    .wrap{width:calc(100% - 28px)}
+    .hero h1{font-size:2.6rem}
+    .hero .btn{flex:1 1 100%}
+    .reel figure{width:46vw}
+    .rows button{grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 16px}
+    .rows button b{font-size:1.1rem}
+    .rows button[aria-pressed=true]::after{display:none}
+    .row2{grid-template-columns:1fr}
+    form .btn{justify-self:stretch}
+    .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;justify-content:center;background:var(--wood);color:#fff;font:800 1.02rem var(--sans);padding:15px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reel{overflow-x:auto}.reel .tr{animation:none;padding:0 20px}.reel figure[aria-hidden]{display:none}.acc article,.acc p{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" id="brand"></a>
+  <nav class="nav" id="nav" aria-label="Fő navigáció"></nav>
+  <a class="btn honey" href="#rendeles">Tortát rendelek</a>
+  <button class="mtoggle" id="mtoggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span></button>
+</div></header>
+
+<main>
+  <section class="hero" id="hero"></section>
+  <div class="wave" aria-hidden="true" style="transform:rotate(180deg)"></div>
+  <section class="cakes" id="tortak"><div class="wrap"><div class="head" id="cakeHead"></div><div class="acc" id="offer"></div></div></section>
+  <div class="wave" aria-hidden="true"></div>
+  <section class="slice" id="szelet"><div class="wrap">
+    <div id="sliceTxt"></div>
+    <div><div class="rows" id="rows" role="group" aria-label="Vendégek száma"></div></div>
+  </div></section>
+  <section class="rev" id="velemenyek"><div class="wrap" id="rev"></div></section>
+  <section class="ord" id="rendeles"><div class="wrap">
+    <div id="ordTxt"></div>
+    <form data-se-form aria-label="Tortarendelés" id="form">
+      <div class="row2">
+        <label>Név<input name="name" autocomplete="name" required></label>
+        <label>Telefon vagy e-mail<input name="contact" autocomplete="tel" required></label>
+      </div>
+      <div class="row2">
+        <label>Alkalom<select id="fOcc"><option>Születésnap</option><option>Esküvő</option><option>Keresztelő</option><option>Valentin-nap</option><option>Céges / egyéb</option></select></label>
+        <label>Hány főre?<input id="fN" placeholder="pl. 12–16 fő"></label>
+      </div>
+      <label>Mikorra, milyen ízzel, díszítéssel?<textarea name="message" rows="4" required placeholder="pl. január 23-ra, csokis-málnás, lovagvár formában"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn wood">Rendelés elküldése</button>
+      <p class="se-form-status" role="status"></p>
+    </form>
+  </div></section>
+  <section class="nook" id="kucko"><div class="wrap" id="about"></div></section>
+  <section class="pics" id="kepek"><div class="wrap"><div class="head" id="galHead"></div><div class="gal" id="gal"></div><p class="fbm" id="fbMore"></p></div></section>
+  <section class="where" id="terkep"><div class="wrap"><div class="box">
+    <div class="txt" id="visit"></div>
+    <iframe id="map" title="Térkép: Sütikuckó" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div></div></section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#">Hívás</a>
+
+<script src="content.js?v=mxfn5bwz"></script>
+<script>
+document.addEventListener('submit', function (e) {
+  var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
+  var m = f.querySelector('[name=message]'); if (!m || /^\[/.test(m.value)) return;
+  var n = document.getElementById('fN').value.trim();
+  m.value = '[' + document.getElementById('fOcc').value + (n ? ' · ' + n : '') + '] ' + m.value.trim();
+}, true);
+
+window.SE_SITE = { id: "sutikucko-kecskemet", name: "Sütikuckó", accent: "#e0a12e", logo: "assets/favicon-sutikucko.svg", demoBadge: true, zoom: "#gal img, #about img",
+  themeFields: [
+    { key: "accent", label: "Mézszín (gombok, kiemelés)", def: "#e0a12e" },
+    { key: "dark", label: "Fabarna", def: "#5b3420" },
+    { key: "bg", label: "Háttérszín (krém)", def: "#fdf6ea" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, LI = SE.LI, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
+    var c = d.contact, v = d.visit, g = d.gallery;
+
+    $('brand').innerHTML = '<span class="hut" aria-hidden="true">S</span>' + T('b', 'brand.name', d.brand.name);
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), top = document.querySelector('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var o = top.classList.toggle('open'); tg.setAttribute('aria-expanded', o); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone;
+
+    var h = d.hero, reel = g.images.filter(function (x) { return !/bejarat/.test(x.src); });
+    $('hero').innerHTML = '<div class="wrap">' + T('p', 'hero.kicker', h.kicker, 'sm') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 't', 0, 'data-ml') +
+      '<div class="btns"><a class="btn wood" href="#rendeles">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn line" href="#tortak">' + T('span', 'hero.btn2', h.btn2) + '</a></div>' +
+      '<p class="rate">' + T('b', 'hero.rating', h.rating) + '<i aria-hidden="true">★★★★★</i>' + T('span', 'hero.ratingText', h.ratingText) + '</p></div>' +
+      '<div class="reel" aria-label="Tortáink"><div class="tr">' + reel.concat(reel).map(function (x, i) { return '<figure' + (i >= reel.length ? ' aria-hidden="true"' : '') + '><img src="' + esc(x.src) + '" alt="' + (i >= reel.length ? '' : esc(x.alt)) + '"' + (i < 3 ? '' : ' loading="lazy"') + '></figure>'; }).join('') + '</div></div>';
+
+    var o = d.offer;
+    $('cakeHead').innerHTML = '<div>' + T('p', 'offer.kicker', o.kicker, 'sm') + T('h2', 'offer.title', o.title, '', 1) + '</div>' + T('p', 'offer.intro', o.intro, 'lead', 0, 'data-ml');
+    $('offer').innerHTML = o.items.map(function (x, i) { var p = 'offer.items.' + i;
+      return '<article' + (i === 0 ? ' class="on"' : '') + ' tabindex="0"' + LI('offer.items', i) + '>' + SE.IMG(p + '.img', x.img, x.alt) + '<div><span class="n">' + (i + 1) + '</span>' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + '</div></article>'; }).join('');
+    var acc = $('offer');
+    function openAcc(a) { if (!a) return; [].forEach.call(acc.children, function (x) { x.classList.toggle('on', x === a); }); }
+    acc.onmouseover = function (e) { if (!SE.edit && matchMedia('(hover:hover)').matches) openAcc(e.target.closest('article')); };
+    acc.onclick = function (e) { if (!SE.edit) openAcc(e.target.closest('article')); };
+    acc.onfocusin = function (e) { openAcc(e.target.closest('article')); };
+
+    var s = d.sizes || { rows: [] };
+    $('sliceTxt').innerHTML = T('p', 'sizes.kicker', s.kicker, 'sm') + T('h2', 'sizes.title', s.title, '', 1) + '<p></p>' + T('p', 'sizes.intro', s.intro, 'lead', 0, 'data-ml') +
+      '<div class="cakeicon" id="cakeicon" aria-hidden="true"></div>';
+    $('rows').innerHTML = s.rows.map(function (x, i) { var p = 'sizes.rows.' + i;
+      return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === 1) + '"' + LI('sizes.rows', i) + '>' + T('b', p + '.n', x.n) + '<span>' + T('span', p + '.t', x.t) + '<br>' + T('small', p + '.d', x.d) + '</span></button>'; }).join('');
+    function drawCake(i) {
+      var tiers = [[1], [1.3], [1.3, .9], [1.6, 1.25, .9], [1.8, 1.45, 1.1, .8]][i] || [1];
+      $('cakeicon').innerHTML = tiers.map(function (w, k) { return '<i style="width:' + (w * 70) + 'px;height:' + (46 - k * 4) + 'px"></i>'; }).join('');
+      $('cakeicon').style.flexDirection = 'column-reverse'; $('cakeicon').style.alignItems = 'flex-start'; $('cakeicon').style.justifyContent = 'flex-start';
+    }
+    $('rows').onclick = function (e) { var b = e.target.closest('button'); if (!b || SE.edit) return;
+      [].forEach.call($('rows').children, function (x) { x.setAttribute('aria-pressed', x === b); });
+      drawCake(+b.dataset.i); $('fN').value = (s.rows[+b.dataset.i] || {}).n || '';
+    };
+    drawCake(1);
+
+    var rv = d.reviews || { items: [] };
+    $('rev').innerHTML = T('p', 'reviews.kicker', rv.kicker, 'sm') + T('h2', 'reviews.title', rv.title, '', 1) +
+      '<div class="quotes">' + rv.items.map(function (x, i) { var p = 'reviews.items.' + i; return '<blockquote' + LI('reviews.items', i) + '><span class="st" aria-hidden="true">★★★★★</span>' + T('p', p + '.q', x.q, '', 0, 'data-ml') + T('cite', p + '.a', x.a) + '</blockquote>'; }).join('') + '</div>';
+
+    var r = d.order;
+    $('ordTxt').innerHTML = T('p', 'contact.kicker', c.kicker, 'sm') + T('h2', 'contact.title', c.title, '', 1) + '<p></p>' + T('p', 'contact.text', c.text, 'lead', 0, 'data-ml') +
+      '<ol class="steps">' + r.steps.map(function (x, i) { var p = 'order.steps.' + i; return '<li data-n="' + (i + 1) + '"' + LI('order.steps', i) + '>' + T('b', p + '.title', x.title) + T('span', p + '.text', x.text, '', 0, 'data-ml') + '</li>'; }).join('') + '</ol>' +
+      T('p', 'order.tip', r.tip, 'tip', 0, 'data-ml');
+
+    var a = d.about;
+    $('about').innerHTML = '<div class="pic">' + SE.IMG('about.img', a.img, a.alt) + '</div><div>' + T('p', 'about.kicker', a.kicker, 'sm') + T('h2', 'about.title', a.title, '', 1) + '<p></p>' +
+      T('p', 'about.text', a.text, 'lead', 0, 'data-ml') + T('p', 'about.text2', a.text2, 'lead', 0, 'data-ml') +
+      '<ul class="facts">' + a.facts.map(function (x, i) { var p = 'about.facts.' + i; return '<li' + LI('about.facts', i) + '>' + T('b', p + '.n', x.n) + T('span', p + '.t', x.t) + '</li>'; }).join('') + '</ul></div>';
+
+    $('galHead').innerHTML = '<div>' + T('p', 'gallery.kicker', g.kicker, 'sm') + T('h2', 'gallery.title', g.title, '', 1) + '</div>' + T('p', 'gallery.intro', g.intro, 'lead', 0, 'data-ml');
+    var gl = $('gal'); gl.setAttribute('data-gallery', 'gallery.images');
+    gl.innerHTML = g.images.map(function (x, i) { return '<figure' + LI('gallery.images', i) + '>' + SE.IMG('gallery.images.' + i + '.src', x.src, x.alt) + '</figure>'; }).join('');
+    $('fbMore').innerHTML = '<a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">' + T('span', 'gallery.more', g.more) + '</a>';
+
+    $('visit').innerHTML = T('p', 'visit.kicker', v.kicker, 'sm') + T('p', 'visit.address', v.address, 'addr') + T('p', 'visit.text', v.text, '', 0, 'data-ml') +
+      '<ul class="hours">' + v.hours.map(function (x, i) { return '<li' + LI('visit.hours', i) + ' data-p="visit.hours.' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<ul class="clist"><li>Telefon: <a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a></li><li>E-mail: <a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></li><li>Facebook: <a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Sütikuckó</a></li></ul>' +
+      '<a class="btn wood" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(v.mapq) + '">Útvonaltervezés</a>';
+    var src = 'https://www.google.com/maps?q=' + encodeURIComponent(v.mapq) + '&output=embed';
+    if ($('map').getAttribute('src') !== src) $('map').setAttribute('src', src);
+
+    $('foot').innerHTML = '<div><b>Sütikuckó</b><br>' + T('span', 'footer.text', d.footer.text) + '</div>' +
+      '<div>' + esc(v.address) + ' · <a href="' + SE.tel(c.phone) + '">' + esc(c.phone) + '</a></div>' +
+      '<div>© ' + new Date().getFullYear() + ' · <a class="flogin" href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></div>';
+  } };
+</script>
+<script src="engine/se-config.js?v=mxfn5bwz"></script>
+<script src="engine/se-core.js?v=mxfn5bwz"></script>
+</body>
+</html>
