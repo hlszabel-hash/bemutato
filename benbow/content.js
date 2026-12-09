@@ -1,11 +1,11 @@
 /* Alapértelmezett tartalom – az admin "Alaphelyzet" gombja is ezt használja. */
 window.SE_DEFAULTS = {
   menu: [
-    { label: "Szolgáltatások", href: "#kinalat" },
+    { label: "Előtte–utána", href: "#elotte-utana" },
+    { label: "Kezelések", href: "#kezelesek" },
     { label: "Rólunk", href: "#rolunk" },
-    { label: "Előtte–utána", href: "#tortak" },
-    { label: "Időpontkérés", href: "#menete" },
-    { label: "Szalon", href: "#uzlet" }
+    { label: "Időpont", href: "#idopont" },
+    { label: "Hol vagyunk", href: "#szalon" }
   ],
   meta: {
     title: "Benbow kutyakozmetika – Kiskunfélegyháza",
