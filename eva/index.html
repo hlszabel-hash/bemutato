@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Éva Cukrászda – sütemények, torták, bejgli, Mosonmagyaróvár</title>
+<meta name="description" content="Kilós sütemények, bejgli, mézeskalács és egyedi torták Mosonmagyaróváron.">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="assets/favicon-eva.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Éva Cukrászda","telephone":"+36302675143",
+ "address":{"@type":"PostalAddress","streetAddress":"Flesch Károly u. 15.","postalCode":"9200","addressLocality":"Mosonmagyaróvár","addressCountry":"HU"},
+ "sameAs":["https://www.facebook.com/evacukimovar"]}
+</script>
+<style>
+  :root{
+    --ink:var(--t-dark,#141414); --cream:var(--t-bg,#fff8ef); --gold:var(--t-accent,#c9a45c);
+    --rasp:#c2185b; --chalk:#2b302c; --mute:#6f6760; --line:#eee2d2;
+    --serif:"DM Serif Display",Georgia,serif; --sans:"Inter Tight",system-ui,sans-serif; --hand:"Kalam",cursive;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;background:var(--cream);color:var(--ink);font:400 1.04rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .wrap{width:min(1160px,100% - 40px);margin:0 auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;margin:0 0 .45em}
+  h1 em,h2 em{color:var(--gold)}
+  h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+  .cap{font:700 .74rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rasp);margin:0 0 1rem}
+  .lead{color:var(--mute);max-width:56ch;font-size:1.08rem}
+  .btn{display:inline-block;font:700 .95rem/1 var(--sans);padding:1rem 1.5rem;border-radius:999px;text-decoration:none;border:2px solid var(--gold);color:var(--ink);background:var(--gold);cursor:pointer}
+  .btn:hover{background:#dcb978}
+  .btn.o{background:none;color:#fff;border-color:rgba(255,255,255,.6)}
+  .btn.o:hover{background:rgba(255,255,255,.12)}
+  .btn.d{background:var(--ink);border-color:var(--ink);color:#fff}
+  section{padding:clamp(4rem,9vw,6.5rem) 0}
+
+  .top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff}
+  .top .wrap{display:flex;align-items:center;gap:1.5rem;height:66px}
+  .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;margin-right:auto}
+  .brand img{width:42px;height:42px}
+  .brand b{display:block;font:400 1.5rem/1 var(--serif);color:var(--gold);letter-spacing:.06em}
+  .brand span{display:block;font:500 .64rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+  .nav{display:flex;gap:1.6rem}
+  .nav a{font:500 .92rem/1 var(--sans);text-decoration:none}
+  .nav a:hover{color:var(--gold)}
+  .mtoggle{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative}
+  .mtoggle span,.mtoggle span::before,.mtoggle span::after{position:absolute;left:11px;width:22px;height:2px;background:#fff;content:""}
+  .mtoggle span{top:21px}.mtoggle span::before{top:-7px;left:0}.mtoggle span::after{top:7px;left:0}
+
+  /* hero: vitrin + aranyérem */
+  .hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--ink)}
+  .hero .bg{position:absolute;inset:0}
+  .hero .bg img{width:100%;height:100%;object-fit:cover;opacity:.55;cursor:zoom-in}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,20,20,.92) 30%,rgba(20,20,20,.2));pointer-events:none}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:2rem}
+  .hero .cap{color:var(--gold)}
+  .hero h1{font-size:clamp(3rem,7.4vw,5.8rem);max-width:12ch}
+  .hero .tx{color:#ddd3c6;font-size:1.15rem;max-width:46ch}
+  .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.8rem 0 1.2rem}
+  .stat{font:500 .88rem/1 var(--sans);color:#bfb3a5}
+  .medal{justify-self:center;width:min(300px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a2a2a,#0c0c0c);border:3px solid var(--gold);box-shadow:0 0 0 10px rgba(201,164,92,.15),0 30px 60px -20px #000;display:grid;place-items:center;text-align:center;padding:2rem}
+  .medal b{display:block;font:400 clamp(3rem,7vw,4.6rem)/.9 var(--serif);color:var(--gold);letter-spacing:.05em}
+  .medal span{display:block;font:400 1.2rem/1.2 var(--serif);color:var(--gold);letter-spacing:.18em;text-transform:uppercase;margin-top:.3rem}
+  .medal i{display:block;width:60%;height:1px;background:var(--gold);margin:.8rem auto}
+  .medal small{font:500 .78rem/1 var(--sans);color:#d9cbb3;letter-spacing:.12em}
+
+  /* krétatábla */
+  .bd .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  .bd .wrap>*{min-width:0}
+  .board{background:var(--chalk);border:16px solid #7a5534;border-radius:6px;box-shadow:inset 0 0 60px rgba(0,0,0,.45),0 30px 60px -30px rgba(0,0,0,.6);padding:clamp(1.2rem,3vw,2rem);color:#f1efe6;font-family:var(--hand)}
+  .board h3{font:700 2rem/1 var(--hand);text-align:center;margin:0 0 1rem;color:#fff}
+  .board ul{list-style:none;margin:0;padding:0}
+  .board li{display:grid;grid-template-columns:1fr auto auto;gap:.8rem;align-items:center;padding:.3rem 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+  .board .n{font-size:1.15rem;line-height:1.2}
+  .board .p{font-size:1rem;color:#d6d1bf;white-space:nowrap}
+  .q{display:flex;align-items:center;gap:.3rem}
+  .q button{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;font:700 1rem/1 var(--sans);cursor:pointer}
+  .q output{min-width:3.6ch;text-align:center;font-size:1.1rem;color:#ffe08a}
+  .sum{margin-top:1rem;padding-top:.8rem;border-top:2px solid rgba(255,255,255,.5);display:flex;justify-content:space-between;align-items:baseline;font-size:1.3rem}
+  .sum b{font-size:2rem;color:#ffe08a}
+  .board .nt{font-size:.95rem;color:#c8c3b2;margin:.6rem 0 0}
+  .bd .go{margin-top:1.2rem}
+
+  /* torták */
+  .ck{background:#f6ece0}
+  .cg{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem}
+  .cg figure{margin:0}
+  .cg .ph{aspect-ratio:4/5;overflow:hidden;border-radius:999px 999px 18px 18px;border:3px solid var(--gold)}
+  .cg img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+  .cg figcaption{text-align:center;margin-top:.8rem;font:400 1.15rem/1.25 var(--serif)}
+
+  /* vitrin */
+  .vt{background:var(--ink);color:#e9e0d3}
+  .vt .lead{color:#b9ad9f}.vt .cap{color:var(--gold)}
+  .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:2.4rem;padding:1rem;background:linear-gradient(#262626,#1a1a1a);border-radius:14px;border-top:4px solid #555}
+  .shelf figure{margin:0;aspect-ratio:1;overflow:hidden;border-radius:8px;position:relative}
+  .shelf figure::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 40%);pointer-events:none}
+  .shelf img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+  .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+  .revs blockquote{margin:0;border:1px solid rgba(201,164,92,.35);border-radius:14px;padding:1.4rem;font-size:1rem;color:#ddd3c6}
+  .revs blockquote::before{content:"★★★★★";display:block;color:var(--gold);letter-spacing:.2em;margin-bottom:.6rem}
+  .revs cite{display:block;margin-top:.7rem;font:700 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#9d9285;font-style:normal}
+
+  .ct .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem)}
+  .ct .wrap>*{min-width:0}
+  .bigtel{display:block;font:400 clamp(1.9rem,3.5vw,2.6rem)/1 var(--serif);color:var(--rasp);text-decoration:none;margin:1.2rem 0 .6rem}
+  .tip{font:400 1.2rem/1.3 var(--hand);color:var(--rasp);margin-top:1rem}
+  form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(1.3rem,3vw,2rem);display:grid;gap:1rem}
+  form label{display:grid;gap:.35rem;font:700 .85rem/1.2 var(--sans)}
+  form input,form textarea,form select{font:400 1rem var(--sans);padding:.8rem .9rem;border:1.5px solid var(--line);border-radius:10px;background:var(--cream);width:100%}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .hp{position:absolute;left:-9999px}
+  .se-form-status{margin:0;font:700 .9rem var(--sans)}
+  .se-form-status[data-state=ok]{color:#2f6b3f}.se-form-status[data-state=err]{color:#a8322a}
+  footer{background:var(--ink);color:#b9ad9f;padding:3.5rem 0 5rem;border-top:3px solid var(--gold)}
+  footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  footer .n{font:400 1.8rem/1 var(--serif);color:var(--gold);display:block;margin-bottom:.6rem}
+  footer iframe{width:100%;height:250px;border:0;border-radius:12px;filter:grayscale(.3)}
+  .callbar{display:none}
+
+  @media (max-width:900px){
+    .nav{position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:var(--ink);display:none}
+    .top.open .nav{display:flex}
+    .nav a{padding:1rem 20px;border-top:1px solid rgba(255,255,255,.1)}
+    .mtoggle{display:block}
+    .hero .wrap,.bd .wrap,.ct .wrap,footer .wrap{grid-template-columns:1fr}
+    .medal{width:200px;order:-1;padding:1rem}
+    .cg,.shelf{grid-template-columns:1fr 1fr}
+    .revs{grid-template-columns:1fr}
+    .callbar{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:25;background:var(--gold);color:var(--ink);text-align:center;font:700 1rem/1 var(--sans);padding:1rem;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+  }
+  @media (max-width:560px){ .row2{grid-template-columns:1fr} .board{border-width:10px} .board li{grid-template-columns:1fr auto} .board .p{grid-column:1;grid-row:2;font-size:.9rem} .board .q{grid-row:1/3;grid-column:2} }
+</style>
+</head>
+<body>
+<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>&#201;va Cukr&#225;szda</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" id="brand"></a>
+  <nav class="nav" id="nav" aria-label="Fő navigáció"></nav>
+  <button class="mtoggle" id="mtoggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span></button>
+</div></header>
+
+<main>
+  <section class="hero"><div class="bg" id="heroBg"></div><div class="wrap"><div id="heroTxt"></div><div class="medal" aria-hidden="true"><div><b>ÉVA</b><span>Cukrászda</span><i></i><small>Mosonmagyaróvár</small></div></div></div></section>
+  <section class="bd" id="tabla"><div class="wrap"><div id="bdTxt"></div><div><div class="board" id="board"></div></div></div></section>
+  <section class="ck" id="tortak"><div class="wrap"><div id="ckTxt"></div><div class="cg" id="cg"></div></div></section>
+  <section class="vt" id="vitrin"><div class="wrap"><div id="vtTxt"></div><div class="shelf" id="shelf"></div><div class="revs" id="revs"></div></div></section>
+  <section class="ct" id="kapcsolat"><div class="wrap">
+    <div id="ctTxt"></div>
+    <form data-se-form aria-label="Rendelés az Éva Cukrászdától" id="form">
+      <div class="row2">
+        <label>Név<input name="name" autocomplete="name" required></label>
+        <label>Telefonszám<input name="contact" autocomplete="tel" required></label>
+      </div>
+      <div class="row2">
+        <label>Mit szeretnél?<select id="fKind"><option>Sütemény a tábláról</option><option>Torta</option><option>Bejgli</option><option>Egyéb</option></select></label>
+        <label>Mikorra?<input id="fDate" placeholder="pl. dec. 23. délelőtt"></label>
+      </div>
+      <label>Részletek<textarea id="fMsg" name="message" rows="6" required placeholder="pl. 1 kg vegyes krémes, 2 diós bejgli"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn d">Rendelés elküldése</button>
+      <p class="se-form-status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#">Hívás</a>
+
+<script src="content.js?v=mxpyznq4"></script>
+<script>
+document.addEventListener('submit', function (e) {
+  var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
+  var m = f.querySelector('[name=message]'); if (!m || /^\[/.test(m.value)) return;
+  var dt = document.getElementById('fDate').value.trim();
+  m.value = '[' + document.getElementById('fKind').value + (dt ? ' · ' + dt : '') + '] ' + m.value.trim();
+}, true);
+var QTY = {};
+function ft(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Ft'; }
+function fq(v, u) { return u === 'kg' ? String(v).replace('.', ',') + ' kg' : v + ' db'; }
+window.SE_SITE = { id: "eva-cukraszda-mosonmagyarovar", name: "Éva Cukrászda", accent: "#c9a45c", logo: "assets/favicon-eva.svg", demoBadge: true,
+  zoom: "#heroBg img, #cg img, #shelf img",
+  themeFields: [
+    { key: "accent", label: "Arany (kiemelés)", def: "#c9a45c" },
+    { key: "bg", label: "Krém (háttér)", def: "#fff8ef" },
+    { key: "dark", label: "Fekete (sötét)", def: "#141414" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, LI = SE.LI, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
+    var c = d.contact, h = d.hero;
+
+    $('brand').innerHTML = '<img src="assets/favicon-eva.svg" alt="">' + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), top = document.querySelector('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var op = top.classList.toggle('open'); tg.setAttribute('aria-expanded', op); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone;
+
+    $('heroBg').innerHTML = SE.IMG('hero.image.src', h.image.src, h.image.alt, 'fetchpriority="high"');
+    $('heroTxt').innerHTML = T('p', 'hero.kicker', h.kicker, 'cap') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 'tx', 0, 'data-ml') +
+      '<div class="btns"><a class="btn" href="#tabla">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn o" href="#kapcsolat">' + T('span', 'hero.btn2', h.btn2) + '</a></div>' + T('p', 'hero.stat', h.stat, 'stat');
+
+    /* krétatábla */
+    var b = d.board;
+    $('bdTxt').innerHTML = T('p', 'board.kicker', b.kicker, 'cap') + T('h2', 'board.title', b.title, '', 1) + T('p', 'board.text', b.text, 'lead', 0, 'data-ml') +
+      '<p class="go"><button type="button" class="btn d" id="bGo">Ezt rendelem</button></p>';
+    function step(u) { return u === 'kg' ? 0.5 : 1; }
+    function draw() {
+      var tot = 0, box = 0;
+      $('board').innerHTML = '<h3>Ünnepi rendelés</h3><ul>' + b.items.map(function (x, i) { var v = QTY[i] || 0; tot += v * x.p; if (v) box += x.u === 'kg' ? Math.ceil(v) : 0; var k = 'board.items.' + i;
+        return '<li' + LI('board.items', i) + '>' + T('span', k + '.n', x.n, 'n') + '<span class="p">' + ft(x.p) + '/' + esc(x.u) + '</span><span class="q"><button type="button" data-minus="' + i + '" aria-label="Kevesebb">−</button><output>' + (v ? fq(v, x.u) : '–') + '</output><button type="button" data-plus="' + i + '" aria-label="Több">+</button></span></li>'; }).join('') + '</ul>' +
+        '<div class="sum"><span>Összesen' + (box ? ' + ' + box + ' doboz' : '') + '</span><b>' + ft(tot + box * 300) + '</b></div>' + T('p', 'board.note', b.note, 'nt');
+    }
+    $('board').onclick = function (e) { var t = e.target.closest('[data-minus],[data-plus]'); if (!t) return; var i = +(t.dataset.plus || t.dataset.minus), u = b.items[i].u, s = step(u);
+      QTY[i] = Math.max(0, Math.round(((QTY[i] || 0) + (t.dataset.plus != null ? s : -s)) * 10) / 10); draw(); };
+    $('bGo').onclick = function () { var l = b.items.map(function (x, i) { return QTY[i] ? x.n + ' ' + fq(QTY[i], x.u) : ''; }).filter(Boolean);
+      $('fKind').value = 'Sütemény a tábláról'; $('fMsg').value = l.length ? l.join(', ') : ''; location.hash = '#kapcsolat'; setTimeout(function () { $('fDate').focus(); }, 300); };
+    draw();
+
+    var ck = d.cakes;
+    $('ckTxt').innerHTML = T('p', 'cakes.kicker', ck.kicker, 'cap') + T('h2', 'cakes.title', ck.title, '', 1) + T('p', 'cakes.text', ck.text, 'lead', 0, 'data-ml');
+    $('cg').setAttribute('data-gallery', 'cakes.items');
+    $('cg').innerHTML = ck.items.map(function (x, i) { var k = 'cakes.items.' + i; return '<figure' + LI('cakes.items', i) + '><div class="ph">' + SE.IMG(k + '.src', x.src, x.t) + '</div>' + T('figcaption', k + '.t', x.t) + '</figure>'; }).join('');
+
+    var v = d.vitrin;
+    $('vtTxt').innerHTML = T('p', 'vitrin.kicker', v.kicker, 'cap') + T('h2', 'vitrin.title', v.title, '', 1) + T('p', 'vitrin.text', v.text, 'lead');
+    $('shelf').setAttribute('data-gallery', 'vitrin.images');
+    $('shelf').innerHTML = v.images.map(function (x, i) { return '<figure' + LI('vitrin.images', i) + '>' + SE.IMG('vitrin.images.' + i + '.src', x.src, x.alt) + '</figure>'; }).join('');
+    $('revs').innerHTML = d.reviews.items.map(function (y, i) { var k = 'reviews.items.' + i; return '<blockquote' + LI('reviews.items', i) + '>' + T('p', k + '.q', y.q, '', 0, 'data-ml') + T('cite', k + '.who', y.who) + '</blockquote>'; }).join('');
+
+    $('ctTxt').innerHTML = T('p', 'contact.kicker', c.kicker, 'cap') + T('h2', 'contact.title', c.title, '', 1) +
+      '<a class="bigtel" href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a>' +
+      (c.email ? '<p>E-mail: <a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></p>' : '') +
+      '<p>' + T('span', 'contact.address', c.address) + '<br>' + T('span', 'contact.hours', c.hours) + '</p>' + T('p', 'contact.tip', c.tip, 'tip');
+
+    var src = 'https://www.google.com/maps?q=' + encodeURIComponent(c.mapq) + '&output=embed';
+    $('foot').innerHTML = '<div><b class="n">Éva Cukrászda</b><p>' + T('span', 'footer.text', d.footer.text) + '</p>' +
+      '<p>' + esc(c.address) + '<br><a href="' + SE.tel(c.phone) + '">' + esc(c.phone) + '</a></p>' +
+      '<p><a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.mapq) + '" target="_blank" rel="noopener">Útvonalterv →</a> · <a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Facebook</a></p>' +
+      '<p style="font-size:.85rem">© ' + new Date().getFullYear() + ' · <a href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></p></div>' +
+      '<div><iframe title="Térkép: Éva Cukrászda" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
+  } };
+</script>
+<script src="engine/se-config.js?v=mxpyznq4"></script>
+<script src="engine/se-core.js?v=mxpyznq4"></script>
+</body>
+</html>
