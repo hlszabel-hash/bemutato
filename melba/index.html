@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Café Melba – Siófok</title>
+<meta name="description" content="Cukrászda és kávézó Siófok szívében.">
+<meta name="theme-color" content="#3b2320">
+<link rel="icon" href="assets/favicon-melba.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,600;1,400&family=Hanken+Grotesk:wght@400;500;700&family=Allura&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Café Melba Cukrászda és Kávézó","telephone":"+3684310179","email":"melbacafe.siofok@gmail.com",
+ "address":{"@type":"PostalAddress","streetAddress":"Fő u. 172.","postalCode":"8600","addressLocality":"Siófok","addressCountry":"HU"},
+ "openingHours":"Mo-Su 09:00-17:30","sameAs":["https://www.facebook.com/cafemelbasiofok/"]}
+</script>
+<style>
+  :root{
+    --cocoa:var(--t-dark,#3b2320); --peach:var(--t-bg,#fbeee4); --rasp:var(--t-accent,#c8325a);
+    --apricot:#f2b48a; --lime:#b7c947; --ink:#2b1b19; --mute:#80665d; --line:#efd9c9;
+    --disp:"Petrona",Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif; --scr:"Allura",cursive;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:74px}
+  body{margin:0;background:var(--peach);color:var(--ink);font:400 1.05rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--rasp);outline-offset:3px}
+  .wrap{width:min(1180px,100% - 40px);margin:0 auto}
+  .wrap>*{min-width:0}
+  h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.06;margin:0 0 .45em;letter-spacing:-.01em}
+  h1 em,h2 em{font-weight:400;font-style:italic;color:var(--rasp)}
+  h2{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+  .cap{font:700 .78rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rasp);margin:0 0 1rem}
+  .lead{color:var(--mute);max-width:56ch;font-size:1.08rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font:700 .98rem/1 var(--sans);padding:1rem 1.5rem;border-radius:999px;text-decoration:none;border:2px solid var(--cocoa);color:var(--cocoa);background:none;cursor:pointer}
+  .btn.p{background:var(--rasp);border-color:var(--rasp);color:#fff}
+  .btn.p:hover{background:#a8244a;border-color:#a8244a}
+  .btn.o:hover{background:#fff}
+  section{padding:clamp(4rem,9vw,6.5rem) 0}
+
+  .top{position:sticky;top:0;z-index:30;background:var(--cocoa);color:#f7e3d6}
+  .top .wrap{display:flex;align-items:center;gap:1.5rem;height:68px}
+  .brand{display:flex;align-items:baseline;gap:.55rem;text-decoration:none;margin-right:auto}
+  .brand small{font:700 .62rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--apricot)}
+  .brand b{font:400 2.4rem/1 var(--scr);color:#f4cf9b}
+  .brand span{display:none}
+  .nav{display:flex;gap:1.6rem}
+  .nav a{font:500 .96rem/1 var(--sans);text-decoration:none}
+  .nav a:hover{color:var(--apricot)}
+  .mtoggle{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative}
+  .mtoggle span,.mtoggle span::before,.mtoggle span::after{position:absolute;left:11px;width:22px;height:2px;background:#f7e3d6;content:"";border-radius:2px}
+  .mtoggle span{top:21px}.mtoggle span::before{top:-7px;left:0}.mtoggle span::after{top:7px;left:0}
+
+  /* hero: tipográfia + futó vitrin */
+  .hero{padding:clamp(3rem,6vw,4.8rem) 0 0;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.5rem,4vw,3rem);align-items:end}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.8rem)}
+  .hero .tx{color:var(--mute);font-size:1.12rem;max-width:52ch;margin:0}
+  .side{border-left:2px solid var(--rasp);padding-left:1.4rem}
+  .btns{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.5rem 0 1rem}
+  .stat{font:500 .9rem/1 var(--sans);color:var(--mute);margin:0}
+  .sig{font:400 clamp(4rem,10vw,7.5rem)/.8 var(--scr);color:var(--apricot);margin:0 0 -.12em;display:block}
+  .run{margin-top:clamp(2.4rem,5vw,3.6rem);display:flex;gap:14px;width:max-content;animation:run 55s linear infinite;padding-bottom:4px}
+  .run:hover{animation-play-state:paused}
+  .run figure{margin:0;width:clamp(200px,24vw,300px);aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;flex:0 0 auto;background:var(--line)}
+  .run figure:nth-child(even){aspect-ratio:1;border-radius:18px;align-self:end}
+  .run img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+  @keyframes run{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.run{animation:none}}
+  .runwrap{overflow:hidden;border-bottom:8px solid var(--cocoa);background:linear-gradient(transparent 60%,#f4dccb 60%)}
+
+  /* vitrin */
+  .vg{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.5vw,1.8rem);margin-top:2.6rem}
+  .vg figure{margin:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(59,35,32,.6)}
+  .vg .ph{aspect-ratio:4/3;overflow:hidden}
+  .vg img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .5s}
+  .vg figure:hover img{transform:scale(1.05)}
+  .vg figcaption{padding:1rem 1.2rem 1.2rem}
+  .vg b{display:block;font:600 1.3rem/1.2 var(--disp)}
+  .vg small{color:var(--mute);font-size:.92rem}
+
+  /* rétegező */
+  .bd{background:var(--cocoa);color:#f4e1d4}
+  .bd h2{color:#fff}.bd h2 em{color:var(--apricot)}.bd .cap{color:var(--apricot)}.bd .lead{color:#d4b8aa}
+  .bd .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .opts{display:grid;gap:1.1rem;margin-top:1.6rem}
+  .opt h3{font:700 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--apricot);margin:0 0 .55rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+  .chips button{font:500 .9rem/1 var(--sans);padding:.6rem .9rem;border-radius:999px;border:1.5px solid rgba(244,225,212,.35);background:none;color:#f4e1d4;cursor:pointer}
+  .chips button[aria-pressed=true]{background:var(--apricot);border-color:var(--apricot);color:var(--cocoa)}
+  .stage{display:grid;place-items:center;gap:1.2rem}
+  .slice{width:min(360px,80vw);position:relative;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
+  .slice .l{height:46px;border-radius:4px;margin-top:4px;transition:background .4s,height .4s;position:relative}
+  .slice .lt{height:40px;border-radius:12px 12px 4px 4px;margin:0}
+  .slice .lt::after{content:"";position:absolute;left:12%;right:12%;top:-14px;height:20px;border-radius:50% 50% 0 0;background:inherit;opacity:.9}
+  .slice .l.base{height:56px}
+  .slice .plate{height:14px;border-radius:50%;background:#e8e0d8;margin:6px -30px 0}
+  .sum{background:rgba(255,255,255,.07);border:1px solid rgba(244,225,212,.2);border-radius:16px;padding:1rem 1.3rem;font-size:.95rem;width:100%}
+  .sum b{color:#fff}
+
+  /* ünnep */
+  .xg{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  .xpics{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  .xpics figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:1}
+  .xpics figure:first-child{grid-column:span 2;aspect-ratio:16/9}
+  .xpics figure:last-child{grid-column:span 2;aspect-ratio:16/7}
+  .xpics img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+  .card{background:#fff;border-radius:22px;padding:1.8rem;border:2px dashed var(--apricot);margin-top:1.6rem}
+  .card h3{font-size:1.5rem;margin-bottom:.8rem}
+  .card ul{list-style:none;margin:0;padding:0}
+  .card li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+  .card li.z b{color:var(--rasp)}
+
+  /* kávézó */
+  .cf{background:#f4dccb}
+  .cg{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:200px 200px;gap:.8rem;margin:2.4rem 0}
+  .cg figure{margin:0;border-radius:18px;overflow:hidden}
+  .cg figure:first-child{grid-row:span 2}
+  .cg figure:nth-child(4){grid-column:span 2}
+  .cg img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+  .rv{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+  .rv blockquote{margin:0;background:#fff;border-radius:20px;padding:1.5rem 1.6rem;font:italic 400 1.18rem/1.5 var(--disp);position:relative}
+  .rv blockquote::before{content:"“";position:absolute;top:-.2rem;right:1.2rem;font:400 5rem/1 var(--disp);color:var(--lime)}
+  .rv cite{display:block;margin-top:.7rem;font:700 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-style:normal}
+
+  .ct .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem)}
+  .ct dl{display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.3rem;margin:1.5rem 0 0}
+  .ct dt{font:700 .74rem/1.9 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rasp)}
+  .ct dd{margin:0}
+  form{background:#fff;border-radius:24px;padding:clamp(1.4rem,3vw,2.2rem);display:grid;gap:1rem;box-shadow:0 24px 50px -36px rgba(59,35,32,.6)}
+  label{display:grid;gap:.35rem;font:700 .82rem/1 var(--sans);color:var(--mute)}
+  input,textarea{font:400 1rem/1.4 var(--sans);padding:.85rem .95rem;border:1.5px solid var(--line);border-radius:12px;background:var(--peach);color:var(--ink)}
+  input:focus,textarea:focus{outline:2px solid var(--rasp);border-color:transparent}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .hp{position:absolute;left:-9999px}
+  .se-form-status{margin:0}
+
+  footer{background:var(--cocoa);color:#d4b8aa;padding:3.5rem 0 5rem}
+  footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  footer .n{font:400 3.4rem/1 var(--scr);color:#f4cf9b;display:block;margin-bottom:.4rem}
+  footer a{color:var(--apricot)}
+  footer iframe{width:100%;height:240px;border:0;border-radius:18px}
+  .callbar{display:none}
+
+  @media (max-width:900px){
+    .nav{position:fixed;inset:68px 0 auto 0;background:var(--cocoa);flex-direction:column;gap:0;padding:.5rem 20px 1.2rem;display:none}
+    .nav a{padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.1)}
+    .top.open .nav{display:flex}
+    .mtoggle{display:block}
+    .hero .wrap,.bd .wrap,.xg,.ct .wrap,footer .wrap,.rv{grid-template-columns:1fr}
+    .vg{grid-template-columns:1fr 1fr}
+    .cg{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}
+    .cg figure:first-child{grid-column:span 2;grid-row:auto}
+    .cg figure:nth-child(4){grid-column:span 2}
+    .callbar{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:25;background:var(--rasp);color:#fff;text-align:center;font:700 1rem/1 var(--sans);padding:1rem;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+  }
+  @media (max-width:560px){ .row2{grid-template-columns:1fr} .vg{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Caf&#233; Melba Cukr&#225;szda &#233;s K&#225;v&#233;z&#243;</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" id="brand"></a>
+  <nav class="nav" id="nav" aria-label="Fő navigáció"></nav>
+  <button class="mtoggle" id="mtoggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span></button>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap" id="heroTxt"></div><div class="runwrap"><div class="run" id="run"></div></div></section>
+  <section id="vitrin"><div class="wrap"><div id="vTxt"></div><div class="vg" id="vg"></div></div></section>
+  <section class="bd" id="retegezo"><div class="wrap">
+    <div><div id="bTxt"></div><div class="opts" id="opts"></div></div>
+    <div class="stage"><div class="slice" id="slice"></div><div class="sum" id="sum"></div><button type="button" class="btn p" id="bGo">Ilyen tortát kérek</button></div>
+  </div></section>
+  <section id="unnep"><div class="wrap xg"><div class="xpics" id="xpics"></div><div id="xTxt"></div></div></section>
+  <section class="cf" id="kavezo"><div class="wrap"><div id="cTxt"></div><div class="cg" id="cg"></div><div class="rv" id="rv"></div></div></section>
+  <section class="ct" id="kapcsolat"><div class="wrap">
+    <div id="ctTxt"></div>
+    <form data-se-form aria-label="Üzenet a Café Melbának" id="form">
+      <div class="row2">
+        <label>Név<input name="name" autocomplete="name" required></label>
+        <label>Telefon vagy e-mail<input name="contact" autocomplete="tel" required></label>
+      </div>
+      <label>Üzenet<textarea id="fMsg" name="message" rows="6" required placeholder="pl. 12 szeletes torta szombatra, csokoládés piskótával."></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn p">Küldés</button>
+      <p class="se-form-status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#kapcsolat">Írj nekünk</a>
+
+<script src="content.js?v=mxrexw26"></script>
+<script>
+var PICK = { base: 1, cream: 0, fruit: 0, top: 0, sizes: 1 };
+var COL = { base: ["#f1d79a", "#5a3326", "#b98a52", "#e9cf9d"], cream: ["#fbf3e4", "#3d2420", "#b9cc7a", "#f4c3cd"], fruit: ["#c8325a", "#f2a36b", "#6e2a4a", "transparent"], top: ["#fff6ee", "#c8325a", "#4a2a22", "#fff6ee"] };
+window.SE_SITE = { id: "cafe-melba-siofok", name: "Café Melba Cukrászda és Kávézó", accent: "#c8325a", logo: "assets/favicon-melba.svg", demoBadge: true,
+  zoom: ".run img, .vg img, .xpics img, .cg img",
+  themeFields: [
+    { key: "accent", label: "Málna (kiemelés)", def: "#c8325a" },
+    { key: "bg", label: "Barack (háttér)", def: "#fbeee4" },
+    { key: "dark", label: "Kakaó (sötét)", def: "#3b2320" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, LI = SE.LI, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
+    var c = d.contact, h = d.hero;
+
+    $('brand').innerHTML = '<small>Café</small>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag);
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), top = document.querySelector('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var op = top.classList.toggle('open'); tg.setAttribute('aria-expanded', op); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    if (c.phone) { $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone; }
+
+    $('heroTxt').innerHTML = '<div>' + T('p', 'hero.kicker', h.kicker, 'cap') + '<span class="sig" aria-hidden="true">Melba</span>' + T('h1', 'hero.title', h.title, '', 1) + '</div>' +
+      '<div class="side">' + T('p', 'hero.text', h.text, 'tx', 0, 'data-ml') + '<div class="btns"><a class="btn p" href="#retegezo">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn o" href="#vitrin">' + T('span', 'hero.btn2', h.btn2) + '</a></div>' + T('p', 'hero.stat', h.stat, 'stat') + '</div>';
+    $('run').setAttribute('data-gallery', 'hero.strip');
+    var one = h.strip.map(function (y, i) { return '<figure' + LI('hero.strip', i) + '>' + SE.IMG('hero.strip.' + i + '.src', y.src, y.alt, i === 0 ? 'fetchpriority="high"' : '') + '</figure>'; }).join('');
+    $('run').innerHTML = one + (SE.edit ? '' : h.strip.map(function (y) { return '<figure aria-hidden="true"><img src="' + esc(y.src) + '" alt="" loading="lazy"></figure>'; }).join(''));
+    $('run').style.animation = SE.edit ? 'none' : '';
+
+    var v = d.vitrin;
+    $('vTxt').innerHTML = T('p', 'vitrin.kicker', v.kicker, 'cap') + T('h2', 'vitrin.title', v.title, '', 1) + T('p', 'vitrin.text', v.text, 'lead', 0, 'data-ml');
+    $('vg').setAttribute('data-gallery', 'vitrin.items');
+    $('vg').innerHTML = v.items.map(function (y, i) { var k = 'vitrin.items.' + i; return '<figure' + LI('vitrin.items', i) + '><div class="ph">' + SE.IMG(k + '.src', y.src, y.t) + '</div><figcaption>' + T('b', k + '.t', y.t) + T('small', k + '.d', y.d) + '</figcaption></figure>'; }).join('');
+
+    /* rétegező */
+    var b = d.builder, L = { base: 'Alap', cream: 'Krém', fruit: 'Gyümölcsréteg', top: 'Díszítés', sizes: 'Méret' };
+    $('bTxt').innerHTML = T('p', 'builder.kicker', b.kicker, 'cap') + T('h2', 'builder.title', b.title, '', 1) + T('p', 'builder.text', b.text, 'lead', 0, 'data-ml');
+    $('opts').innerHTML = Object.keys(L).map(function (k) { return '<div class="opt"><h3>' + L[k] + '</h3><div class="chips" data-k="' + k + '">' + b[k].map(function (o, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (PICK[k] === i) + '">' + T('span', 'builder.' + k + '.' + i, o) + '</button>'; }).join('') + '</div></div>'; }).join('');
+    function draw() {
+      var fr = COL.fruit[PICK.fruit], tp = PICK.top === 3 ? 'linear-gradient(90deg,#fff6ee 0 20%,#c8325a 20% 26%,#fff6ee 26% 46%,#6e8a3a 46% 52%,#fff6ee 52% 72%,#c8325a 72% 78%,#fff6ee 78%)' : PICK.top === 2 ? 'repeating-linear-gradient(90deg,#4a2a22 0 14px,#6b3a2c 14px 22px)' : COL.top[PICK.top];
+      var two = PICK.sizes === 3;
+      $('slice').innerHTML = '<div class="l lt" style="background:' + tp + '"></div>' +
+        '<div class="l" style="background:' + COL.cream[PICK.cream] + '"></div>' +
+        (fr !== 'transparent' ? '<div class="l" style="height:22px;background:' + fr + '"></div>' : '') +
+        '<div class="l base" style="background:' + COL.base[PICK.base] + '"></div>' +
+        (two ? '<div class="l" style="background:' + COL.cream[PICK.cream] + '"></div><div class="l base" style="background:' + COL.base[PICK.base] + '"></div>' : '') +
+        '<div class="plate"></div>';
+      $('sum').innerHTML = Object.keys(L).map(function (k) { return L[k] + ': <b>' + esc(b[k][PICK[k]]) + '</b>'; }).join(' · ');
+    }
+    $('opts').onclick = function (e) { var t = e.target.closest('button'); if (!t || SE.edit) return; var k = t.parentNode.dataset.k; PICK[k] = +t.dataset.i; [].forEach.call(t.parentNode.children, function (x, i) { x.setAttribute('aria-pressed', i === PICK[k]); }); draw(); };
+    $('bGo').onclick = function () { $('fMsg').value = 'Tortarendelés – ' + Object.keys(L).map(function (k) { return L[k] + ': ' + b[k][PICK[k]]; }).join(', ') + '.\nAlkalom és dátum: '; location.hash = '#kapcsolat'; setTimeout(function () { $('fMsg').focus(); }, 300); };
+    draw();
+
+    var x = d.xmas;
+    $('xpics').setAttribute('data-gallery', 'xmas.images');
+    $('xpics').innerHTML = x.images.map(function (y, i) { return '<figure' + LI('xmas.images', i) + '>' + SE.IMG('xmas.images.' + i + '.src', y.src, y.alt) + '</figure>'; }).join('');
+    $('xTxt').innerHTML = T('p', 'xmas.kicker', x.kicker, 'cap') + T('h2', 'xmas.title', x.title, '', 1) + T('p', 'xmas.text', x.text, 'lead', 0, 'data-ml') +
+      '<div class="card">' + T('h3', 'xmas.hoursTitle', x.hoursTitle) + '<ul>' + x.hours.map(function (r, i) { return '<li' + LI('xmas.hours', i) + (/zárva/i.test(r.h) ? ' class="z"' : '') + '>' + T('span', 'xmas.hours.' + i + '.d', r.d) + T('b', 'xmas.hours.' + i + '.h', r.h) + '</li>'; }).join('') + '</ul></div>';
+
+    var f = d.cafe;
+    $('cTxt').innerHTML = T('p', 'cafe.kicker', f.kicker, 'cap') + T('h2', 'cafe.title', f.title, '', 1) + T('p', 'cafe.text', f.text, 'lead', 0, 'data-ml');
+    $('cg').setAttribute('data-gallery', 'cafe.images');
+    $('cg').innerHTML = f.images.map(function (y, i) { return '<figure' + LI('cafe.images', i) + '>' + SE.IMG('cafe.images.' + i + '.src', y.src, y.alt) + '</figure>'; }).join('');
+    $('rv').innerHTML = f.reviews.map(function (r, i) { return '<blockquote' + LI('cafe.reviews', i) + '>' + T('span', 'cafe.reviews.' + i + '.q', r.q) + T('cite', 'cafe.reviews.' + i + '.a', r.a) + '</blockquote>'; }).join('');
+
+    $('ctTxt').innerHTML = T('p', 'contact.kicker', c.kicker, 'cap') + T('h2', 'contact.title', c.title, '', 1) +
+      '<dl><dt>Cím</dt><dd>' + T('span', 'contact.address', c.address) + '</dd>' +
+      (c.phone ? '<dt>Telefon</dt><dd><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a></dd>' : '') +
+      (c.email ? '<dt>E-mail</dt><dd><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></dd>' : '') +
+      '<dt>Nyitva</dt><dd>' + T('span', 'contact.hours', c.hours) + '</dd><dt>Facebook</dt><dd><a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Café Melba Siófok</a></dd></dl>';
+
+    var src = 'https://www.google.com/maps?q=' + encodeURIComponent(c.mapq) + '&output=embed';
+    $('foot').innerHTML = '<div><b class="n">Melba</b><p>' + T('span', 'footer.text', d.footer.text) + '</p>' +
+      '<p>' + esc(c.address) + ' · ' + esc(c.hours) + '</p>' +
+      '<p><a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.mapq) + '" target="_blank" rel="noopener">Útvonalterv →</a> · <a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Facebook</a></p>' +
+      '<p style="font-size:.85rem">© ' + new Date().getFullYear() + ' · <a href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></p></div>' +
+      '<div><iframe title="Térkép: Café Melba" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
+  } };
+</script>
+<script src="engine/se-config.js?v=mxrexw26"></script>
+<script src="engine/se-core.js?v=mxrexw26"></script>
+</body>
+</html>
