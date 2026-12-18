@@ -7,7 +7,6 @@
 <title>Torta Sarok – esküvői és születésnapi torták, Kecskemét-Hetényegyháza</title>
 <meta name="description" content="Emeletes esküvői torták, első szülinapi és gyerektorták, lagzis sütemények Kecskemét-Hetényegyházán.">
 <meta name="theme-color" content="#3b2a24">
-<link rel="icon" href="assets/favicon-tortasarok.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prata&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -185,7 +184,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxm58wvi"></script>
+<script src="content.js?v=mxsjsr6g"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -193,9 +192,8 @@ document.addEventListener('submit', function (e) {
   var dt = document.getElementById('fDate').value.trim();
   m.value = '[' + document.getElementById('fKind').value + (dt ? ' · ' + dt : '') + '] ' + m.value.trim();
 }, true);
-var LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#3b2a24"/><rect x="9" y="25" width="22" height="7" rx="1.5" fill="#e9c3c6"/><rect x="12" y="18" width="16" height="7" rx="1.5" fill="#f5e6e2"/><rect x="15" y="11" width="10" height="7" rx="1.5" fill="#e9c3c6"/><circle cx="20" cy="8" r="2" fill="#c49a5a"/></svg>';
 
-window.SE_SITE = { id: "torta-sarok-kecskemet", name: "Torta Sarok", accent: "#8c4a52", logo: "assets/favicon-tortasarok.svg", demoBadge: true, zoom: "#wgrid img, #page img, #stack img",
+window.SE_SITE = { id: "torta-sarok-kecskemet", name: "Torta Sarok", accent: "#8c4a52", demoBadge: true, zoom: "#wgrid img, #page img, #stack img",
   themeFields: [
     { key: "accent", label: "Mályva (kiemelés)", def: "#8c4a52" },
     { key: "bg", label: "Púder (háttér)", def: "#e9c3c6" },
@@ -207,7 +205,7 @@ window.SE_SITE = { id: "torta-sarok-kecskemet", name: "Torta Sarok", accent: "#8
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = LOGO + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -269,7 +267,7 @@ window.SE_SITE = { id: "torta-sarok-kecskemet", name: "Torta Sarok", accent: "#8
       '<div><iframe title="Térkép: Torta Sarok" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxm58wvi"></script>
-<script src="engine/se-core.js?v=mxm58wvi"></script>
+<script src="engine/se-config.js?v=mxsjsr6g"></script>
+<script src="engine/se-core.js?v=mxsjsr6g"></script>
 </body>
 </html>

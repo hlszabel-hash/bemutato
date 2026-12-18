@@ -7,7 +7,6 @@
 <title>Trió Cukrászda – torták, sütemények, sós torták Cegléden</title>
 <meta name="description" content="Cegléd belvárosi cukrászdája az Alkotmány utcában: egyedi és formatorták, esküvői torta, sós torta, aprósütemény-tálak, cupcake.">
 <meta name="theme-color" content="#3a2420">
-<link rel="icon" href="assets/favicon-trio.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -253,7 +252,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxfmxdra"></script>
+<script src="content.js?v=mxsjsrio"></script>
 <script>
 var PL = { mi: 'Torta', alk: 'Születésnap' };
 function plText() { return PL.mi + ' · ' + PL.alk + ' · ' + document.getElementById('fN').value + ' főre'; }
@@ -273,7 +272,7 @@ document.addEventListener('submit', function (e) {
 /* visszaszámlálás a következő Valentin-napig */
 function daysToVal() { var n = new Date(), y = n.getFullYear(), v = new Date(y, 1, 14); if (n > new Date(y, 1, 15)) v = new Date(y + 1, 1, 14); return Math.max(0, Math.ceil((v - n) / 864e5)); }
 
-window.SE_SITE = { id: "trio-cukraszda-cegled", name: "Trió Cukrászda", accent: "#d6336c", logo: "assets/favicon-trio.svg", demoBadge: true, zoom: "#gal img, #offer img, #about img, #shop",
+window.SE_SITE = { id: "trio-cukraszda-cegled", name: "Trió Cukrászda", accent: "#d6336c", demoBadge: true, zoom: "#gal img, #offer img, #about img, #shop",
   themeFields: [
     { key: "accent", label: "Málnaszín (gombok, kiemelés)", def: "#d6336c" },
     { key: "dark", label: "Kakaóbarna", def: "#3a2420" },
@@ -285,7 +284,7 @@ window.SE_SITE = { id: "trio-cukraszda-cegled", name: "Trió Cukrászda", accent
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, v = d.visit, g = d.gallery;
 
-    $('brand').innerHTML = '<span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>' + T('b', 'brand.name', d.brand.name);
+    $('brand').innerHTML = T('b', 'brand.name', d.brand.name);
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -341,7 +340,7 @@ window.SE_SITE = { id: "trio-cukraszda-cegled", name: "Trió Cukrászda", accent
       '<div>© ' + new Date().getFullYear() + ' · <a class="flogin" href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxfmxdra"></script>
-<script src="engine/se-core.js?v=mxfmxdra"></script>
+<script src="engine/se-config.js?v=mxsjsrio"></script>
+<script src="engine/se-core.js?v=mxsjsrio"></script>
 </body>
 </html>

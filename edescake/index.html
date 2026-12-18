@@ -7,7 +7,6 @@
 <title>ÉdesCake Macaronozó – reggeli, makaron, mézeskalács, Paks</title>
 <meta name="description" content="Pici kuckó franciás hangulattal Pakson: reggelik, makaron, kézzel díszített mézeskalács, torták és finom kávé.">
 <meta name="theme-color" content="#4b2e2a">
-<link rel="icon" href="assets/favicon-edescake.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -172,7 +171,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxpzn7r8"></script>
+<script src="content.js?v=mxsjs715"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -181,7 +180,7 @@ document.addEventListener('submit', function (e) {
   m.value = '[' + document.getElementById('fKind').value + (dt ? ' · ' + dt : '') + '] ' + m.value.trim();
 }, true);
 var H = new Date().getHours(), DS = new Date().getDay() % 6 === 0 ? 3 : H < 11 ? 0 : H < 14 ? 1 : 2;
-window.SE_SITE = { id: "edescake-macaronozo-paks", name: "ÉdesCake Macaronozó", accent: "#e88fa3", logo: "assets/favicon-edescake.svg", demoBadge: true,
+window.SE_SITE = { id: "edescake-macaronozo-paks", name: "ÉdesCake Macaronozó", accent: "#e88fa3", demoBadge: true,
   zoom: "#shop img, #show img, #tins img, #sw img",
   themeFields: [
     { key: "accent", label: "Makaron-rózsa (kiemelés)", def: "#e88fa3" },
@@ -194,7 +193,7 @@ window.SE_SITE = { id: "edescake-macaronozo-paks", name: "ÉdesCake Macaronozó"
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = '<img src="assets/favicon-edescake.svg" alt="">' + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -243,7 +242,7 @@ window.SE_SITE = { id: "edescake-macaronozo-paks", name: "ÉdesCake Macaronozó"
       '<div><iframe title="Térkép: ÉdesCake Macaronozó" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxpzn7r8"></script>
-<script src="engine/se-core.js?v=mxpzn7r8"></script>
+<script src="engine/se-config.js?v=mxsjs715"></script>
+<script src="engine/se-core.js?v=mxsjs715"></script>
 </body>
 </html>

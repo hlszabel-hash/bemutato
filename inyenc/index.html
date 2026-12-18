@@ -7,7 +7,6 @@
 <title>Ínyenc Cukrászda és Büfé – Mosonmagyaróvár</title>
 <meta name="description" content="Rétesek, isler, linzer, torták és házias büféételek, kiszállítással Mosonmagyaróváron.">
 <meta name="theme-color" content="#3b1438">
-<link rel="icon" href="assets/favicon-inyenc.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -195,7 +194,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxpn96mh"></script>
+<script src="content.js?v=mxsjskx2"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -204,7 +203,7 @@ document.addEventListener('submit', function (e) {
   m.value = '[' + document.getElementById('fKind').value + (dt ? ' · ' + dt : '') + '] ' + m.value.trim();
 }, true);
 var TAB = 0;
-window.SE_SITE = { id: "inyenc-cukraszda-mosonmagyarovar", name: "Ínyenc Cukrászda és Büfé", accent: "#c8203f", logo: "assets/favicon-inyenc.svg", demoBadge: true,
+window.SE_SITE = { id: "inyenc-cukraszda-mosonmagyarovar", name: "Ínyenc Cukrászda és Büfé", accent: "#c8203f", demoBadge: true,
   zoom: "#ribbon img, #ogrid img, #rpics img, #place img",
   themeFields: [
     { key: "accent", label: "Meggypiros (kiemelés)", def: "#c8203f" },
@@ -217,7 +216,7 @@ window.SE_SITE = { id: "inyenc-cukraszda-mosonmagyarovar", name: "Ínyenc Cukrá
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = '<img src="assets/favicon-inyenc.svg" alt="">' + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -276,7 +275,7 @@ window.SE_SITE = { id: "inyenc-cukraszda-mosonmagyarovar", name: "Ínyenc Cukrá
       '<div><iframe title="Térkép: Ínyenc Cukrászda és Büfé" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxpn96mh"></script>
-<script src="engine/se-core.js?v=mxpn96mh"></script>
+<script src="engine/se-config.js?v=mxsjskx2"></script>
+<script src="engine/se-core.js?v=mxsjskx2"></script>
 </body>
 </html>

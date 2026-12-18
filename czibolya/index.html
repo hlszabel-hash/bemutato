@@ -7,7 +7,6 @@
 <title>Czibolya Cukrászda – design torták, sütemények, fagylalt, Baja</title>
 <meta name="description" content="Egyedi design torták, bejgli, pozsonyi kifli, krémesek és kézműves fagylalt Baján.">
 <meta name="theme-color" content="#34363a">
-<link rel="icon" href="assets/favicon-czibolya.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -193,10 +192,10 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxpy9f2d"></script>
+<script src="content.js?v=mxsjrx0v"></script>
 <script>
 var PL = { t: 0, s: 1, age: '', name: '', date: '' }, FIL = 'Mind';
-window.SE_SITE = { id: "czibolya-cukraszda-baja", name: "Czibolya Cukrászda", accent: "#c27a43", logo: "assets/favicon-czibolya.svg", demoBadge: true,
+window.SE_SITE = { id: "czibolya-cukraszda-baja", name: "Czibolya Cukrászda", accent: "#c27a43", demoBadge: true,
   zoom: "#stage .ph img, #cg img, #xg img, #strip img",
   themeFields: [
     { key: "accent", label: "Karamell (kiemelés)", def: "#c27a43" },
@@ -209,7 +208,7 @@ window.SE_SITE = { id: "czibolya-cukraszda-baja", name: "Czibolya Cukrászda", a
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = '<img src="assets/favicon-czibolya.svg" alt="">' + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -285,7 +284,7 @@ window.SE_SITE = { id: "czibolya-cukraszda-baja", name: "Czibolya Cukrászda", a
       '<div><iframe title="Térkép: Czibolya Cukrászda" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxpy9f2d"></script>
-<script src="engine/se-core.js?v=mxpy9f2d"></script>
+<script src="engine/se-config.js?v=mxsjrx0v"></script>
+<script src="engine/se-core.js?v=mxsjrx0v"></script>
 </body>
 </html>

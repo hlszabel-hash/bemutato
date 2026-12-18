@@ -7,7 +7,6 @@
 <title>Zsana Kutyakozmetika – kutyakozmetika Kecskeméten</title>
 <meta name="description" content="Teljes körű kutyakozmetika Kecskeméten: fürdetés, nyírás, trimmelés, ultrahangos fogtisztítás, nevelési tanácsadás – cicáknak és nyusziknak is.">
 <meta name="theme-color" content="#56704f">
-<link rel="icon" href="assets/favicon-zsana.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -249,7 +248,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxfmffvz"></script>
+<script src="content.js?v=mxsjssx4"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -260,7 +259,7 @@ document.addEventListener('submit', function (e) {
 /* melyik kezelés melyik állatnak (sorrend szerint) */
 var PETS = ['kutya', 'kutya', 'cica nyuszi', 'kutya'];
 
-window.SE_SITE = { id: "zsana-kutyakozmetika-kecskemet", name: "Zsana Kutyakozmetika", accent: "#c4673f", logo: "assets/favicon-zsana.svg", demoBadge: true, zoom: "#gal img, #offer img, #about img",
+window.SE_SITE = { id: "zsana-kutyakozmetika-kecskemet", name: "Zsana Kutyakozmetika", accent: "#c4673f", demoBadge: true, zoom: "#gal img, #offer img, #about img",
   themeFields: [
     { key: "accent", label: "Agyagszín (gombok, kiemelés)", def: "#c4673f" },
     { key: "dark", label: "Zsályazöld", def: "#56704f" },
@@ -272,7 +271,7 @@ window.SE_SITE = { id: "zsana-kutyakozmetika-kecskemet", name: "Zsana Kutyakozme
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, v = d.visit;
 
-    $('brand').innerHTML = '<i aria-hidden="true">Zs</i><span>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</span>';
+    $('brand').innerHTML = '<span>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</span>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -336,7 +335,7 @@ window.SE_SITE = { id: "zsana-kutyakozmetika-kecskemet", name: "Zsana Kutyakozme
       '<div>© ' + new Date().getFullYear() + ' · <a class="flogin" href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxfmffvz"></script>
-<script src="engine/se-core.js?v=mxfmffvz"></script>
+<script src="engine/se-config.js?v=mxsjssx4"></script>
+<script src="engine/se-core.js?v=mxsjssx4"></script>
 </body>
 </html>

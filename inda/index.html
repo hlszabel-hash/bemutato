@@ -7,7 +7,6 @@
 <title>INDA Virágüzlet – kreativitás és szakértelem, Hódmezővásárhely</title>
 <meta name="description" content="Adventi kompozíciók, esküvői virágdíszek, csokrok és kegyeleti díszek Hódmezővásárhelyen, 30 év tapasztalattal.">
 <meta name="theme-color" content="#111312">
-<link rel="icon" href="assets/favicon-inda.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Mulish:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -174,10 +173,10 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxpzgtc1"></script>
+<script src="content.js?v=mxsjskqs"></script>
 <script>
 var FIL = 'Mind', SEL = {};
-window.SE_SITE = { id: "inda-viraguzlet-hodmezovasarhely", name: "INDA Virágüzlet", accent: "#2c7f86", logo: "assets/favicon-inda.svg", demoBadge: true,
+window.SE_SITE = { id: "inda-viraguzlet-hodmezovasarhely", name: "INDA Virágüzlet", accent: "#2c7f86", demoBadge: true,
   zoom: "#spot img, #ag img, #wg img",
   themeFields: [
     { key: "accent", label: "Petrolkék (esküvő)", def: "#2c7f86" },
@@ -190,7 +189,7 @@ window.SE_SITE = { id: "inda-viraguzlet-hodmezovasarhely", name: "INDA Virágüz
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = '<img src="assets/favicon-inda.svg" alt="">' + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -246,7 +245,7 @@ window.SE_SITE = { id: "inda-viraguzlet-hodmezovasarhely", name: "INDA Virágüz
       '<div><iframe title="Térkép: INDA Virágüzlet" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxpzgtc1"></script>
-<script src="engine/se-core.js?v=mxpzgtc1"></script>
+<script src="engine/se-config.js?v=mxsjskqs"></script>
+<script src="engine/se-core.js?v=mxsjskqs"></script>
 </body>
 </html>

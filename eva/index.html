@@ -7,7 +7,6 @@
 <title>Éva Cukrászda – sütemények, torták, bejgli, Mosonmagyaróvár</title>
 <meta name="description" content="Kilós sütemények, bejgli, mézeskalács és egyedi torták Mosonmagyaróváron.">
 <meta name="theme-color" content="#141414">
-<link rel="icon" href="assets/favicon-eva.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
@@ -149,7 +148,7 @@
 </div></header>
 
 <main>
-  <section class="hero"><div class="bg" id="heroBg"></div><div class="wrap"><div id="heroTxt"></div><div class="medal" aria-hidden="true"><div><b>ÉVA</b><span>Cukrászda</span><i></i><small>Mosonmagyaróvár</small></div></div></div></section>
+  <section class="hero"><div class="bg" id="heroBg"></div><div class="wrap"><div id="heroTxt"></div></div></section>
   <section class="bd" id="tabla"><div class="wrap"><div id="bdTxt"></div><div><div class="board" id="board"></div></div></div></section>
   <section class="ck" id="tortak"><div class="wrap"><div id="ckTxt"></div><div class="cg" id="cg"></div></div></section>
   <section class="vt" id="vitrin"><div class="wrap"><div id="vtTxt"></div><div class="shelf" id="shelf"></div><div class="revs" id="revs"></div></div></section>
@@ -175,7 +174,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxpyznq4"></script>
+<script src="content.js?v=mxsjscmj"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -186,7 +185,7 @@ document.addEventListener('submit', function (e) {
 var QTY = {};
 function ft(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Ft'; }
 function fq(v, u) { return u === 'kg' ? String(v).replace('.', ',') + ' kg' : v + ' db'; }
-window.SE_SITE = { id: "eva-cukraszda-mosonmagyarovar", name: "Éva Cukrászda", accent: "#c9a45c", logo: "assets/favicon-eva.svg", demoBadge: true,
+window.SE_SITE = { id: "eva-cukraszda-mosonmagyarovar", name: "Éva Cukrászda", accent: "#c9a45c", demoBadge: true,
   zoom: "#heroBg img, #cg img, #shelf img",
   themeFields: [
     { key: "accent", label: "Arany (kiemelés)", def: "#c9a45c" },
@@ -199,7 +198,7 @@ window.SE_SITE = { id: "eva-cukraszda-mosonmagyarovar", name: "Éva Cukrászda",
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = '<img src="assets/favicon-eva.svg" alt="">' + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -253,7 +252,7 @@ window.SE_SITE = { id: "eva-cukraszda-mosonmagyarovar", name: "Éva Cukrászda",
       '<div><iframe title="Térkép: Éva Cukrászda" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxpyznq4"></script>
-<script src="engine/se-core.js?v=mxpyznq4"></script>
+<script src="engine/se-config.js?v=mxsjscmj"></script>
+<script src="engine/se-core.js?v=mxsjscmj"></script>
 </body>
 </html>

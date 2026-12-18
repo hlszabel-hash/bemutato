@@ -7,7 +7,6 @@
 <title>Barokk Cukrászda – Kalocsa</title>
 <meta name="description" content="Cukrászda Kalocsa barokk belvárosában.">
 <meta name="theme-color" content="#7a1e2b">
-<link rel="icon" href="assets/favicon-barokk.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -178,10 +177,10 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#kapcsolat">Írj nekünk</a>
 
-<script src="content.js?v=mxrgfi0q"></script>
+<script src="content.js?v=mxsjre46"></script>
 <script>
 var OPEN = {};
-window.SE_SITE = { id: "barokk-cukraszda-kalocsa", name: "Barokk Cukrászda", accent: "#d39a32", logo: "assets/favicon-barokk.svg", demoBadge: true,
+window.SE_SITE = { id: "barokk-cukraszda-kalocsa", name: "Barokk Cukrászda", accent: "#d39a32", demoBadge: true,
   zoom: ".frame img, .vg img, .pg img",
   themeFields: [
     { key: "accent", label: "Okker (homlokzat)", def: "#d39a32" },
@@ -194,7 +193,7 @@ window.SE_SITE = { id: "barokk-cukraszda-kalocsa", name: "Barokk Cukrászda", ac
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = '<img src="assets/favicon-barokk.svg" alt=""><div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -205,7 +204,7 @@ window.SE_SITE = { id: "barokk-cukraszda-kalocsa", name: "Barokk Cukrászda", ac
 
     $('heroTxt').innerHTML = T('p', 'hero.kicker', h.kicker, 'cap') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 'tx', 0, 'data-ml') +
       '<div class="btns"><a class="btn p" href="#jatek">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn o" href="#kapcsolat">' + T('span', 'hero.btn2', h.btn2) + '</a></div>' + T('p', 'hero.stat', h.stat, 'stat');
-    $('frame').innerHTML = '<span class="crest">Barokk</span><div class="ph">' + SE.IMG('hero.image.src', h.image.src, h.image.alt, 'fetchpriority="high"') + '</div>';
+    $('frame').innerHTML = '<div class="ph">' + SE.IMG('hero.image.src', h.image.src, h.image.alt, 'fetchpriority="high"') + '</div>';
 
     /* igazi vagy süti */
     var g = d.game;
@@ -244,7 +243,7 @@ window.SE_SITE = { id: "barokk-cukraszda-kalocsa", name: "Barokk Cukrászda", ac
       '<div><iframe title="Térkép: Barokk Cukrászda" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxrgfi0q"></script>
-<script src="engine/se-core.js?v=mxrgfi0q"></script>
+<script src="engine/se-config.js?v=mxsjre46"></script>
+<script src="engine/se-core.js?v=mxsjre46"></script>
 </body>
 </html>

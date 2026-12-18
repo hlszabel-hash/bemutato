@@ -7,7 +7,6 @@
 <title>Lila Akác Cukrászda – torták, sütemények, Mosonmagyaróvár</title>
 <meta name="description" content="Alkalmi és formatorták, szeletes sütemények és pohárdesszertek a Kápolna téren, Mosonmagyaróváron.">
 <meta name="theme-color" content="#3b2a4d">
-<link rel="icon" href="assets/favicon-lilaakac.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -186,7 +185,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxpyta7h"></script>
+<script src="content.js?v=mxsjsme3"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -195,7 +194,7 @@ document.addEventListener('submit', function (e) {
   m.value = '[' + document.getElementById('fKind').value + (dt ? ' · ' + dt : '') + '] ' + m.value.trim();
 }, true);
 var TR = { p: 12, k: 0, per: 1 };
-window.SE_SITE = { id: "lila-akac-cukraszda-mosonmagyarovar", name: "Lila Akác Cukrászda", accent: "#8b6bb1", logo: "assets/favicon-lilaakac.svg", demoBadge: true,
+window.SE_SITE = { id: "lila-akac-cukraszda-mosonmagyarovar", name: "Lila Akác Cukrászda", accent: "#8b6bb1", demoBadge: true,
   zoom: "#postcard img, #ck img, #sg img",
   themeFields: [
     { key: "accent", label: "Akáclila (kiemelés)", def: "#8b6bb1" },
@@ -208,7 +207,7 @@ window.SE_SITE = { id: "lila-akac-cukraszda-mosonmagyarovar", name: "Lila Akác 
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = '<img src="assets/favicon-lilaakac.svg" alt="">' + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -218,7 +217,7 @@ window.SE_SITE = { id: "lila-akac-cukraszda-mosonmagyarovar", name: "Lila Akác 
     $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone;
 
     $('postcard').innerHTML = '<div class="ph">' + SE.IMG('hero.image.src', h.image.src, h.image.alt, 'fetchpriority="high"') + '</div>' +
-      '<div class="pc"><div class="stamp" aria-hidden="true"><div><img src="assets/favicon-lilaakac.svg" alt="" style="width:60%"></div></div><div class="post" aria-hidden="true">Mosonmagyaróvár<br>' + T('span', 'hero.stamp', h.stamp) + '</div>' +
+      '<div class="pc"><div class="stamp" aria-hidden="true"><div></div></div><div class="post" aria-hidden="true">Mosonmagyaróvár<br>' + T('span', 'hero.stamp', h.stamp) + '</div>' +
       T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 'tx', 0, 'data-ml') +
       '<div class="btns"><a class="btn p" href="#rendeles">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn o" href="#talca">' + T('span', 'hero.btn2', h.btn2) + '</a></div>' + T('p', 'hero.stat', h.stat, 'stat') + '</div>';
 
@@ -265,7 +264,7 @@ window.SE_SITE = { id: "lila-akac-cukraszda-mosonmagyarovar", name: "Lila Akác 
       '<div><iframe title="Térkép: Lila Akác Cukrászda" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxpyta7h"></script>
-<script src="engine/se-core.js?v=mxpyta7h"></script>
+<script src="engine/se-config.js?v=mxsjsme3"></script>
+<script src="engine/se-core.js?v=mxsjsme3"></script>
 </body>
 </html>

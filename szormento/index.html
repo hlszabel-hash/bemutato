@@ -7,7 +7,6 @@
 <title>Szőrmentő kutya-cica kozmetika – Budapest VIII., Horváth Mihály tér</title>
 <meta name="description" content="Kutya-, cica- és kisállatkozmetika Budapest VIII. kerületében, a Horváth Mihály téren: fürdetés, nyírás, trimmelés, karomvágás.">
 <meta name="theme-color" content="#1f6f6c">
-<link rel="icon" href="assets/favicon-szormento.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -187,7 +186,7 @@
 </style>
 </head>
 <body>
-<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Szőrmentő kutya-cica kozmetika</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Sz&#337;rment&#337; kutya-cica kozmetika</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#" id="brand"></a>
   <nav class="nav" id="nav" aria-label="Fő navigáció"></nav>
@@ -231,7 +230,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxfmu5vg"></script>
+<script src="content.js?v=mxsjspff"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -253,7 +252,7 @@ openState(); setInterval(openState, 60000);
 
 var ICONS = ['🛁', '💨', '✂️', '🐈'];
 
-window.SE_SITE = { id: "szormento-kutyakozmetika-budapest", name: "Szőrmentő kutya-cica kozmetika", accent: "#c23b32", logo: "assets/favicon-szormento.svg", demoBadge: true, zoom: "#gal img, #offer img, #about img, .port img",
+window.SE_SITE = { id: "szormento-kutyakozmetika-budapest", name: "Szőrmentő kutya-cica kozmetika", accent: "#c23b32", demoBadge: true, zoom: "#gal img, #offer img, #about img, .port img",
   themeFields: [
     { key: "accent", label: "Zománcpiros (gombok)", def: "#c23b32" },
     { key: "dark", label: "Csempekék", def: "#1f6f6c" },
@@ -265,7 +264,7 @@ window.SE_SITE = { id: "szormento-kutyakozmetika-budapest", name: "Szőrmentő k
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, v = d.visit;
 
-    $('brand').innerHTML = '<i aria-hidden="true">Sz</i>' + T('b', 'brand.name', d.brand.name);
+    $('brand').innerHTML = T('b', 'brand.name', d.brand.name);
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -313,7 +312,7 @@ window.SE_SITE = { id: "szormento-kutyakozmetika-budapest", name: "Szőrmentő k
       '<div>© ' + new Date().getFullYear() + ' · <a class="flogin" href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxfmu5vg"></script>
-<script src="engine/se-core.js?v=mxfmu5vg"></script>
+<script src="engine/se-config.js?v=mxsjspff"></script>
+<script src="engine/se-core.js?v=mxsjspff"></script>
 </body>
 </html>

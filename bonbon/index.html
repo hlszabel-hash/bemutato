@@ -7,7 +7,6 @@
 <title>Bonbon Cukrászat – torták, sütemények, mézeskalács, Baja</title>
 <meta name="description" content="Esküvői és alkalmi torták 25 ízben, sütemények és mézeskalács Baján.">
 <meta name="theme-color" content="#4a2c22">
-<link rel="icon" href="assets/favicon-bonbon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@500;700;800&family=Kumbh+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -183,7 +182,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxpxwzk7"></script>
+<script src="content.js?v=mxsjrihz"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -192,7 +191,7 @@ document.addEventListener('submit', function (e) {
   m.value = '[' + document.getElementById('fKind').value + (dt ? ' · ' + dt : '') + '] ' + m.value.trim();
 }, true);
 var DR = { o: 0, f: 0, s: 20 };
-window.SE_SITE = { id: "bonbon-cukraszat-baja", name: "Bonbon Cukrászat", accent: "#e8798f", logo: "assets/favicon-bonbon.svg", demoBadge: true,
+window.SE_SITE = { id: "bonbon-cukraszat-baja", name: "Bonbon Cukrászat", accent: "#e8798f", demoBadge: true,
   zoom: "#bons img, #cgrid img, #gg img",
   themeFields: [
     { key: "accent", label: "Bonbon-rózsa (kiemelés)", def: "#e8798f" },
@@ -205,7 +204,7 @@ window.SE_SITE = { id: "bonbon-cukraszat-baja", name: "Bonbon Cukrászat", accen
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = '<img src="assets/favicon-bonbon.svg" alt="">' + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -267,7 +266,7 @@ window.SE_SITE = { id: "bonbon-cukraszat-baja", name: "Bonbon Cukrászat", accen
       '<div><iframe title="Térkép: Bonbon Cukrászat" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxpxwzk7"></script>
-<script src="engine/se-core.js?v=mxpxwzk7"></script>
+<script src="engine/se-config.js?v=mxsjrihz"></script>
+<script src="engine/se-core.js?v=mxsjrihz"></script>
 </body>
 </html>

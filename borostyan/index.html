@@ -7,7 +7,6 @@
 <title>Borostyán Virág-Ajándék – Remzső Anikó virágkötő, Szentes</title>
 <meta name="description" content="Csokrok, koszorúk, asztaldíszek, rendezvénydekoráció és ajándékutalvány Szentesen.">
 <meta name="theme-color" content="#2f5d3a">
-<link rel="icon" href="assets/favicon-borostyan.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -194,7 +193,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxpntp5a"></script>
+<script src="content.js?v=mxsjrkwb"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -203,7 +202,7 @@ document.addEventListener('submit', function (e) {
   m.value = '[' + document.getElementById('fKind').value + (dt ? ' · ' + dt : '') + '] ' + m.value.trim();
 }, true);
 var AMT = 1, VTO = '', VFROM = '';
-window.SE_SITE = { id: "borostyan-virag-ajandek-szentes", name: "Borostyán Virág-Ajándék", accent: "#8e3b57", logo: "assets/favicon-borostyan.svg", demoBadge: true,
+window.SE_SITE = { id: "borostyan-virag-ajandek-szentes", name: "Borostyán Virág-Ajándék", accent: "#8e3b57", demoBadge: true,
   zoom: "#ivy img, #scroller img, #svcImg img, #shg img",
   themeFields: [
     { key: "accent", label: "Mályva (kiemelés)", def: "#8e3b57" },
@@ -216,7 +215,7 @@ window.SE_SITE = { id: "borostyan-virag-ajandek-szentes", name: "Borostyán Vir�
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero, ft = function (n) { return n.toLocaleString('hu-HU') + ' Ft'; };
 
-    $('brand').innerHTML = '<img src="assets/favicon-borostyan.svg" alt="">' + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -282,7 +281,7 @@ window.SE_SITE = { id: "borostyan-virag-ajandek-szentes", name: "Borostyán Vir�
       '<div><iframe title="Térkép: Borostyán Virág-Ajándék" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxpntp5a"></script>
-<script src="engine/se-core.js?v=mxpntp5a"></script>
+<script src="engine/se-config.js?v=mxsjrkwb"></script>
+<script src="engine/se-core.js?v=mxsjrkwb"></script>
 </body>
 </html>

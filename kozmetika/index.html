@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Belvárosi Kozmetika és Sminktetováló Szalon – Békéscsaba</title>
 <meta name="description" content="Kozmetikai kezelések, szempilla-építés, smink és púderes vagy szálas szemöldöktetoválás Békéscsaba belvárosában, 2001 óta a szakmában. Időpont: +36 30 456 5270.">
-<link rel="icon" href="assets/logo-ecset.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -235,9 +234,9 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="btn btn-w callfab" id="callfab"></a>
 
-<script src="content.js?v=mx5oijw8"></script>
+<script src="content.js?v=mxsjrehh"></script>
 <script>
-window.SE_SITE = { id: "belvarosi-kozmetika-bekescsaba", name: "Belvárosi Kozmetika", accent: "#8C4A5C", logo: "assets/logo-ecset.svg", demoBadge: true, zoom: "#gal img",
+window.SE_SITE = { id: "belvarosi-kozmetika-bekescsaba", name: "Belvárosi Kozmetika", accent: "#8C4A5C", demoBadge: true, zoom: "#gal img",
   themeFields: [
     { key: "accent", label: "Kiemelő szín (rózsa: címek, dőlt betűk)", def: "#8C4A5C" },
     { key: "wine", label: "Fő szín (bordó: gombok, sötét sávok)", def: "#4A1F2E" },
@@ -249,7 +248,7 @@ window.SE_SITE = { id: "belvarosi-kozmetika-bekescsaba", name: "Belvárosi Kozme
     document.title = d.meta.title;
     var md = document.querySelector('meta[name="description"]'); if (md) md.content = d.meta.description;
 
-    $('#top').innerHTML = '<a class="brand" href="#"><img src="' + esc(b.logo) + '" alt=""><span>' + T('b', 'brand.name', b.name) + T('small', 'brand.sub', b.sub) + '</span></a>' +
+    $('#top').innerHTML = '<a class="brand" href="#"><span>' + T('b', 'brand.name', b.name) + T('small', 'brand.sub', b.sub) + '</span></a>' +
       '<nav id="nav" aria-label="Fő menü">' + (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + SE.LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('') + '</nav>' +
       '<a class="tel" href="' + SE.tel(c.phone) + '">' + esc(c.phone) + '</a>';
 
@@ -311,7 +310,7 @@ window.SE_SITE = { id: "belvarosi-kozmetika-bekescsaba", name: "Belvárosi Kozme
     document.querySelectorAll('.rv:not(.in)').forEach(function (el) { if (window._rvObs) window._rvObs.observe(el); else el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mx5oijw8"></script>
-<script src="engine/se-core.js?v=mxe7wyag"></script>
+<script src="engine/se-config.js?v=mxsjrehh"></script>
+<script src="engine/se-core.js?v=mxsjrehh"></script>
 </body>
 </html>

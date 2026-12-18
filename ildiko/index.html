@@ -7,7 +7,6 @@
 <title>Ildikó Virágüzlet – Cegléd, Széchenyi út 73. – vasárnap is nyitva</title>
 <meta name="description" content="Friss virág, egyedi csokrok és kreatív díszek Cegléden. Minden nap nyitva, vasárnap is.">
 <meta name="theme-color" content="#3f5a2a">
-<link rel="icon" href="assets/favicon-ildiko.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -191,7 +190,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxm4tfil"></script>
+<script src="content.js?v=mxsjskk0"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -199,9 +198,8 @@ document.addEventListener('submit', function (e) {
   var dt = document.getElementById('fDate').value.trim();
   if (dt) m.value = '[' + dt + '] ' + m.value.trim();
 }, true);
-var LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3f5a2a"/><path d="M20 6 C26 14 27 24 20 34 C13 24 14 14 20 6Z" fill="#f4ead8"/><circle cx="20" cy="27" r="3.2" fill="#e07a2e"/></svg>';
 
-window.SE_SITE = { id: "ildiko-viraguzlet-cegled", name: "Ildikó Virágüzlet", accent: "#3f5a2a", logo: "assets/favicon-ildiko.svg", demoBadge: true, zoom: "#gal img, #nowGrid img, #shelf img",
+window.SE_SITE = { id: "ildiko-viraguzlet-cegled", name: "Ildikó Virágüzlet", accent: "#3f5a2a", demoBadge: true, zoom: "#gal img, #nowGrid img, #shelf img",
   themeFields: [
     { key: "accent", label: "Mohazöld (gombok)", def: "#3f5a2a" },
     { key: "bg", label: "Narancs (kiemelés)", def: "#e07a2e" },
@@ -213,7 +211,7 @@ window.SE_SITE = { id: "ildiko-viraguzlet-cegled", name: "Ildikó Virágüzlet",
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = LOGO + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -277,7 +275,7 @@ window.SE_SITE = { id: "ildiko-viraguzlet-cegled", name: "Ildikó Virágüzlet",
       '<div><iframe title="Térkép: Ildikó Virágüzlet" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxm4tfil"></script>
-<script src="engine/se-core.js?v=mxm4tfil"></script>
+<script src="engine/se-config.js?v=mxsjskk0"></script>
+<script src="engine/se-core.js?v=mxsjskk0"></script>
 </body>
 </html>

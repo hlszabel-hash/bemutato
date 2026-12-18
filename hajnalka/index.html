@@ -7,7 +7,6 @@
 <title>Hajnalka Virágüzlet – Kalocsa</title>
 <meta name="description" content="Alkalmi csokrok, koszorúk, kiszállítás Kalocsán.">
 <meta name="theme-color" content="#4a2a4f">
-<link rel="icon" href="assets/favicon-hajnalka.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&family=La+Belle+Aurore&display=swap" rel="stylesheet">
@@ -192,10 +191,10 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#kapcsolat">Rendelés</a>
 
-<script src="content.js?v=mxrf5z0u"></script>
+<script src="content.js?v=mxsjsk9s"></script>
 <script>
 var OC = 0;
-window.SE_SITE = { id: "hajnalka-viraguzlet-kalocsa", name: "Hajnalka Virágüzlet", accent: "#e0577a", logo: "assets/favicon-hajnalka.svg", demoBadge: true,
+window.SE_SITE = { id: "hajnalka-viraguzlet-kalocsa", name: "Hajnalka Virágüzlet", accent: "#e0577a", demoBadge: true,
   zoom: ".sun img, .occ img, .sg img",
   themeFields: [
     { key: "accent", label: "Rózsa (kiemelés)", def: "#e0577a" },
@@ -208,7 +207,7 @@ window.SE_SITE = { id: "hajnalka-viraguzlet-kalocsa", name: "Hajnalka Virágüzl
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = '<img src="assets/favicon-hajnalka.svg" alt=""><div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -262,7 +261,7 @@ window.SE_SITE = { id: "hajnalka-viraguzlet-kalocsa", name: "Hajnalka Virágüzl
       '<div><iframe title="Térkép: Hajnalka Virágüzlet" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxrf5z0u"></script>
-<script src="engine/se-core.js?v=mxrf5z0u"></script>
+<script src="engine/se-config.js?v=mxsjsk9s"></script>
+<script src="engine/se-core.js?v=mxsjsk9s"></script>
 </body>
 </html>

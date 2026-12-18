@@ -7,7 +7,6 @@
 <title>Édeském Desszert és Kávéműhely – francia desszertek, kávé, Gyula</title>
 <meta name="description" content="Helyben készült francia újhullámos desszertek, frissen pörkölt kávé és rendelhető torták Gyulán.">
 <meta name="theme-color" content="#2f241f">
-<link rel="icon" href="assets/favicon-edeskem.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -186,7 +185,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxpz6uqj"></script>
+<script src="content.js?v=mxsjsaxu"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -196,7 +195,7 @@ document.addEventListener('submit', function (e) {
 }, true);
 var PAIR = 0;
 var CUP = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 12h16v6a8 8 0 0 1-16 0z" fill="currentColor" opacity=".85"/><path d="M22 14h2.5a3 3 0 0 1 0 6H21" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 4c-1 2 1 3 0 5M16 4c-1 2 1 3 0 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
-window.SE_SITE = { id: "edeskem-gyula", name: "Édeském Desszert és Kávéműhely", accent: "#8fb09b", logo: "assets/favicon-edeskem.svg", demoBadge: true,
+window.SE_SITE = { id: "edeskem-gyula", name: "Édeském Desszert és Kávéműhely", accent: "#8fb09b", demoBadge: true,
   zoom: "#hero img, #match img, #ds img, #tg img, #xg img, #cg3 img",
   themeFields: [
     { key: "accent", label: "Zsálya (kiemelés)", def: "#8fb09b" },
@@ -209,7 +208,7 @@ window.SE_SITE = { id: "edeskem-gyula", name: "Édeském Desszert és Kávéműh
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = '<img src="assets/favicon-edeskem.svg" alt="">' + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -269,7 +268,7 @@ window.SE_SITE = { id: "edeskem-gyula", name: "Édeském Desszert és Kávéműh
       '<div><iframe title="Térkép: Édeském" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxpz6uqj"></script>
-<script src="engine/se-core.js?v=mxpz6uqj"></script>
+<script src="engine/se-config.js?v=mxsjsaxu"></script>
+<script src="engine/se-core.js?v=mxsjsaxu"></script>
 </body>
 </html>

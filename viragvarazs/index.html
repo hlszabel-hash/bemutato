@@ -7,7 +7,6 @@
 <title>Virág Varázs Makó – virágbolt, koszorúk, esküvői és rendezvénydekor</title>
 <meta name="description" content="Csokrok, adventi koszorúk, esküvői és rendezvénydekoráció Makón.">
 <meta name="theme-color" content="#24432f">
-<link rel="icon" href="assets/favicon-viragvarazs.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rufina:wght@400;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -193,7 +192,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxpnm6cv"></script>
+<script src="content.js?v=mxsjssq5"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -202,7 +201,7 @@ document.addEventListener('submit', function (e) {
   m.value = '[' + document.getElementById('fKind').value + (dt ? ' · ' + dt : '') + '] ' + m.value.trim();
 }, true);
 var WI = 0;
-window.SE_SITE = { id: "viragvarazs-mako", name: "Virág Varázs Makó", accent: "#a4442f", logo: "assets/favicon-viragvarazs.svg", demoBadge: true,
+window.SE_SITE = { id: "viragvarazs-mako", name: "Virág Varázs Makó", accent: "#a4442f", demoBadge: true,
   zoom: "#window img, #wpic img, #bq img, #egrid img, #mem img, #shop img",
   themeFields: [
     { key: "accent", label: "Tégla (kiemelés)", def: "#a4442f" },
@@ -215,7 +214,7 @@ window.SE_SITE = { id: "viragvarazs-mako", name: "Virág Varázs Makó", accent:
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = '<img src="assets/favicon-viragvarazs.svg" alt="">' + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -279,7 +278,7 @@ window.SE_SITE = { id: "viragvarazs-mako", name: "Virág Varázs Makó", accent:
       '<div><iframe title="Térkép: Virág Varázs Makó" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxpnm6cv"></script>
-<script src="engine/se-core.js?v=mxpnm6cv"></script>
+<script src="engine/se-config.js?v=mxsjssq5"></script>
+<script src="engine/se-core.js?v=mxsjssq5"></script>
 </body>
 </html>

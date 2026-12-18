@@ -7,7 +7,6 @@
 <title>Kis Lila Virágbolt – virágüzlet Kecskeméten, a Tinódi utcában</title>
 <meta name="description" content="Csokrok, asztaldíszek, esküvői és kegyeleti virágdíszek, ajándékkosarak Kecskeméten.">
 <meta name="theme-color" content="#6b3f8f">
-<link rel="icon" href="assets/favicon-kislila.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Albert+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -217,7 +216,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxm47ol8"></script>
+<script src="content.js?v=mxsjsl89"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -227,9 +226,8 @@ document.addEventListener('submit', function (e) {
 }, true);
 
 var BOW = '<svg class="bow" viewBox="0 0 150 70" aria-hidden="true"><path d="M75 34 C55 8 18 4 14 22 C10 40 46 44 75 34Z" fill="#6b3f8f"/><path d="M75 34 C95 8 132 4 136 22 C140 40 104 44 75 34Z" fill="#6b3f8f"/><path d="M72 36 L52 68 L62 66 L74 40Z M78 36 L98 68 L88 66 L76 40Z" fill="#553072"/><rect x="66" y="26" width="18" height="16" rx="5" fill="#553072"/></svg>';
-var LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e7dcf2"/><g fill="#6b3f8f"><ellipse cx="20" cy="12" rx="5" ry="7"/><ellipse cx="12.5" cy="17" rx="5" ry="7" transform="rotate(-60 12.5 17)"/><ellipse cx="27.5" cy="17" rx="5" ry="7" transform="rotate(60 27.5 17)"/></g><circle cx="20" cy="17" r="3" fill="#f2c4d4"/><path d="M20 21 V34" stroke="#4c6b3c" stroke-width="2"/><path d="M20 29 C15 27 13 24 13 24 C17 24 19 26 20 28" fill="#4c6b3c"/></svg>';
 
-window.SE_SITE = { id: "kis-lila-viragbolt-kecskemet", name: "Kis Lila Virágbolt", accent: "#6b3f8f", logo: "assets/favicon-kislila.svg", demoBadge: true, zoom: "#gal img, #occBox img, #fan img",
+window.SE_SITE = { id: "kis-lila-viragbolt-kecskemet", name: "Kis Lila Virágbolt", accent: "#6b3f8f", demoBadge: true, zoom: "#gal img, #occBox img, #fan img",
   themeFields: [
     { key: "accent", label: "Kis-lila (gombok, címek)", def: "#6b3f8f" },
     { key: "bg", label: "Levendula (háttér)", def: "#e7dcf2" },
@@ -241,7 +239,7 @@ window.SE_SITE = { id: "kis-lila-viragbolt-kecskemet", name: "Kis Lila Virágbol
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero, o = d.occasions, g = d.gallery;
 
-    $('brand').innerHTML = LOGO + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -325,7 +323,7 @@ window.SE_SITE = { id: "kis-lila-viragbolt-kecskemet", name: "Kis Lila Virágbol
       '<div><iframe title="Térkép: Kis Lila Virágbolt" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxm47ol8"></script>
-<script src="engine/se-core.js?v=mxm47ol8"></script>
+<script src="engine/se-config.js?v=mxsjsl89"></script>
+<script src="engine/se-core.js?v=mxsjsl89"></script>
 </body>
 </html>

@@ -7,7 +7,6 @@
 <title>Mizsi-Mazsi Cukrászda – témás torták, kovászos kenyér, Jászberény</title>
 <meta name="description" content="Témás és alkalmi torták, sütemények, fagyi és kovászos kenyér Jászberényben.">
 <meta name="theme-color" content="#1d1d1f">
-<link rel="icon" href="assets/favicon-mizsi.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,700;1,500&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -200,7 +199,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#">Hívás</a>
 
-<script src="content.js?v=mxpnfkq9"></script>
+<script src="content.js?v=mxsjsnem"></script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.matches || !f.matches('[data-se-form]')) return;
@@ -209,7 +208,7 @@ document.addEventListener('submit', function (e) {
   m.value = '[' + document.getElementById('fKind').value + (dt ? ' · ' + dt : '') + '] ' + m.value.trim();
 }, true);
 var CUR = 0, TH = 'Mind';
-window.SE_SITE = { id: "mizsi-mazsi-cukraszda-jaszbereny", name: "Mizsi-Mazsi Cukrászda", accent: "#b8344d", logo: "assets/favicon-mizsi.svg", demoBadge: true,
+window.SE_SITE = { id: "mizsi-mazsi-cukraszda-jaszbereny", name: "Mizsi-Mazsi Cukrászda", accent: "#b8344d", demoBadge: true,
   zoom: "#hero .bg img, #cake img, #bpics img, #mosaic img, #sg img",
   themeFields: [
     { key: "accent", label: "Málna (kiemelés)", def: "#b8344d" },
@@ -222,7 +221,7 @@ window.SE_SITE = { id: "mizsi-mazsi-cukraszda-jaszbereny", name: "Mizsi-Mazsi Cu
     var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
     var c = d.contact, h = d.hero;
 
-    $('brand').innerHTML = '<img src="assets/favicon-mizsi.svg" alt="">' + '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
+    $('brand').innerHTML = '<div>' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag) + '</div>';
     $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
     var tg = $('mtoggle'), top = document.querySelector('.top');
     if (!tg._b) { tg._b = 1;
@@ -232,7 +231,6 @@ window.SE_SITE = { id: "mizsi-mazsi-cukraszda-jaszbereny", name: "Mizsi-Mazsi Cu
     $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone;
 
     $('hero').innerHTML = '<div class="bg">' + SE.IMG('hero.img.src', h.img.src, h.img.alt, 'fetchpriority="high"') + '</div>' +
-      '<div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="96" fill="rgba(29,29,31,.55)" stroke="#c89b4a" stroke-width="1.5"/><text font-family="Schibsted Grotesk,sans-serif" font-size="13.5" font-weight="700" letter-spacing="3" fill="#f4efe6"><textPath href="#cp">' + esc((h.stamp + h.stamp).toUpperCase()) + '</textPath></text></svg><b>MM</b></div>' +
       '<div class="wrap">' + T('p', 'hero.kicker', h.kicker, 'cap') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 'tx', 0, 'data-ml') +
       '<div class="btns"><a class="btn" href="#tortak">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn g" href="#kenyer">' + T('span', 'hero.btn2', h.btn2) + '</a></div>' + T('p', 'hero.stat', h.stat, 'stat') + '</div>';
 
@@ -292,7 +290,7 @@ window.SE_SITE = { id: "mizsi-mazsi-cukraszda-jaszbereny", name: "Mizsi-Mazsi Cu
       '<div><iframe title="Térkép: Mizsi-Mazsi Cukrászda" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxpnfkq9"></script>
-<script src="engine/se-core.js?v=mxpnfkq9"></script>
+<script src="engine/se-config.js?v=mxsjsnem"></script>
+<script src="engine/se-core.js?v=mxsjsnem"></script>
 </body>
 </html>

@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Dr. Gyócsi Katalin – fogorvos, szájsebész, Kaposvár</title>
 <meta name="description" content="Fogorvosi és szájsebészeti magánrendelés Kaposváron 1998 óta: implantátum, fogpótlás, esztétikus és konzerváló fogászat. Időpontkérés: +36 30 986 8125.">
-<link rel="icon" href="assets/logo-monogram.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -207,6 +206,7 @@
 </head>
 <body>
 <div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Dr. Gy&#243;csi Katalin fogorvos</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+
 <header class="top"><div class="wrap"><div id="top" style="display:contents"></div><button class="mtoggle" id="mtoggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span></button></div></header>
 <main>
   <section class="hero" style="padding-bottom:0"><div class="wrap">
@@ -246,7 +246,7 @@
 
 <script src="content.js?v=3"></script>
 <script>
-window.SE_SITE = { id: "dr-gyocsi-katalin-fogorvos-kaposvar", name: "Dr. Gyócsi Katalin fogorvos", accent: "#1F6F6B", logo: "assets/logo-monogram.svg", demoBadge: true,
+window.SE_SITE = { id: "dr-gyocsi-katalin-fogorvos-kaposvar", name: "Dr. Gyócsi Katalin fogorvos", accent: "#1F6F6B", demoBadge: true,
   themeFields: [
     { key: "accent", label: "Fő szín (türkiz: gombok, kiemelések)", def: "#1F6F6B" },
     { key: "ink", label: "Sötét szín (szövegek, időpontkérés sáv)", def: "#10303A" },
@@ -259,7 +259,7 @@ window.SE_SITE = { id: "dr-gyocsi-katalin-fogorvos-kaposvar", name: "Dr. Gyócsi
     document.title = d.meta.title;
     var md = document.querySelector('meta[name="description"]'); if (md) md.content = d.meta.description;
 
-    $('#top').innerHTML = '<a class="brand" href="#"><img src="' + esc(d.brand.logo) + '" alt="">' +
+    $('#top').innerHTML = '<a class="brand" href="#">' +
       '<span>' + T('b', 'brand.name', d.brand.name) + T('small', 'brand.role', d.brand.role) + '</span></a>' +
       '<nav id="nav" aria-label="Fő menü">' + (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + SE.LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('') + '</nav>' +
       '<a class="tel" href="' + SE.tel(c.phone) + '">' + esc(c.phone) + '</a>';
@@ -344,7 +344,7 @@ window.SE_SITE = { id: "dr-gyocsi-katalin-fogorvos-kaposvar", name: "Dr. Gyócsi
     document.querySelectorAll('.rv:not(.in)').forEach(function (el) { if (window._rvObs) window._rvObs.observe(el); else el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mx72m7bt"></script>
-<script src="engine/se-core.js?v=mxe7wyag"></script>
+<script src="engine/se-config.js?v=mxsjs2r5"></script>
+<script src="engine/se-core.js?v=mxsjs2r5"></script>
 </body>
 </html>
