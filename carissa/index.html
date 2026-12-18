@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Carissa Virágüzlet – Dunaújváros</title>
+<meta name="description" content="Virág, ajándék, dekoráció Dunaújvárosban.">
+<meta name="theme-color" content="#1b2f9e">
+<link rel="icon" href="assets/kepek/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kurale&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Florist","name":"Carissa Virágüzlet","telephone":"+36306637136","email":"ibolyanagy0112@gmail.com","logo":"assets/kepek/logo.jpg",
+ "address":{"@type":"PostalAddress","streetAddress":"Szórád Márton út 32.","postalCode":"2400","addressLocality":"Dunaújváros","addressCountry":"HU"}}
+</script>
+<style>
+  :root{
+    --blue:var(--t-dark,#1b2f9e); --bg:var(--t-bg,#faf8f3); --yel:var(--t-accent,#f4c20d);
+    --rose:#b3172f; --ink:#1a1d2e; --mute:#626679; --line:#e6e2d8; --paper:#fff;
+    --serif:"Kurale",Georgia,serif; --sans:"Golos Text",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:74px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.03rem/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+  .wrap{width:min(1180px,100% - 40px);margin:0 auto}
+  .wrap>*{min-width:0}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0 0 .45em}
+  h2 em{font-style:normal;background:linear-gradient(transparent 62%,var(--yel) 62%,var(--yel) 92%,transparent 92%)}
+  h2{font-size:clamp(2.1rem,4.4vw,3.2rem);color:var(--blue)}
+  .cap{font:700 .76rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin:0 0 1rem}
+  .lead{color:var(--mute);max-width:58ch}
+  .btn{display:inline-block;font:700 .95rem/1 var(--sans);padding:1rem 1.5rem;text-decoration:none;border-radius:12px;border:2px solid var(--blue);color:var(--blue);background:none;cursor:pointer}
+  .btn.p{background:var(--blue);color:#fff}
+  .btn.p:hover{background:#13227a}
+  .btn.y{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+  section{padding:clamp(4rem,9vw,6.5rem) 0}
+
+  .top{position:sticky;top:0;z-index:30;background:rgba(250,248,243,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:1.4rem;height:70px}
+  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-right:auto}
+  .brand img{height:58px;width:116px;object-fit:cover}
+  .brand span{font:500 .72rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .brand b{position:absolute;left:-9999px}
+  .nav{display:flex;gap:1.5rem}
+  .nav a{font-weight:500;text-decoration:none}
+  .nav a:hover{color:var(--blue)}
+  .mtoggle{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative}
+  .mtoggle span,.mtoggle span::before,.mtoggle span::after{position:absolute;left:11px;width:22px;height:2px;background:var(--ink);content:""}
+  .mtoggle span{top:21px}.mtoggle span::before{top:-7px;left:0}.mtoggle span::after{top:7px;left:0}
+
+  /* hero: számláló */
+  .hero{padding:clamp(2.5rem,5vw,4rem) 0 clamp(3.5rem,7vw,5rem);position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,4vw,4rem);align-items:center}
+  .num{font:400 clamp(7rem,20vw,15rem)/.8 var(--serif);color:var(--rose);letter-spacing:-.03em;display:block;margin:0 0 .1em;font-variant-numeric:tabular-nums}
+  .hero h1{font-size:clamp(1.8rem,3.6vw,2.8rem);color:var(--blue);max-width:18ch}
+  .hero h1 em{font-style:normal;color:var(--ink);display:block;font-size:.62em;margin-top:.3em}
+  .hero .tx{color:var(--mute);max-width:52ch}
+  .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0 1rem}
+  .stat{font-size:.9rem;color:var(--mute);margin:0}
+  .arch{position:relative}
+  .arch .ph{border-radius:999px 999px 24px 24px;overflow:hidden;border:8px solid var(--paper);box-shadow:0 30px 50px -30px rgba(27,47,158,.6)}
+  .arch img{width:100%;aspect-ratio:3/4.2;object-fit:cover}
+  .arch .st{position:absolute;left:-28px;bottom:40px;background:var(--yel);color:var(--ink);border-radius:50%;width:112px;height:112px;display:grid;place-items:center;text-align:center;font:700 .82rem/1.2 var(--sans);transform:rotate(-12deg);box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}
+  .arch .st b{display:block;font:400 1.9rem/1 var(--serif)}
+
+  /* rózsaszámláló */
+  .rs{background:var(--blue);color:#fff}
+  .rs h2{color:#fff}
+  .rs h2 em{background:linear-gradient(transparent 62%,rgba(244,194,13,.55) 62%,rgba(244,194,13,.55) 92%,transparent 92%)}
+  .rs .cap{color:var(--yel)}
+  .rs .lead{color:#cfd5f5}
+  .rs .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .ctl{margin-top:2rem}
+  .ctl output{font:400 4rem/1 var(--serif);color:var(--yel);display:block}
+  .ctl output small{font:500 1rem/1 var(--sans);color:#fff;margin-left:.4rem}
+  .ctl input{width:100%;accent-color:var(--yel);margin:1rem 0}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1.4rem}
+  .chips button{font:500 .9rem/1 var(--sans);padding:.6rem .9rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;cursor:pointer}
+  .chips button[aria-pressed="true"]{background:#fff;color:var(--blue);border-color:#fff}
+  .bowl{background:rgba(255,255,255,.07);border-radius:50% 50% 46% 46% / 30% 30% 70% 70%;padding:2.4rem 2rem 3rem;display:grid;grid-template-columns:repeat(13,1fr);gap:5px;aspect-ratio:1.15}
+  .bowl i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12);transition:background .25s,transform .25s}
+  .bowl i.on{background:radial-gradient(circle at 40% 38%,var(--rc2,#ff6b7d) 0 18%,var(--rc,#c4122f) 19% 60%,var(--rc3,#7d0a1e) 61%);transform:scale(1.08)}
+
+  /* csokrok */
+  .bq{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.2rem}
+  .bq figure{margin:0;background:var(--paper);border-radius:22px;padding:10px;border:1px solid var(--line)}
+  .bq img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+  .bq figcaption{padding:.8rem .5rem .3rem;font:400 1.1rem/1.3 var(--serif)}
+
+  /* kegyelet */
+  .mm{background:#eeece8}
+  .mm h2{color:#3d4158}
+  .mg{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem}
+  .mg figure{margin:0}
+  .mg img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;filter:saturate(.9)}
+  .mg figcaption{font-size:.9rem;color:var(--mute);margin-top:.5rem}
+
+  /* üzletek */
+  .sh .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,4vw,3.5rem);align-items:start}
+  .cards{display:grid;gap:1rem;margin-top:1.8rem}
+  .card{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:1.2rem 1.4rem;position:relative}
+  .card[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 12px 24px -16px rgba(27,47,158,.6)}
+  .card h3{font-size:1.5rem;color:var(--blue);margin:0 0 .3rem}
+  .card p{margin:0;color:var(--mute);font-size:.95rem}
+  .card a{color:var(--ink);font-weight:700}
+  .card .pin{position:absolute;right:1.2rem;top:1.2rem;width:16px;height:16px;border-radius:50%;background:var(--line)}
+  .card[aria-pressed="true"] .pin{background:var(--yel);box-shadow:0 0 0 5px rgba(244,194,13,.3)}
+  .map iframe{width:100%;height:420px;border:0;border-radius:22px}
+
+  /* rendelés */
+  .ct{background:var(--paper)}
+  .ct .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4.5rem)}
+  form{background:var(--bg);border-radius:22px;padding:clamp(1.4rem,3vw,2.2rem);border:1px solid var(--line)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  label{display:block;font:500 .88rem/1.3 var(--sans);margin-bottom:1rem}
+  form input,textarea,select{width:100%;margin-top:.4rem;font:inherit;font-size:1rem;padding:.8rem .9rem;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  form input:focus,textarea:focus{outline:none;border-color:var(--blue)}
+  .hp{position:absolute;left:-9999px}
+  .se-form-status{margin:.8rem 0 0;font-weight:700}
+
+  footer{background:var(--blue);color:#d5daf6;padding:3.5rem 0 5rem}
+  footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+  footer .n img{width:200px;background:#fff;border-radius:999px;padding:6px 12px;margin-bottom:1rem}
+  .callbar{display:none}
+
+  @media (max-width:860px){
+    .nav{position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+    .nav a{padding:1rem 20px;border-top:1px solid var(--line)}
+    .top.open .nav{display:flex}
+    .mtoggle{display:block}
+    .brand span{display:none}
+    .hero .wrap,.rs .grid,.sh .grid,.ct .grid,footer .wrap{grid-template-columns:1fr}
+    .arch{max-width:340px;margin:0 auto}
+    .arch .st{left:-10px;width:92px;height:92px}
+    .bq{grid-template-columns:1fr}
+    .mg{grid-template-columns:1fr 1fr}
+    .bowl{grid-template-columns:repeat(11,1fr);gap:4px;padding:1.6rem 1.2rem 2.2rem}
+    .map iframe{height:300px}
+    .row2{grid-template-columns:1fr}
+    .callbar{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--blue);color:#fff;text-align:center;font-weight:700;padding:1rem;border-radius:12px;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+  }
+</style>
+</head>
+<body>
+<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Carissa Vir&#225;g&#252;zlet</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" id="brand"></a>
+  <nav class="nav" id="nav" aria-label="Fő menü"></nav>
+  <button class="mtoggle" id="mtoggle" aria-label="Menü" aria-expanded="false"><span></span></button>
+</div></header>
+
+<main>
+  <section class="hero" id="top"><div class="wrap">
+    <div id="heroTxt"></div>
+    <div class="arch" id="arch"></div>
+  </div></section>
+
+  <section class="rs" id="szal"><div class="wrap"><div class="grid">
+    <div id="rTxt"></div>
+    <div class="bowl" id="bowl" aria-hidden="true"></div>
+  </div></div></section>
+
+  <section id="csokrok"><div class="wrap">
+    <div id="bTxt"></div>
+    <div class="bq" id="bq"></div>
+  </div></section>
+
+  <section class="mm" id="kegyelet"><div class="wrap">
+    <div id="mTxt"></div>
+    <div class="mg" id="mg"></div>
+  </div></section>
+
+  <section class="sh" id="uzletek"><div class="wrap"><div class="grid">
+    <div id="sTxt"></div>
+    <div class="map" id="map"></div>
+  </div></div></section>
+
+  <section class="ct" id="rendeles"><div class="wrap"><div class="grid">
+    <div id="ctTxt"></div>
+    <form data-se-form aria-label="Rendelés a Carissa Virágüzlettől" id="form">
+      <div class="row2">
+        <label>Név<input name="name" autocomplete="name" required></label>
+        <label>Telefon vagy e-mail<input name="contact" autocomplete="tel" required></label>
+      </div>
+      <label>Mit, mikorra, melyik üzletbe vagy hova?<textarea id="fMsg" name="message" rows="6" required placeholder="pl. 25 szál vörös rózsa évfordulóra, péntek délután, átvétel a Római körúton."></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn p">Elküldöm</button>
+      <p class="se-form-status" role="status"></p>
+    </form>
+  </div></div></section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#rendeles">Rendelés</a>
+
+<script src="content.js?v=mxsuqfgu"></script>
+<script>
+var NR = 25, RC = 0, SHOP = 0, COUNTED = false;
+window.SE_SITE = { id: "carissa-viraguzlet-dunaujvaros", name: "Carissa Virágüzlet", accent: "#f4c20d", demoBadge: true, logo: "assets/kepek/logo.jpg",
+  zoom: ".arch img, .bq img, .mg img",
+  themeFields: [
+    { key: "accent", label: "Napsárga (kiemelés)", def: "#f4c20d" },
+    { key: "bg", label: "Háttér", def: "#faf8f3" },
+    { key: "dark", label: "Királykék", def: "#1b2f9e" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, LI = SE.LI, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
+    var c = d.contact, h = d.hero, sh = d.shops;
+
+    $('brand').innerHTML = '<img src="assets/kepek/logo.jpg" alt="Carissa – virág, ajándék, dekoráció">' + T('b', 'brand.name', d.brand.name) + T('span', 'brand.tag', d.brand.tag);
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), top = document.querySelector('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var op = top.classList.toggle('open'); tg.setAttribute('aria-expanded', op); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    $('callbar').href = SE.tel(sh.list[0].p); $('callbar').textContent = 'Hívás: ' + sh.list[0].p;
+
+    $('heroTxt').innerHTML = T('p', 'hero.kicker', h.kicker, 'cap') + '<span class="num" id="num">' + (COUNTED ? h.count : 1) + '</span>' + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 'tx', 0, 'data-ml') +
+      '<div class="btns"><a class="btn p" href="#rendeles">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn" href="#szal">' + T('span', 'hero.btn2', h.btn2) + '</a></div>' + T('p', 'hero.stat', h.stat, 'stat');
+    $('arch').innerHTML = '<div class="ph">' + SE.IMG('hero.image.src', h.image.src, h.image.alt, 'fetchpriority="high"') + '</div><div class="st"><span><b>101</b>szál, rekord</span></div>';
+    if (!COUNTED) { COUNTED = true; var n = 1, tgt = +h.count || 101, el = $('num');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || SE.edit) el.textContent = tgt;
+      else { var iv = setInterval(function () { n = Math.min(tgt, n + Math.ceil((tgt - n) / 9)); el.textContent = n; if (n >= tgt) clearInterval(iv); }, 45); } }
+
+    /* rózsaszámláló */
+    var r = d.roses, pal = [['#c4122f', '#ff6b7d', '#7d0a1e'], ['#e46a97', '#ffc0d6', '#a83a63'], ['#f4f1ea', '#ffffff', '#c9c3b5'], ['mix']];
+    $('rTxt').innerHTML = T('p', 'roses.kicker', r.kicker, 'cap') + T('h2', 'roses.title', r.title, '', 1) + T('p', 'roses.text', r.text, 'lead', 0, 'data-ml') +
+      '<div class="ctl"><output id="nr">' + NR + '<small>szál</small></output><input type="range" id="nrIn" min="1" max="101" value="' + NR + '" aria-label="Rózsák száma">' +
+      '<div class="chips" id="rc">' + r.colors.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === RC) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
+      '<button type="button" class="btn y" id="nrGo">Ennyit kérek →</button></div>';
+    var bowl = ''; for (var i = 0; i < 101; i++) bowl += '<i></i>'; $('bowl').innerHTML = bowl;
+    function drawBowl() { var dots = $('bowl').children; for (var j = 0; j < dots.length; j++) { var on = j < NR, p = pal[RC][0] === 'mix' ? pal[j % 3] : pal[RC]; dots[j].className = on ? 'on' : ''; if (on) { dots[j].style.setProperty('--rc', p[0]); dots[j].style.setProperty('--rc2', p[1]); dots[j].style.setProperty('--rc3', p[2]); } } $('nr').innerHTML = NR + '<small>szál</small>'; }
+    $('nrIn').oninput = function () { NR = +this.value; drawBowl(); };
+    $('rc').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; RC = +b.dataset.i; [].forEach.call($('rc').children, function (x) { x.setAttribute('aria-pressed', x === b); }); drawBowl(); };
+    $('nrGo').onclick = function () { $('fMsg').value = NR + ' szál ' + r.colors[RC].toLowerCase() + ' rózsa.\nAlkalom, időpont, átvétel/kiszállítás: '; location.hash = '#rendeles'; setTimeout(function () { $('fMsg').focus(); }, 300); };
+    drawBowl();
+
+    var b = d.bouquets;
+    $('bTxt').innerHTML = T('p', 'bouquets.kicker', b.kicker, 'cap') + T('h2', 'bouquets.title', b.title, '', 1) + T('p', 'bouquets.text', b.text, 'lead', 0, 'data-ml');
+    $('bq').setAttribute('data-gallery', 'bouquets.items');
+    $('bq').innerHTML = b.items.map(function (y, i) { var p = 'bouquets.items.' + i; return '<figure' + LI('bouquets.items', i) + '>' + SE.IMG(p + '.src', y.src, y.t) + T('figcaption', p + '.t', y.t) + '</figure>'; }).join('');
+
+    var m = d.memorial;
+    $('mTxt').innerHTML = T('p', 'memorial.kicker', m.kicker, 'cap') + T('h2', 'memorial.title', m.title, '', 1) + T('p', 'memorial.text', m.text, 'lead', 0, 'data-ml');
+    $('mg').setAttribute('data-gallery', 'memorial.items');
+    $('mg').innerHTML = m.items.map(function (y, i) { var p = 'memorial.items.' + i; return '<figure' + LI('memorial.items', i) + '>' + SE.IMG(p + '.src', y.src, y.t) + T('figcaption', p + '.t', y.t) + '</figure>'; }).join('');
+
+    if (SHOP >= sh.list.length) SHOP = 0;
+    $('sTxt').innerHTML = T('p', 'shops.kicker', sh.kicker, 'cap') + T('h2', 'shops.title', sh.title, '', 1) +
+      '<div class="cards" id="cards">' + sh.list.map(function (s, i) { var p = 'shops.list.' + i; return '<div class="card" role="button" tabindex="0" data-i="' + i + '" aria-pressed="' + (i === SHOP) + '"' + LI('shops.list', i) + '><span class="pin"></span>' + T('h3', p + '.n', s.n) + T('p', p + '.a', s.a) + '<p><a href="' + SE.tel(s.p) + '">' + T('span', p + '.p', s.p) + '</a></p>' + T('p', p + '.h', s.h) + '</div>'; }).join('') + '</div>';
+    function drawMap() { var s = sh.list[SHOP]; $('map').innerHTML = '<iframe title="Térkép: Carissa ' + esc(s.n) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + encodeURIComponent(s.q) + '&output=embed"></iframe>'; }
+    function pick(e) { var cd = e.target.closest('.card'); if (!cd || SE.edit || e.target.closest('a')) return; SHOP = +cd.dataset.i; [].forEach.call($('cards').children, function (x) { x.setAttribute('aria-pressed', x === cd); }); drawMap(); }
+    $('cards').onclick = pick; $('cards').onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } };
+    drawMap();
+
+    $('ctTxt').innerHTML = T('p', 'contact.kicker', c.kicker, 'cap') + T('h2', 'contact.title', c.title, '', 1) +
+      '<p class="lead">Írd meg az alkalmat, a színeket és hogy melyik üzletben veszed át, vagy hova vigyük – a többit ránk bízhatod.</p>' +
+      '<p>E-mail: <a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a><br>Facebook: <a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Carissa Virágüzlet</a></p>';
+
+    $('foot').innerHTML = '<div class="n"><img src="assets/kepek/logo.jpg" alt="Carissa"><p>' + T('span', 'footer.text', d.footer.text) + '</p>' +
+      '<p style="font-size:.85rem">© ' + new Date().getFullYear() + ' · <a href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></p></div>' +
+      '<div>' + sh.list.map(function (s) { return '<p><b style="color:#fff">' + esc(s.n) + '</b><br>' + esc(s.a) + '<br>' + esc(s.p) + ' · <a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(s.q) + '" target="_blank" rel="noopener">Útvonalterv →</a></p>'; }).join('') + '</div>';
+  } };
+</script>
+<script src="engine/se-config.js?v=mxsuqfgu"></script>
+<script src="engine/se-core.js?v=mxsuqfgu"></script>
+</body>
+</html>
