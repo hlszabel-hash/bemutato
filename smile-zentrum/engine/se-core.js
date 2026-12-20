@@ -15,7 +15,8 @@
   var EDIT = DEMO || /[?&]edit\b/.test(location.search);
   var SE = window.SE = { site: S, config: C, edit: EDIT, demo: DEMO, base: base };
   /* űrlap-üzenetek: SE_SITE.msgs felülírja (pl. német nyelvű oldalon) */
-  var MSG = Object.assign({ missing: 'Kérjük, töltse ki a nevet, az elérhetőséget és az üzenetet.', sending: 'Küldés…', ok: 'Köszönjük! Üzenetét megkaptuk, hamarosan jelentkezünk.', err: 'Nem sikerült elküldeni. Kérjük, hívjon minket telefonon.' }, S.msgs || {});
+  var MSG0 = { missing: 'Kérjük, töltse ki a nevet, az elérhetőséget és az üzenetet.', sending: 'Küldés…', ok: 'Köszönjük! Üzenetét megkaptuk, hamarosan jelentkezünk.', err: 'Nem sikerült elküldeni. Kérjük, hívjon minket telefonon.' };
+  var MSG = function (k) { return (S.msgs && S.msgs[k]) || MSG0[k]; };
   /* admin link a verzióval: kiadás után a böngésző nem a korábban tárolt admin oldalt mutatja */
   SE.adm = function (demo) { var q = (demo ? ['demo'] : []).concat(ver ? [ver.slice(1)] : []); return SE.dir('admin/') + (q.length ? '?' + q.join('&') : ''); };
   /* mappára mutató link: helyi fájlként (file://) megnyitva kell az index.html is, különben a böngésző a mappa listáját mutatja */
@@ -56,16 +57,16 @@
         var v = function (n) { var x = f.querySelector('[name="' + n + '"]'); return x ? x.value.trim() : ''; };
         if (f.querySelector('[name="website"]') && v('website')) return; /* csapda a robotoknak */
         var body = { site_id: S.id, name: v('name'), contact: v('contact'), message: v('message') };
-        if (!body.name || body.contact.length < 3 || !body.message) { st.textContent = MSG.missing; st.dataset.state = 'err'; return; }
+        if (!body.name || body.contact.length < 3 || !body.message) { st.textContent = MSG('missing'); st.dataset.state = 'err'; return; }
         var btn = f.querySelector('button[type="submit"], button:not([type])'); if (btn) btn.disabled = true;
-        st.textContent = MSG.sending; st.dataset.state = '';
+        st.textContent = MSG('sending'); st.dataset.state = '';
         if (S.demoBadge) {
           /* bemutató oldal: az üzenet ebben a böngészőben a bemutató adminban jelenik meg */
           try { var k = 'se-demo-msgs:' + S.id, arr = JSON.parse(localStorage.getItem(k) || '[]'); arr.unshift({ name: body.name, contact: body.contact, message: body.message, created_at: new Date().toISOString() }); localStorage.setItem(k, JSON.stringify(arr.slice(0, 20))); } catch (err) { }
           fetch(C.supabaseUrl + '/rest/v1/' + C.messages, { method: 'POST', headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(body) }).catch(function () { });
           setTimeout(function () {
             if (btn) btn.disabled = false; f.reset(); st.dataset.state = 'ok';
-            st.innerHTML = SE.esc(MSG.ok) + '<br><small style="font-weight:500">Bemutató: az üzenet már ott van az admin felületen – <a href="' + SE.adm(1) + '" style="color:inherit">nézze meg itt</a>.</small>';
+            st.innerHTML = SE.esc(MSG('ok')) + '<br><small style="font-weight:500">Bemutató: az üzenet már ott van az admin felületen – <a href="' + SE.adm(1) + '" style="color:inherit">nézze meg itt</a>.</small>';
           }, 600);
           return;
         }
@@ -76,10 +77,10 @@
         }).then(function (r) {
           if (btn) btn.disabled = false;
           if (!r.ok) throw new Error(r.status);
-          f.reset(); st.textContent = MSG.ok; st.dataset.state = 'ok';
+          f.reset(); st.textContent = MSG('ok'); st.dataset.state = 'ok';
         }).catch(function () {
           if (btn) btn.disabled = false;
-          st.textContent = MSG.err; st.dataset.state = 'err';
+          st.textContent = MSG('err'); st.dataset.state = 'err';
         });
       });
     });

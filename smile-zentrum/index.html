@@ -8,6 +8,8 @@
 <meta name="description" content="Zahnklinik in Győr, 30 Minuten hinter der Grenze bei Nickelsdorf: Implantate ab 470 €, Kronen ab 210 €, eigenes Zahnlabor, 5 Jahre Garantie, deutschsprachiges Team seit 1997. Gratis Erstberatung.">
 <link rel="canonical" href="https://smilezentrum.hu/">
 <link rel="alternate" hreflang="de" href="https://smilezentrum.hu/">
+<link rel="alternate" hreflang="hu" href="https://smilezentrum.hu/?lang=hu">
+<link rel="alternate" hreflang="en" href="https://smilezentrum.hu/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://smilezentrum.hu/">
 <meta name="theme-color" content="#0C2B2E">
 <meta property="og:type" content="website">
@@ -467,15 +469,223 @@
     .marq-in{animation:none}
   }
 </style>
+
+<style>
+  /* --- 2. kör: nyelvváltó, új szekciók, részletes panel --- */
+  .langs{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(12,43,46,.06);flex:none}
+  .langs button{border:0;background:none;cursor:pointer;font:600 .78rem/1 var(--sans);letter-spacing:.06em;padding:8px 10px;border-radius:999px;color:var(--ink2);transition:background .2s,color .2s}
+  .langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .langs button:hover{color:var(--ink)}
+  .langs button[aria-pressed="true"]:hover{color:var(--bg)}
+  .card{cursor:pointer;text-align:left;font:inherit;color:inherit;border:0;width:100%}
+  .card .go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.86rem;font-weight:500;color:var(--teal-d)}
+  .card .go svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+  .card:hover .go svg{transform:translateX(3px)}
+  .card.ph .go{color:#fff}
+  .card .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:18px}
+  .card .row .pr,.card .row .go{margin-top:0}
+  .card.ph .row{margin-top:18px;padding-top:0}
+  .b0{grid-row:span 2}
+  .doc{cursor:pointer;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
+
+  /* implantat-check */
+  .quiz-w{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center}
+  .qz{background:var(--paper);border-radius:28px;padding:clamp(24px,3.4vw,40px);box-shadow:0 0 0 1px var(--line),0 40px 80px -50px rgba(12,43,46,.45);min-height:420px;display:flex;flex-direction:column}
+  .qz .prog{height:4px;border-radius:999px;background:var(--mist);overflow:hidden;margin-bottom:22px}
+  .qz .prog i{display:block;height:100%;background:var(--teal-d);transition:width .5s var(--ease)}
+  .qz .st{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+  .qz h3{font-size:clamp(1.6rem,2.6vw,2.1rem);margin-bottom:22px}
+  .qz .opts{display:grid;gap:10px}
+  .qz .opts button{display:flex;align-items:center;gap:14px;text-align:left;border:0;cursor:pointer;padding:15px 18px;border-radius:16px;background:var(--bg);font-size:1rem;transition:background .2s,transform .2s var(--ease),box-shadow .2s}
+  .qz .opts button:hover{transform:translateX(4px);box-shadow:inset 0 0 0 1px var(--teal)}
+  .qz .opts button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .qz .opts b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--paper);font:italic 400 1.05rem/1 var(--serif);color:var(--teal-d)}
+  .qz .nav{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:22px}
+  .qz .nav button{border:0;background:none;cursor:pointer;font-size:.92rem;color:var(--ink2);padding:8px 0}
+  .qz .nav button:disabled{opacity:.3;cursor:default}
+  .qz .sum{list-style:none;margin:18px 0 6px;padding:0;display:grid;gap:8px}
+  .qz .sum li{font-size:.92rem;color:var(--ink2);padding-left:22px;position:relative}
+  .qz .sum li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+  .qz .done p{color:var(--ink2)}
+  .qz .done .btn{margin-top:20px}
+
+  /* ablauf: dokumentumok */
+  .docs-box{margin-top:56px;display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:center;padding:28px 32px;border-radius:24px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+  .docs-box h3{font-size:1.6rem;margin-bottom:12px}
+  .docs-box ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .docs-box li{font-size:.9rem;padding:8px 14px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+  .docs-box .pdf{text-align:right;min-width:0}
+  .docs-box .pdf .btn{white-space:normal;text-align:center;line-height:1.3}
+  .docs-box > div{min-width:0}
+  .docs-box .pdf small{display:block;font-size:.8rem;color:var(--ink3);margin-top:8px;max-width:30ch;margin-left:auto}
+
+  /* garancia */
+  .guar{background:linear-gradient(160deg,var(--mist),var(--bg) 70%)}
+  .g-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
+  .g-big{font:400 clamp(9rem,18vw,15rem)/.8 var(--serif);color:var(--teal-d);position:relative}
+  .g-big small{display:block;margin-top:14px;font:italic 400 1.5rem/1 var(--serif);color:var(--gold);white-space:nowrap}
+  .g-list h3{font-size:1.4rem;margin:26px 0 12px}
+  .g-list ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .g-list li{display:flex;gap:12px;font-size:.96rem}
+  .g-list li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312706F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+
+  /* szállás */
+  .stays{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .stay{background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
+  .stay figure{margin:0;aspect-ratio:16/10;overflow:hidden}
+  .stay img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+  .stay:hover img{transform:scale(1.05)}
+  .stay .in{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+  .stay h3{font-size:1.7rem;margin-bottom:6px}
+  .stay .meta{font-size:.82rem;color:var(--ink3);margin-bottom:12px}
+  .stay p{font-size:.93rem;color:var(--ink2)}
+  .stay .pp{display:flex;gap:10px;margin-top:auto;padding-top:20px}
+  .stay .pp div{flex:1;padding:12px 14px;border-radius:14px;background:var(--bg)}
+  .stay .pp small{display:block;font-size:.74rem;color:var(--ink3)}
+  .stay .pp b{font:400 1.5rem/1.1 var(--serif)}
+  .stay-note{font-size:.84rem;color:var(--ink3);margin-top:14px}
+
+  /* videók */
+  .vids{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .vids{row-gap:26px}
+  .vid{border:0;padding:0;cursor:pointer;background:none;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:12px}
+  .vid .th{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--ink)}
+  .vid img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),opacity .4s}
+  .vid:hover img{transform:scale(1.06);opacity:.8}
+  .vid .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(251,250,247,.9);color:var(--ink);display:grid;place-items:center;transition:transform .3s var(--ease)}
+  .vid:hover .pl{transform:translate(-50%,-50%) scale(1.1)}
+  .vid .pl svg{width:16px;height:16px;margin-left:2px}
+  .vid .vt{font:400 1.15rem/1.2 var(--serif)}
+  .vids-more{display:inline-flex;margin-top:30px;color:var(--teal-d);font-weight:500;text-decoration:none;gap:8px;align-items:center}
+  .vids-more svg{width:18px;height:18px}
+
+  /* árak csoportosítva */
+  .pgroups{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+  .pgroup{background:var(--paper);border-radius:var(--r);padding:26px 28px 14px;box-shadow:0 0 0 1px var(--line)}
+  .pgroup h3{font-size:1.5rem;margin-bottom:8px}
+  .pgroup .plist li{padding:13px 0}
+  .pgroup .plist li:first-child{border-top:0}
+  .pgroup .plist li:last-child{border-bottom:0}
+  .pgroup .plist .n{font-size:.95rem}
+  .pgroup .plist .p{font-size:1.35rem}
+  .pr-top{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:36px}
+
+  /* győr + tudástár kártyák */
+  .arts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .art{border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .art:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 30px 60px -36px rgba(12,43,46,.45)}
+  .art figure{margin:0;aspect-ratio:4/3;overflow:hidden}
+  .art img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+  .art:hover img{transform:scale(1.05)}
+  .art .in{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .art h3{font-size:1.4rem;margin-bottom:8px;line-height:1.1}
+  .art p{font-size:.9rem;color:var(--ink2)}
+  .art .go{margin-top:auto;padding-top:14px;font-size:.86rem;font-weight:500;color:var(--teal-d)}
+  .blog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .blog-grid .art:first-child{grid-column:span 2;flex-direction:row}
+  .blog-grid .art:first-child figure{aspect-ratio:auto;width:52%;flex:none}
+  .blog-grid .art:first-child .in{padding:28px}
+  .blog-grid .art:first-child h3{font-size:2rem}
+  .gyor-sec{background:var(--ink);color:var(--bg)}
+  .gyor-sec h2 em{color:var(--gold)}
+  .gyor-sec .kick{color:rgba(245,242,236,.6)}
+  .gyor-sec .s-head p{color:rgba(245,242,236,.72)}
+  .gyor-sec .art{background:rgba(245,242,236,.06);box-shadow:inset 0 0 0 1px var(--line-l);color:var(--bg)}
+  .gyor-sec .art p{color:rgba(245,242,236,.7)}
+  .gyor-sec .art .go{color:var(--gold)}
+  .rev-note{font-size:.84rem;color:var(--ink3);margin:-36px 0 30px}
+
+  /* részletes panel */
+  dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;height:100%;max-height:100%;width:min(640px,100%);max-width:100%;border-radius:28px 0 0 28px;padding:0;background:var(--paper);overflow:auto;overscroll-behavior:contain}
+  dialog.drawer[open]{animation:dIn .5s var(--ease)}
+  @keyframes dIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+  .drawer .dh{position:relative;aspect-ratio:16/10;background:var(--mist);overflow:hidden}
+  .drawer .dh img{width:100%;height:100%;object-fit:cover}
+  .drawer .dh.por{aspect-ratio:auto;height:340px}
+  .drawer .dh.por img{object-position:50% 18%}
+  .drawer .x{position:sticky;top:16px;float:right;margin:16px 16px -60px 0;z-index:3;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:rgba(251,250,247,.9);backdrop-filter:blur(8px);font-size:1.6rem;line-height:1;box-shadow:0 10px 30px -10px rgba(12,43,46,.4)}
+  .drawer .db{padding:30px clamp(22px,4vw,44px) 44px}
+  .drawer .kick{margin-bottom:14px}
+  .drawer h2{font-size:clamp(2.2rem,4vw,3rem);margin-bottom:16px}
+  .drawer .ld{font-size:1.08rem;color:var(--ink2);margin-bottom:22px}
+  .drawer .price{display:flex;gap:12px;align-items:center;padding:16px 18px;border-radius:16px;background:var(--mist);color:var(--teal-d);font-weight:500;margin-bottom:26px}
+  .drawer .price svg{width:20px;height:20px;flex:none}
+  .drawer .blk{padding:20px 0;border-top:1px solid var(--line)}
+  .drawer .blk h3{font-size:1.5rem;margin-bottom:10px}
+  .drawer .blk p{color:var(--ink2)}
+  .drawer .blk ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .drawer .blk li{display:flex;gap:12px;color:var(--ink2)}
+  .drawer .blk li::before{content:"";flex:none;width:7px;height:7px;margin-top:.65em;border-radius:50%;background:var(--gold)}
+  .drawer .dcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .drawer .since{display:inline-block;margin-bottom:18px;padding:7px 13px;border-radius:999px;background:var(--mist);color:var(--teal-d);font-size:.85rem;font-weight:500}
+  dialog.drawer::backdrop{background:rgba(12,43,46,.45);backdrop-filter:blur(3px)}
+  dialog.vbox{padding:0;border:0;background:#000;border-radius:20px;width:min(1000px,calc(100% - 24px));max-width:none;overflow:hidden}
+  dialog.vbox::backdrop{background:rgba(0,0,0,.8)}
+  dialog.vbox .fr{aspect-ratio:16/9}
+  dialog.vbox iframe{width:100%;height:100%;border:0;display:block}
+  dialog.vbox .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.9);font-size:1.4rem;line-height:1}
+
+  @media (max-width:1100px){
+    .vids{grid-template-columns:repeat(3,1fr)}
+    .langs button{padding:8px 8px}
+  }
+  @media (max-width:960px){
+    .quiz-w,.g-grid,.pgroups,.pr-top{grid-template-columns:1fr}
+    .g-big{font-size:8rem}
+    .stays{grid-template-columns:1fr 1fr}
+    .arts,.blog-grid{grid-template-columns:1fr 1fr}
+    .docs-box{grid-template-columns:1fr}
+    .docs-box .pdf{text-align:left}
+    .docs-box .pdf small{margin-left:0}
+    .top .wrap{gap:12px}
+    .langs{margin-left:auto}
+    .mtoggle{margin-left:0}
+  }
+  @media (max-width:640px){
+    .stays{grid-template-columns:1fr}
+    .vids{grid-template-columns:1fr 1fr;gap:10px}
+    .vid .vt{font-size:1rem}
+    .arts{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+    .arts::-webkit-scrollbar{display:none}
+    .arts .art{scroll-snap-align:start}
+    .blog-grid{grid-template-columns:1fr}
+    .blog-grid .art:first-child{grid-column:auto;flex-direction:column}
+    .blog-grid .art:first-child figure{width:auto;aspect-ratio:4/3}
+    .blog-grid .art:first-child h3{font-size:1.6rem}
+    .blog-grid .art:nth-child(n+2){flex-direction:row}
+    .blog-grid .art:nth-child(n+2) figure{width:38%;aspect-ratio:auto;flex:none}
+    .blog-grid .art:nth-child(n+2) .in{padding:14px 16px}
+    .blog-grid .art:nth-child(n+2) h3{font-size:1.15rem}
+    .blog-grid .art:nth-child(n+2) p{display:none}
+    .langs button{padding:7px 7px;font-size:.72rem}
+    .bento{grid-template-columns:1fr 1fr;gap:10px}
+    .bento .b0,.bento .b1{grid-column:span 2}
+    .bento .card:not(.ph){padding:18px 16px;min-height:170px}
+    .bento .card:not(.ph) > p{display:none}
+    .bento .card:not(.ph) h3{font-size:1.32rem;line-height:1.08}
+    .bento .card:not(.ph) .no{padding-bottom:10px}
+    .bento .card:not(.ph) .row{flex-direction:column;align-items:flex-start;gap:8px;padding-top:12px}
+    .bento .card:not(.ph) .pr{font-size:.78rem;padding:6px 10px}
+    .bento .card:not(.ph) .go{font-size:.8rem}
+    .g-big small{font-size:1.2rem}
+    .pgroup{padding:22px 20px 10px}
+    dialog.drawer{width:100%;border-radius:0;inset:0}
+    .drawer .dh.por{height:300px}
+    .qz{min-height:0}
+    .rev-note{margin:-24px 0 24px}
+  }
+</style>
+
 </head>
 <body>
 <div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Smile Zentrum Zahnklinik</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
-<a class="skip" href="#main">Zum Inhalt springen</a>
+<a class="skip" href="#main" id="skip">Zum Inhalt springen</a>
 <div class="notice" id="notice"></div>
 <header class="top" id="top"><div class="wrap">
-  <a class="brand" href="#" aria-label="Smile Zentrum Zahnklinik – Startseite"><img src="assets/smilezentrum-logo.webp" alt="Smile Zentrum Zahnklinik" width="284" height="126"></a>
+  <a class="brand" href="#" aria-label="Smile Zentrum Zahnklinik"><img src="assets/smilezentrum-logo.webp" alt="Smile Zentrum Zahnklinik" width="284" height="126"></a>
   <nav id="nav" aria-label="Hauptmenü"></nav>
   <div class="top-cta" id="topCta"></div>
+  <div class="langs" id="langs" role="group" aria-label="Sprache"></div>
   <button class="mtoggle" id="mtoggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span></button>
 </div></header>
 
@@ -486,12 +696,14 @@
       <div class="hero-art" id="heroArt"></div>
     </div>
   </div>
-  <div class="marq" aria-label="Unsere Vorteile"><div class="marq-in" id="marq"></div></div>
+  <div class="marq"><div class="marq-in" id="marq"></div></div>
   </section>
 
   <section class="calc pad" id="sparrechner" aria-labelledby="calcT"><div class="wrap" id="calc"></div></section>
 
-  <section class="pad" id="behandlungen"><div class="wrap">
+  <section class="pad" id="implantat-check"><div class="wrap quiz-w" id="quizW"></div></section>
+
+  <section class="pad" id="behandlungen" style="padding-top:0"><div class="wrap">
     <div class="s-head" id="svcHead"></div>
     <div class="bento" id="svc"></div>
   </div></section>
@@ -500,7 +712,11 @@
 
   <section class="journey pad" id="ablauf"><div class="wrap" id="journey"></div></section>
 
+  <section class="guar pad" id="garantie"><div class="wrap" id="guar"></div></section>
+
   <section class="pad" id="anreise"><div class="wrap tr-grid" id="travel"></div></section>
+
+  <section class="pad" id="unterkunft" style="padding-top:0"><div class="wrap" id="stay"></div></section>
 
   <section class="pad" id="team" style="padding-top:0"><div class="wrap" id="teamW"></div></section>
 
@@ -511,101 +727,117 @@
     <div class="gal" id="gal"></div>
   </div></section>
 
+  <section class="pad" id="videos" style="padding-top:0"><div class="wrap" id="vidW"></div></section>
+
   <section class="pad" id="stimmen" style="padding-top:0"><div class="wrap rev-wrap" id="revW"></div></section>
 
-  <section class="pad" id="preise" style="padding-top:0"><div class="wrap pr-grid" id="prices"></div></section>
+  <section class="pad" id="preise" style="padding-top:0"><div class="wrap" id="prices"></div></section>
+
+  <section class="gyor-sec pad" id="gyor"><div class="wrap" id="gyorW"></div></section>
+
+  <section class="pad" id="ratgeber"><div class="wrap" id="blogW"></div></section>
 
   <section class="pad" id="faq" style="padding-top:0"><div class="wrap" id="faqW"></div></section>
 
   <section class="contact pad" id="kontakt"><div class="wrap ct-grid">
     <div class="ct-info" id="conInfo"></div>
-    <form class="f" data-se-form aria-labelledby="formT" novalidate>
-      <h3 id="formT">Ihre Anfrage</h3>
-      <fieldset class="topics">
-        <legend>Worum geht es?</legend>
-        <label><input type="radio" name="topic" value="Kostenloses Angebot" checked><span>Kostenloses Angebot</span></label>
-        <label><input type="radio" name="topic" value="Rückruf"><span>Rückruf</span></label>
-        <label><input type="radio" name="topic" value="Termin für Erstberatung"><span>Erstberatung</span></label>
-        <label><input type="radio" name="topic" value="Allgemeine Frage"><span>Frage</span></label>
-      </fieldset>
-      <div class="two">
-        <label>Name<input name="name" autocomplete="name" required></label>
-        <label>Telefon oder E-Mail<input name="contact" autocomplete="email" required></label>
-      </div>
-      <label>Wann dürfen wir Sie zurückrufen?
-        <select name="when">
-          <option value="">Egal – wann es passt</option>
-          <option>9:00 – 12:00 Uhr</option>
-          <option>12:00 – 14:00 Uhr</option>
-          <option>14:00 – 17:00 Uhr</option>
-          <option>Nach 17:00 Uhr</option>
-        </select>
-      </label>
-      <label>Ihre Nachricht<textarea id="msgVis" rows="5" required placeholder="z. B. Mir fehlen zwei Backenzähne, ich habe einen Kostenplan aus Österreich …"></textarea></label>
-      <input type="hidden" name="message">
-      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="btn btn-t" id="formBtn"></button>
-      <p class="small" id="formPriv"></p>
-    </form>
+    <form class="f" id="form" data-se-form aria-labelledby="formT" novalidate></form>
   </div></section>
 </main>
 
 <footer><div class="wrap" id="foot"></div></footer>
 <dialog id="imp" aria-labelledby="impT"></dialog>
+<dialog class="drawer" id="drawer" aria-labelledby="drT"></dialog>
+<dialog class="vbox" id="vbox" aria-label="Video"></dialog>
 <nav class="mbar" id="mbar" aria-label="Schnellkontakt"></nav>
 
-<script src="content.js?v=mxvr1mkq"></script>
+<script src="content.js?v=mxvs81bd"></script>
+<script src="i18n.js?v=mxvs81bd"></script>
+<script src="details.js?v=mxvs81bd"></script>
+<script src="details-hu.js?v=mxvs81bd"></script>
+<script src="details-en.js?v=mxvs81bd"></script>
 <script>
 (function () {
-  /* űrlap: a téma, a visszahívási idő és a szöveg együtt kerül a "message" mezőbe (a motor ezt küldi) */
+  /* nyelv: ?lang= > elmentett > német */
+  var LANGS = ['de', 'hu', 'en'], q = new URLSearchParams(location.search).get('lang'), st = null;
+  try { st = localStorage.getItem('sz-lang'); } catch (e) { }
+  window._lang = LANGS.indexOf(q) > -1 ? q : (LANGS.indexOf(st) > -1 ? st : 'de');
+
+  /* űrlap: téma + visszahívási idő + szöveg együtt kerül a "message" mezőbe (a motor ezt küldi) */
   document.addEventListener('submit', function (e) {
     var f = e.target; if (!f.matches || !f.matches('form[data-se-form]')) return;
     var v = f.querySelector('#msgVis'), t = f.querySelector('input[name="topic"]:checked'), w = f.querySelector('select[name="when"]');
-    var txt = (v.value || '').trim();
-    f.querySelector('input[name="message"]').value = txt ? '[' + (t ? t.value : 'Anfrage') + (w && w.value ? ' · Rückruf: ' + w.value : '') + '] ' + txt : '';
+    var txt = (v.value || '').trim(), lang = (window._lang || 'de').toUpperCase();
+    f.querySelector('input[name="message"]').value = txt ? '[' + (t ? t.value : '') + (w && w.selectedIndex > 0 ? ' · ' + w.value : '') + ' · ' + lang + '] ' + txt : '';
   }, true);
 })();
 
 window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", accent: "#2A9A9A", demoBadge: true,
   zoom: "#gal img",
-  msgs: {
-    missing: "Bitte geben Sie Ihren Namen, Ihre Telefonnummer oder E-Mail und eine kurze Nachricht an.",
-    sending: "Wird gesendet …",
-    ok: "Vielen Dank! Wir haben Ihre Anfrage erhalten und melden uns in Kürze.",
-    err: "Das Senden hat leider nicht geklappt. Bitte rufen Sie uns gebührenfrei an."
-  },
+  msgs: window.SE_DEFAULTS.ui.msgs,
   themeFields: [
     { key: "accent", label: "Fő szín (gombok, kiemelt szavak)", def: "#12706F" },
     { key: "ink", label: "Sötét szín (szöveg, kalkulátor, kapcsolat)", def: "#0C2B2E" },
     { key: "gold", label: "Arany díszszín", def: "#C9A45E" },
     { key: "bg", label: "Háttérszín", def: "#F5F2EC" }
   ], defaults: window.SE_DEFAULTS,
-  render: function (d, SE) {
+  render: function (d0, SE) {
+    var LG = SE.edit ? 'de' : (window._lang || 'de');
+    /* a fordítás mélyen a német alap fölé kerül (tömböknél elemenként) */
+    var deep = function (a, b) {
+      if (b === undefined || b === null) return a;
+      if (Array.isArray(a) && Array.isArray(b)) return a.map(function (x, i) { return deep(x, b[i]); });
+      if (a && typeof a === 'object' && b && typeof b === 'object' && !Array.isArray(b)) { var o = {}; for (var k in a) o[k] = a[k]; for (var k2 in b) o[k2] = deep(a[k2], b[k2]); return o; }
+      return b;
+    };
+    /* új kulcsok akkor is legyenek meg, ha a mentett tartalom régebbi */
+    var base = deep(window.SE_DEFAULTS, d0);
+    var d = LG === 'de' ? base : deep(base, (window.SZ_I18N || {})[LG]);
+    var DT = (window.SZ_DETAIL || {})[LG] || window.SZ_DETAIL.de, U = d.ui;
+    window._d = d; window._DT = DT;
+    SE.site.msgs = U.msgs;
+
     var T = SE.T, esc = SE.esc, $ = function (q) { return document.querySelector(q); };
     var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     var phone = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
     var mail = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
-    var c = d.contact, h = d.hero, fmt = function (n) { return new Intl.NumberFormat('de-DE').format(Math.round(n)) + ' €'; };
+    var tag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>';
+    var c = d.contact, h = d.hero;
+    var nf = new Intl.NumberFormat(LG === 'en' ? 'en-GB' : LG === 'hu' ? 'hu-HU' : 'de-DE');
+    var fmt = function (n) { var s = nf.format(Math.round(n)); return LG === 'en' ? '€' + s : s + ' €'; };
+
+    /* nyelvi meta */
+    document.documentElement.lang = LG;
     document.title = d.meta.title;
     var md = document.querySelector('meta[name="description"]'); if (md) md.content = d.meta.description;
+    var ol = document.querySelector('meta[property="og:locale"]'); if (ol) ol.content = { de: 'de_AT', hu: 'hu_HU', en: 'en_GB' }[LG];
+    $('#skip').textContent = U.skip;
 
     /* értesítő */
-    var nt = $('#notice');
-    var hid = false; try { hid = sessionStorage.getItem('sz-notice') === d.notice.text; } catch (e) { }
+    var nt = $('#notice'), hid = false; try { hid = sessionStorage.getItem('sz-notice') === '1'; } catch (e) { }
     nt.hidden = !d.notice.on || (hid && !SE.edit);
-    nt.innerHTML = '<div class="wrap"><span class="dot" aria-hidden="true"></span>' + T('p', 'notice.text', d.notice.text) + '<button type="button" aria-label="Hinweis schließen">×</button></div>';
-    nt.querySelector('button').onclick = function () { nt.hidden = true; try { sessionStorage.setItem('sz-notice', d.notice.text); } catch (e) { } };
+    nt.innerHTML = '<div class="wrap"><span class="dot" aria-hidden="true"></span>' + T('p', 'notice.text', d.notice.text) + '<button type="button" aria-label="' + esc(U.noticeClose) + '">×</button></div>';
+    nt.querySelector('button').onclick = function () { nt.hidden = true; try { sessionStorage.setItem('sz-notice', '1'); } catch (e) { } };
 
-    /* fejléc */
+    /* fejléc + nyelvváltó */
     $('#nav').innerHTML = d.menu.map(function (m, i) { return '<a href="' + esc(m.href) + '"' + SE.LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
-    var at = c.free[0];
-    $('#topCta').innerHTML = '<a class="hot" href="tel:' + esc(at.tel) + '"><small>Gratis aus ' + esc(at.land) + '</small><b>' + esc(at.nr) + '</b></a>' +
-      '<a class="btn btn-p" href="#kontakt">Termin anfragen</a>';
+    var at = c.free[0], hot = LG === 'hu' ? { tel: SE.tel(c.phone).slice(4), nr: c.phone } : at;
+    $('#topCta').innerHTML = '<a class="hot" href="tel:' + esc(hot.tel) + '"><small>' + esc(U.hotSmall) + '</small><b>' + esc(hot.nr) + '</b></a><a class="btn btn-p" href="#kontakt">' + esc(U.topCta) + '</a>';
+    var lb = $('#langs'); lb.setAttribute('aria-label', U.lang);
+    lb.innerHTML = [['de', 'DE', 'Deutsch'], ['hu', 'HU', 'Magyar'], ['en', 'EN', 'English']].map(function (x) { return '<button type="button" lang="' + x[0] + '" data-lang="' + x[0] + '" aria-pressed="' + (x[0] === LG) + '" title="' + x[2] + '">' + x[1] + '</button>'; }).join('');
     var top = $('#top'), tg = $('#mtoggle');
+    tg.setAttribute('aria-label', top.classList.contains('open') ? U.menuClose : U.menuOpen);
     if (!tg._b) { tg._b = 1;
-      tg.onclick = function () { var o = top.classList.toggle('open'); tg.setAttribute('aria-expanded', o); tg.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen'); };
+      tg.onclick = function () { var o = top.classList.toggle('open'); tg.setAttribute('aria-expanded', o); tg.setAttribute('aria-label', o ? window._d.ui.menuClose : window._d.ui.menuOpen); };
       top.addEventListener('click', function (e) { if (e.target.closest('#nav a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
       var onS = function () { top.classList.toggle('sc', window.scrollY > 10); }; window.addEventListener('scroll', onS, { passive: true }); onS();
+      lb.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-lang]'); if (!b || SE.edit) return;
+        window._lang = b.dataset.lang; try { localStorage.setItem('sz-lang', window._lang); } catch (er) { }
+        var u = new URL(location.href); if (window._lang === 'de') u.searchParams.delete('lang'); else u.searchParams.set('lang', window._lang);
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+        SE.render(SE.data);
+      });
     }
 
     /* hero */
@@ -616,50 +848,79 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     $('#heroArt').innerHTML = '<figure class="arch">' + SE.IMG('hero.img', h.img, h.alt, 'fetchpriority="high" width="720" height="1080"') + '</figure>' +
       '<figure class="haus">' + SE.IMG('hero.img2', h.img2, h.alt2, 'width="1800" height="1200"') + '</figure>' +
       '<div class="route-card">' + T('small', 'hero.route', h.route) + '<div class="rline" aria-hidden="true"><span class="pin"></span><i></i><span class="pin e"></span></div>' + T('b', 'hero.routeTime', h.routeTime) + '</div>' +
-      '<div class="g-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>5 Jahre Garantie</div>';
+      '<div class="g-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>' + esc(U.guarantee) + '</div>';
     var mq = d.usp.map(function (u, i) { return '<span' + SE.LI('usp', i) + ' data-p="usp.' + i + '">' + esc(u) + '</span>'; }).join('');
     $('#marq').innerHTML = mq + mq.replace(/ data-p="[^"]*"| data-li="[^"]*" data-i="[^"]*"/g, '').replace(/<span/g, '<span aria-hidden="true"');
+    $('#marq').parentNode.setAttribute('aria-label', d.usp.join(', '));
 
     /* sparrechner */
     var k = d.calc;
     if (!window._cq || window._cq.length !== k.items.length) window._cq = k.items.map(function (x) { return +x.qty || 0; });
     window._cc = window._cc || 'at';
-    var lands = { at: 'Österreich', de: 'Deutschland', ch: 'Schweiz' };
+    var lands = U.lands;
     $('#calc').innerHTML = '<div class="s-head" style="margin-bottom:0"><div><p class="kick" data-p="calc.kicker">' + esc(k.kicker) + '</p>' + T('h2', 'calc.title', k.title, '', 1, 'id="calcT"') + '</div>' + T('p', 'calc.text', k.text, 'lead', 0, 'data-ml') + '</div>' +
       '<div class="calc-grid"><div>' +
-      '<div class="seg" role="group" aria-label="Vergleichsland">' + Object.keys(lands).map(function (l) { return '<button type="button" data-land="' + l + '" aria-pressed="' + (window._cc === l) + '">' + lands[l] + '</button>'; }).join('') + '</div>' +
+      '<div class="seg" role="group" aria-label="' + esc(U.landGroup) + '">' + ['at', 'de', 'ch'].map(function (l) { return '<button type="button" data-land="' + l + '" aria-pressed="' + (window._cc === l) + '">' + esc(lands[l]) + '</button>'; }).join('') + '</div>' +
       '<div class="c-rows">' + k.items.map(function (x, i) { var p = 'calc.items.' + i;
-        return '<div class="c-row"' + SE.LI('calc.items', i) + '><div class="nm">' + T('span', p + '.name', x.name) + '<small>bei uns ' + fmt(x.hu) + ' · ' + '<span class="hm" data-i="' + i + '"></span></small></div>' +
-          '<div class="step"><button type="button" data-d="-1" data-k="' + i + '" aria-label="' + esc(x.name) + ' weniger">−</button><output data-o="' + i + '" aria-live="polite">' + window._cq[i] + '</output><button type="button" data-d="1" data-k="' + i + '" aria-label="' + esc(x.name) + ' mehr">+</button></div></div>'; }).join('') +
+        return '<div class="c-row"' + SE.LI('calc.items', i) + '><div class="nm">' + T('span', p + '.name', x.name) + '<small>' + esc(U.atUs) + ' ' + fmt(x.hu) + ' · <span class="hm" data-i="' + i + '"></span></small></div>' +
+          '<div class="step"><button type="button" data-d="-1" data-k="' + i + '" aria-label="' + esc(x.name) + ' – ' + esc(U.less) + '">−</button><output data-o="' + i + '" aria-live="polite">' + window._cq[i] + '</output><button type="button" data-d="1" data-k="' + i + '" aria-label="' + esc(x.name) + ' – ' + esc(U.plus) + '">+</button></div></div>'; }).join('') +
       '</div></div>' +
-      '<div class="res" aria-live="polite"><div class="lbl">Ihre Ersparnis ca.</div><div class="big" id="cBig">0 €</div><div class="pct" id="cPct"></div>' +
+      '<div class="res" aria-live="polite"><div class="lbl">' + esc(U.saveLbl) + '</div><div class="big" id="cBig">0</div><div class="pct" id="cPct"></div>' +
       '<div class="bars"><div><div class="bar-l"><span id="cHomeL"></span><b id="cHome"></b></div><div class="bar"><i id="cHomeB"></i></div></div>' +
-      '<div><div class="bar-l"><span>Smile Zentrum Győr</span><b id="cUs"></b></div><div class="bar us"><i id="cUsB"></i></div></div></div>' +
+      '<div><div class="bar-l"><span>' + esc(U.us) + '</span><b id="cUs"></b></div><div class="bar us"><i id="cUsB"></i></div></div></div>' +
       '<a class="btn" href="#kontakt" id="cGo">' + T('span', 'calc.btn', k.btn) + arrow + '</a>' + T('p', 'calc.note', k.note, 'note', 0, 'data-ml') + '</div></div>';
-    var shown = 0, raf;
+    var shown = window._cShown || 0, raf;
     function calcUpd() {
-      var L = window._cc, home = 0, us = 0;
-      k.items.forEach(function (x, i) { home += (+x[L] || 0) * window._cq[i]; us += (+x.hu || 0) * window._cq[i]; });
-      document.querySelectorAll('#calc .hm').forEach(function (el) { var x = k.items[+el.dataset.i]; el.textContent = lands[L] + ' ' + fmt(x[L]); });
-      $('#cHomeL').textContent = 'Durchschnitt ' + lands[L]; $('#cHome').textContent = fmt(home); $('#cUs').textContent = fmt(us);
+      var C2 = window._cc, home = 0, us = 0;
+      k.items.forEach(function (x, i) { home += (+x[C2] || 0) * window._cq[i]; us += (+x.hu || 0) * window._cq[i]; });
+      document.querySelectorAll('#calc .hm').forEach(function (el) { var x = k.items[+el.dataset.i]; el.textContent = lands[C2] + ' ' + fmt(x[C2]); });
+      $('#cHomeL').textContent = U.avg + ' ' + lands[C2]; $('#cHome').textContent = fmt(home); $('#cUs').textContent = fmt(us);
       $('#cHomeB').style.width = home ? '100%' : '0'; $('#cUsB').style.width = home ? (us / home * 100) + '%' : '0';
-      var save = home - us, target = save; $('#cPct').textContent = home ? 'Das sind rund ' + Math.round(save / home * 100) + ' % weniger als ' + { at: 'in Österreich', de: 'in Deutschland', ch: 'in der Schweiz' }[L] + '.' : 'Wählen Sie mindestens eine Behandlung.';
+      var save = home - us; $('#cPct').textContent = home ? U.pct.replace('{p}', Math.round(save / home * 100)).replace('{land}', U.landIn[C2]) : U.choose;
+      clearTimeout(window._cT); window._cT = setTimeout(function () { var el = $('#cBig'); if (el) el.textContent = fmt(save); window._cShown = shown = save; }, 760);
       cancelAnimationFrame(raf); var from = shown, t0 = performance.now();
-      (function step(t) { var p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3); shown = from + (target - from) * e; $('#cBig').textContent = fmt(shown); if (p < 1) raf = requestAnimationFrame(step); })(t0);
+      (function step(t) { var p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3); shown = window._cShown = from + (save - from) * e; var el = $('#cBig'); if (el) el.textContent = fmt(shown); if (p < 1) raf = requestAnimationFrame(step); })(t0);
     }
-    calcUpd();
+    window._calcUpd = calcUpd; calcUpd();
     var cEl = $('#calc');
     if (!cEl._b) { cEl._b = 1;
       cEl.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-k]');
-        if (b) { var i = +b.dataset.k; window._cq[i] = Math.max(0, Math.min(28, window._cq[i] + (+b.dataset.d))); cEl.querySelector('output[data-o="' + i + '"]').textContent = window._cq[i]; calcUpd(); return; }
+        if (b) { var i = +b.dataset.k; window._cq[i] = Math.max(0, Math.min(28, window._cq[i] + (+b.dataset.d))); cEl.querySelector('output[data-o="' + i + '"]').textContent = window._cq[i]; window._calcUpd(); return; }
         var l = e.target.closest('button[data-land]');
-        if (l) { window._cc = l.dataset.land; cEl.querySelectorAll('button[data-land]').forEach(function (x) { x.setAttribute('aria-pressed', x === l); }); calcUpd(); return; }
+        if (l) { window._cc = l.dataset.land; cEl.querySelectorAll('button[data-land]').forEach(function (x) { x.setAttribute('aria-pressed', x === l); }); window._calcUpd(); return; }
         if (e.target.closest('#cGo') && !SE.edit) {
-          var list = SE.data.calc.items.map(function (x, i) { return window._cq[i] ? window._cq[i] + '× ' + x.name : ''; }).filter(Boolean);
-          var v = document.querySelector('#msgVis'); if (list.length && v && !v.value.trim()) v.value = 'Ich interessiere mich für: ' + list.join(', ') + '. Bitte senden Sie mir ein genaues Angebot.';
-          var r = document.querySelector('input[name="topic"][value="Kostenloses Angebot"]'); if (r) r.checked = true;
+          var dd = window._d, list = dd.calc.items.map(function (x, i) { return window._cq[i] ? window._cq[i] + '× ' + x.name : ''; }).filter(Boolean);
+          if (list.length) window._fill(dd.ui.calcMsg.replace('{list}', list.join(', ')), 0);
         }
+      });
+    }
+
+    /* implantat-check */
+    var qz = d.quiz; window._qz = window._qz || { i: 0, a: [] };
+    $('#quizW').innerHTML = '<div><p class="kick" data-p="quiz.kicker">' + esc(qz.kicker) + '</p>' + T('h2', 'quiz.title', qz.title, '', 1) + T('p', 'quiz.text', qz.text, 'lead', 0, 'data-ml style="margin-top:22px"') + '</div><div class="qz" id="qz" aria-live="polite"></div>';
+    function quizDraw() {
+      var Q = window._qz, dd = window._d, z = dd.quiz, u = dd.ui.quiz, n = z.items.length, el = $('#qz'); if (!el) return;
+      if (Q.i >= n) {
+        el.innerHTML = '<div class="prog"><i style="width:100%"></i></div><div class="done"><h3>✓</h3><p>' + esc(z.done) + '</p><ul class="sum">' + z.items.map(function (x, i) { return '<li>' + esc(x.q) + ' <b>' + esc(x.a[Q.a[i]] || '–') + '</b></li>'; }).join('') + '</ul>' +
+          '<a class="btn btn-t" href="#kontakt" data-qsend>' + esc(u.send) + arrow + '</a></div><div class="nav"><button type="button" data-qback>← ' + esc(u.back) + '</button><button type="button" data-qreset>' + esc(u.restart) + '</button></div>';
+        return;
+      }
+      var it = z.items[Q.i];
+      el.innerHTML = '<div class="prog"><i style="width:' + (Q.i / n * 100) + '%"></i></div><p class="st">' + esc(u.step.replace('{n}', Q.i + 1).replace('{t}', n)) + '</p><h3>' + esc(it.q) + '</h3>' +
+        '<div class="opts">' + it.a.map(function (a, j) { return '<button type="button" data-qa="' + j + '" aria-pressed="' + (Q.a[Q.i] === j) + '"><b>' + 'ABCD'[j] + '</b>' + esc(a) + '</button>'; }).join('') + '</div>' +
+        '<div class="nav"><button type="button" data-qback' + (Q.i ? '' : ' disabled') + '>← ' + esc(u.back) + '</button><button type="button" data-qnext' + (Q.a[Q.i] != null ? '' : ' disabled') + '>' + esc(u.next) + ' →</button></div>';
+    }
+    window._quizDraw = quizDraw; quizDraw();
+    var qw = $('#quizW');
+    if (!qw._b) { qw._b = 1;
+      qw.addEventListener('click', function (e) {
+        var Q = window._qz, b;
+        if ((b = e.target.closest('[data-qa]'))) { Q.a[Q.i] = +b.dataset.qa; Q.i++; window._quizDraw(); return; }
+        if (e.target.closest('[data-qnext]')) { Q.i++; window._quizDraw(); return; }
+        if (e.target.closest('[data-qback]')) { Q.i = Math.max(0, Q.i - 1); window._quizDraw(); return; }
+        if (e.target.closest('[data-qreset]')) { window._qz = { i: 0, a: [] }; window._quizDraw(); return; }
+        if (e.target.closest('[data-qsend]')) { var dd = window._d; window._fill(dd.ui.quiz.msgIntro + ' ' + dd.quiz.items.map(function (x, i) { return x.q + ' ' + (x.a[Q.a[i]] || '–'); }).join(' | '), 0); }
       });
     }
 
@@ -667,35 +928,45 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     var s = d.services;
     $('#svcHead').innerHTML = '<div><p class="kick" data-p="services.kicker">' + esc(s.kicker) + '</p>' + T('h2', 'services.title', s.title, '', 1) + '</div>' + T('p', 'services.text', s.text, '', 0, 'data-ml');
     $('#svc').innerHTML = s.items.map(function (x, i) { var p = 'services.items.' + i, no = '<span class="no">' + (i < 9 ? '0' : '') + (i + 1) + '</span>';
-      var body = T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + T('span', p + '.price', x.price, 'pr');
-      if (x.img) return '<article class="card ph rv b' + i + '"' + SE.LI('services.items', i) + '>' + SE.IMG(p + '.img', x.img, x.alt) + no + '<div class="in">' + body + '</div></article>';
-      return '<article class="card rv"' + SE.LI('services.items', i) + '>' + no + body + '</article>'; }).join('');
+      var body = T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + '<div class="row">' + T('span', p + '.price', x.price, 'pr') + '<span class="go">' + esc(U.more) + arrow + '</span></div>';
+      var open = ' data-open="t:' + esc(x.key) + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + esc(x.title + ' – ' + U.more) + '"';
+      if (x.img) return '<article class="card ph rv b' + i + '"' + open + SE.LI('services.items', i) + '>' + SE.IMG(p + '.img', x.img, x.alt) + no + '<div class="in">' + body + '</div></article>';
+      return '<article class="card rv"' + open + SE.LI('services.items', i) + '>' + no + body + '</article>'; }).join('');
 
     /* labor */
-    var lb = d.lab;
-    $('#lab').innerHTML = '<div class="lab-art rv"><figure class="a">' + SE.IMG('lab.img', lb.img, lb.alt) + '</figure><figure class="b">' + SE.IMG('lab.img2', lb.img2, lb.alt2) + '</figure></div>' +
-      '<div><p class="kick" data-p="lab.kicker">' + esc(lb.kicker) + '</p>' + T('h2', 'lab.title', lb.title, '', 1) + T('p', 'lab.text', lb.text, 'lead', 0, 'data-ml style="margin-top:24px"') +
-      '<ul class="checks">' + lb.points.map(function (x, i) { return '<li' + SE.LI('lab.points', i) + ' data-p="lab.points.' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    var lab = d.lab;
+    $('#lab').innerHTML = '<div class="lab-art rv"><figure class="a">' + SE.IMG('lab.img', lab.img, lab.alt) + '</figure><figure class="b">' + SE.IMG('lab.img2', lab.img2, lab.alt2) + '</figure></div>' +
+      '<div><p class="kick" data-p="lab.kicker">' + esc(lab.kicker) + '</p>' + T('h2', 'lab.title', lab.title, '', 1) + T('p', 'lab.text', lab.text, 'lead', 0, 'data-ml style="margin-top:24px"') +
+      '<ul class="checks">' + lab.points.map(function (x, i) { return '<li' + SE.LI('lab.points', i) + ' data-p="lab.points.' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul></div>';
 
-    /* ablauf */
+    /* ablauf + unterlagen */
     var j = d.journey;
     $('#journey').innerHTML = '<div class="s-head"><div><p class="kick" data-p="journey.kicker">' + esc(j.kicker) + '</p>' + T('h2', 'journey.title', j.title, '', 1) + '</div></div>' +
-      '<ol class="steps">' + j.steps.map(function (x, i) { var p = 'journey.steps.' + i; return '<li class="rv"' + SE.LI('journey.steps', i) + '>' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + '</li>'; }).join('') + '</ol>';
+      '<ol class="steps">' + j.steps.map(function (x, i) { var p = 'journey.steps.' + i; return '<li class="rv"' + SE.LI('journey.steps', i) + '>' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + '</li>'; }).join('') + '</ol>' +
+      '<div class="docs-box rv"><div>' + T('h3', 'journey.docsTitle', j.docsTitle) + '<ul>' + j.docs.map(function (x, i) { return '<li' + SE.LI('journey.docs', i) + ' data-p="journey.docs.' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="pdf"><a class="btn btn-p" href="' + esc(j.pdfUrl) + '" target="_blank" rel="noopener">' + T('span', 'journey.pdf', j.pdf) + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a>' + T('small', 'journey.pdfNote', j.pdfNote) + '</div></div>';
+
+    /* garantie */
+    var g = d.guarantee;
+    $('#guar').innerHTML = '<div class="g-grid"><div class="g-big rv" aria-hidden="true">5<small>' + esc(U.guarantee.replace(/^5[\s-]*/, '')) + '</small></div>' +
+      '<div><p class="kick" data-p="guarantee.kicker">' + esc(g.kicker) + '</p>' + T('h2', 'guarantee.title', g.title, '', 1) + T('p', 'guarantee.text', g.text, 'lead', 0, 'data-ml style="margin-top:22px"') + '</div>' +
+      '<div class="g-list">' + T('h3', 'guarantee.condTitle', g.condTitle) + '<ul>' + g.cond.map(function (x, i) { return '<li' + SE.LI('guarantee.cond', i) + ' data-p="guarantee.cond.' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      T('h3', 'guarantee.ctrlTitle', g.ctrlTitle) + '<ul>' + g.ctrl.map(function (x, i) { return '<li' + SE.LI('guarantee.ctrl', i) + ' data-p="guarantee.ctrl.' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul></div></div>';
 
     /* anreise */
     var tr = d.travel; window._tt = Math.min(window._tt || 0, tr.tabs.length - 1);
     $('#travel').innerHTML = '<div><p class="kick" data-p="travel.kicker">' + esc(tr.kicker) + '</p>' + T('h2', 'travel.title', tr.title, '', 1) +
-      '<div class="tabs" role="tablist" aria-label="Anreiseart">' + tr.tabs.map(function (x, i) { return '<button type="button" role="tab" id="tt' + i + '" aria-controls="tp' + i + '" aria-selected="' + (i === window._tt) + '" tabindex="' + (i === window._tt ? 0 : -1) + '" data-t="' + i + '"' + SE.LI('travel.tabs', i) + ' data-p="travel.tabs.' + i + '.label">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
+      '<div class="tabs" role="tablist">' + tr.tabs.map(function (x, i) { return '<button type="button" role="tab" id="tt' + i + '" aria-controls="tp' + i + '" aria-selected="' + (i === window._tt) + '" tabindex="' + (i === window._tt ? 0 : -1) + '" data-t="' + i + '"' + SE.LI('travel.tabs', i) + ' data-p="travel.tabs.' + i + '.label">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
       tr.tabs.map(function (x, i) { var p = 'travel.tabs.' + i; return '<div class="tpanel" role="tabpanel" id="tp' + i + '" aria-labelledby="tt' + i + '"' + (i === window._tt ? '' : ' hidden') + '>' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + T('p', p + '.tip', x.tip, 'tip') + '</div>'; }).join('') + '</div>' +
       '<div class="map-art rv" aria-hidden="true"><svg viewBox="0 0 520 300">' +
         '<path d="M300 0 C 300 80, 320 120, 300 300" stroke="rgba(245,242,236,.25)" stroke-width="1.5" stroke-dasharray="4 7" fill="none"/>' +
-        '<text x="308" y="22">Grenze AT | HU</text>' +
+        '<text x="308" y="22">' + esc(U.mapBorder) + '</text>' +
         '<path class="rt" d="M40 70 C 140 60, 220 110, 300 130 S 420 200, 470 240"/>' +
-        '<circle cx="40" cy="70" r="7" fill="#F5F2EC"/><text class="big" x="30" y="50">Wien</text>' +
-        '<circle cx="300" cy="130" r="5" fill="#F5F2EC"/><text x="182" y="160">Nickelsdorf</text>' +
+        '<circle cx="40" cy="70" r="7" fill="#F5F2EC"/><text class="big" x="30" y="50">' + (LG === 'hu' ? 'Bécs' : LG === 'en' ? 'Vienna' : 'Wien') + '</text>' +
+        '<circle cx="300" cy="130" r="5" fill="#F5F2EC"/><text x="182" y="160">' + (LG === 'hu' ? 'Hegyeshalom' : 'Nickelsdorf') + '</text>' +
         '<circle cx="470" cy="240" r="16" fill="rgba(201,164,94,.25)"/><circle cx="470" cy="240" r="8" fill="#C9A45E"/><text class="big" x="420" y="282">Győr</text>' +
-        '<circle cx="150" cy="250" r="5" fill="rgba(245,242,236,.6)"/><text x="100" y="278">Bratislava</text>' +
-      '</svg><div class="cap"><span>Grenze → Smile Zentrum<br>über die Autobahn M1</span><b>≈ 30 Min.</b></div></div>';
+        '<circle cx="150" cy="250" r="5" fill="rgba(245,242,236,.6)"/><text x="100" y="278">' + (LG === 'hu' ? 'Pozsony' : 'Bratislava') + '</text>' +
+      '</svg><div class="cap"><span>' + U.mapCap + '</span><b>' + esc(U.mapTime) + '</b></div></div>';
     var tEl = $('#travel');
     if (!tEl._b) { tEl._b = 1;
       var sel = function (i, focus) { window._tt = i; tEl.querySelectorAll('[role="tab"]').forEach(function (b, n) { b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1; if (n === i && focus) b.focus(); }); tEl.querySelectorAll('[role="tabpanel"]').forEach(function (p, n) { p.hidden = n !== i; }); };
@@ -704,12 +975,19 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
         if (e.key === 'ArrowRight') { e.preventDefault(); sel((i + 1) % n, 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); sel((i - 1 + n) % n, 1); } });
     }
 
+    /* unterkunft */
+    var sy = d.stay;
+    $('#stay').innerHTML = '<div class="s-head"><div><p class="kick" data-p="stay.kicker">' + esc(sy.kicker) + '</p>' + T('h2', 'stay.title', sy.title, '', 1) + '</div>' + T('p', 'stay.text', sy.text, '', 0, 'data-ml') + '</div>' +
+      '<div class="stays">' + sy.items.map(function (x, i) { var p = 'stay.items.' + i;
+        return '<article class="stay rv"' + SE.LI('stay.items', i) + '><figure>' + SE.IMG(p + '.img', x.img, x.alt) + '</figure><div class="in">' + T('h3', p + '.name', x.name) + '<p class="meta">' + T('span', p + '.addr', x.addr) + ' · ' + T('span', p + '.dist', x.dist) + '</p>' + T('p', p + '.text', x.text, '', 0, 'data-ml') +
+          '<div class="pp"><div><small>' + esc(U.single) + '</small>' + T('b', p + '.single', x.single) + '</div><div><small>' + esc(U.double) + '</small>' + T('b', p + '.double', x.double) + '</div></div><p class="stay-note">' + esc(U.perNight) + '</p></div></article>'; }).join('') + '</div>';
+
     /* team */
     var tm = d.team; window._tf = window._tf || 'alle';
     $('#teamW').innerHTML = '<div class="s-head"><div><p class="kick" data-p="team.kicker">' + esc(tm.kicker) + '</p>' + T('h2', 'team.title', tm.title, '', 1) + '</div>' + T('p', 'team.text', tm.text, '', 0, 'data-ml') + '</div>' +
-      '<div class="chips" role="group" aria-label="Fachgebiet filtern">' + tm.filters.map(function (x, i) { return '<button type="button" data-f="' + esc(x.key) + '" aria-pressed="' + (x.key === window._tf) + '"' + SE.LI('team.filters', i) + ' data-p="team.filters.' + i + '.label">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
+      '<div class="chips" role="group" aria-label="' + esc(U.filterGroup) + '">' + tm.filters.map(function (x, i) { return '<button type="button" data-f="' + esc(x.key) + '" aria-pressed="' + (x.key === window._tf) + '"' + SE.LI('team.filters', i) + ' data-p="team.filters.' + i + '.label">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
       '<div class="docs">' + tm.items.map(function (x, i) { var p = 'team.items.' + i, on = window._tf === 'alle' || (' ' + x.tags + ' ').indexOf(' ' + window._tf + ' ') > -1;
-        return '<article class="doc' + (on ? '' : ' off') + '" data-tags="' + esc(x.tags) + '"' + SE.LI('team.items', i) + '><div class="pic">' + SE.IMG(p + '.img', x.img, 'Porträt ' + x.name, 'loading="lazy" width="512" height="512"') + '</div>' + T('h3', p + '.name', x.name) + T('p', p + '.role', x.role) + '</article>'; }).join('') + '</div>';
+        return '<article class="doc' + (on ? '' : ' off') + '" data-tags="' + esc(x.tags) + '" data-open="d:' + esc(x.key) + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + esc(x.name + ' – ' + U.more) + '"' + SE.LI('team.items', i) + '><div class="pic">' + SE.IMG(p + '.img', x.img, U.portrait + ' ' + x.name, 'loading="lazy" width="512" height="512"') + '</div>' + T('h3', p + '.name', x.name) + T('p', p + '.role', x.role) + '</article>'; }).join('') + '</div>';
     var tw = $('#teamW');
     if (!tw._b) { tw._b = 1;
       tw.addEventListener('click', function (e) { var b = e.target.closest('button[data-f]'); if (!b || SE.edit) return; window._tf = b.dataset.f;
@@ -718,62 +996,136 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     }
 
     /* geschichte */
-    var st = d.story;
-    $('#story').innerHTML = '<div class="st-img rv">' + SE.IMG('story.img', st.img, st.alt) + '</div><div><p class="kick" data-p="story.kicker">' + esc(st.kicker) + '</p>' + T('h2', 'story.title', st.title, '', 1) +
-      '<ol class="tl">' + st.items.map(function (x, i) { var p = 'story.items.' + i; return '<li class="rv"' + SE.LI('story.items', i) + '>' + T('b', p + '.year', x.year) + T('span', p + '.text', x.text) + '</li>'; }).join('') + '</ol></div>';
+    var stp = d.story;
+    $('#story').innerHTML = '<div class="st-img rv">' + SE.IMG('story.img', stp.img, stp.alt) + '</div><div><p class="kick" data-p="story.kicker">' + esc(stp.kicker) + '</p>' + T('h2', 'story.title', stp.title, '', 1) +
+      '<ol class="tl">' + stp.items.map(function (x, i) { var p = 'story.items.' + i; return '<li class="rv"' + SE.LI('story.items', i) + '>' + T('b', p + '.year', x.year) + T('span', p + '.text', x.text) + '</li>'; }).join('') + '</ol></div>';
 
     /* galerie */
-    var g = d.gallery;
-    $('#galHead').innerHTML = '<div><p class="kick" data-p="gallery.kicker">' + esc(g.kicker) + '</p>' + T('h2', 'gallery.title', g.title, '', 1) + '</div>';
-    $('#gal').innerHTML = g.items.map(function (x, i) { return '<figure class="rv"' + SE.LI('gallery.items', i) + '>' + SE.IMG('gallery.items.' + i + '.img', x.img, x.alt) + '</figure>'; }).join('');
+    var ga = d.gallery;
+    $('#galHead').innerHTML = '<div><p class="kick" data-p="gallery.kicker">' + esc(ga.kicker) + '</p>' + T('h2', 'gallery.title', ga.title, '', 1) + '</div>';
+    $('#gal').innerHTML = ga.items.map(function (x, i) { return '<figure class="rv"' + SE.LI('gallery.items', i) + '>' + SE.IMG('gallery.items.' + i + '.img', x.img, x.alt) + '</figure>'; }).join('');
+
+    /* videos */
+    var vd = d.videos, play = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+    $('#vidW').innerHTML = '<div class="s-head"><div><p class="kick" data-p="videos.kicker">' + esc(vd.kicker) + '</p>' + T('h2', 'videos.title', vd.title, '', 1) + '</div></div>' +
+      '<div class="vids">' + vd.items.map(function (x, i) { return '<button type="button" class="vid vids-b rv" data-vid="' + esc(x.id) + '" aria-label="' + esc(U.watch + ': ' + x.title) + '"' + SE.LI('videos.items', i) + '><span class="th"><img src="https://i.ytimg.com/vi/' + esc(x.id) + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pl">' + play + '</span></span>' + T('span', 'videos.items.' + i + '.title', x.title, 'vt') + '</button>'; }).join('') + '</div>' +
+      '<a class="vids-more" href="https://www.youtube.com/@smilezentrumzahnkliniktv9635" target="_blank" rel="noopener">' + esc(vd.more) + arrow + '</a>';
 
     /* stimmen */
     var r = d.reviews;
     $('#revW').innerHTML = '<div class="s-head"><div><p class="kick" data-p="reviews.kicker">' + esc(r.kicker) + '</p>' + T('h2', 'reviews.title', r.title, '', 1) + '</div>' +
-      '<div class="rv-nav" style="justify-self:end"><button type="button" data-s="-1" aria-label="Vorherige Bewertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-s="1" aria-label="Nächste Bewertung">' + arrow + '</button></div></div>' +
-      '<div class="revs" id="revs" tabindex="0" aria-label="Patientenstimmen">' + r.items.map(function (x, i) { var p = 'reviews.items.' + i;
-        return '<blockquote class="rev"' + SE.LI('reviews.items', i) + ' style="margin:0">' + T('p', p + '.text', x.text, '', 0, 'data-ml') + '<div class="who">' + T('b', p + '.name', x.name) + T('span', p + '.doc', x.doc) + '</div></blockquote>'; }).join('') + '</div>';
+      '<div class="rv-nav" style="justify-self:end"><button type="button" data-s="-1" aria-label="' + esc(U.prevRev) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-s="1" aria-label="' + esc(U.nextRev) + '">' + arrow + '</button></div></div>' +
+      (U.revOrig ? '<p class="rev-note">' + esc(U.revOrig) + '</p>' : '') +
+      '<div class="revs" id="revs" tabindex="0" aria-label="' + esc(r.kicker) + '">' + r.items.map(function (x, i) { var p = 'reviews.items.' + i;
+        return '<blockquote class="rev"' + SE.LI('reviews.items', i) + ' style="margin:0"' + (LG === 'de' ? '' : ' lang="de"') + '>' + T('p', p + '.text', x.text, '', 0, 'data-ml') + '<div class="who">' + T('b', p + '.name', x.name) + T('span', p + '.doc', x.doc, '', 0, 'lang="' + LG + '"') + '</div></blockquote>'; }).join('') + '</div>';
     var rw = $('#revW');
     if (!rw._b) { rw._b = 1; rw.addEventListener('click', function (e) { var b = e.target.closest('button[data-s]'); if (!b) return; var rs = $('#revs'), c0 = rs.querySelector('.rev'); rs.scrollBy({ left: (+b.dataset.s) * (c0 ? c0.offsetWidth + 16 : 300), behavior: 'smooth' }); }); }
 
     /* preise */
     var pr = d.prices;
-    $('#prices').innerHTML = '<div><p class="kick" data-p="prices.kicker">' + esc(pr.kicker) + '</p>' + T('h2', 'prices.title', pr.title, '', 1) + T('p', 'prices.text', pr.text, 'lead', 0, 'data-ml style="margin-top:22px"') +
-      T('p', 'prices.note', pr.note, 'pr-note', 0, 'data-ml') + '<a class="btn btn-p" href="#kontakt" style="margin-top:22px">Vergleichsangebot anfordern' + arrow + '</a></div>' +
-      '<ul class="plist">' + pr.items.map(function (x, i) { var p = 'prices.items.' + i; return '<li' + SE.LI('prices.items', i) + '>' + T('span', p + '.name', x.name, 'n') + '<span class="d" aria-hidden="true"></span>' + T('span', p + '.price', x.price, 'p') + '</li>'; }).join('') + '</ul>';
+    $('#prices').innerHTML = '<div class="pr-top"><div><p class="kick" data-p="prices.kicker">' + esc(pr.kicker) + '</p>' + T('h2', 'prices.title', pr.title, '', 1) + T('p', 'prices.text', pr.text, 'lead', 0, 'data-ml style="margin-top:22px"') + '</div>' +
+      '<div>' + T('p', 'prices.note', pr.note, 'pr-note', 0, 'data-ml style="margin-top:0"') + '<a class="btn btn-p" href="#kontakt" style="margin-top:16px">' + esc(U.compare) + arrow + '</a></div></div>' +
+      '<div class="pgroups">' + pr.groups.map(function (gr, gi) { var gp = 'prices.groups.' + gi;
+        return '<div class="pgroup rv"' + SE.LI('prices.groups', gi) + '>' + T('h3', gp + '.title', gr.title) + '<ul class="plist">' + gr.items.map(function (x, i) { var p = gp + '.items.' + i; return '<li' + SE.LI(gp + '.items', i) + '>' + T('span', p + '.name', x.name, 'n') + '<span class="d" aria-hidden="true"></span>' + T('span', p + '.price', x.price, 'p') + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
 
-    /* faq + FAQPage strukturált adat */
+    /* győr + ratgeber */
+    var artCard = function (sec, x, i, cls) { var p = sec + '.items.' + i;
+      return '<article class="art rv' + (cls || '') + '" data-open="a:' + esc(x.key) + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + esc(x.title + ' – ' + U.read) + '"' + SE.LI(sec + '.items', i) + '><figure>' + SE.IMG(p + '.img', x.img, x.alt) + '</figure><div class="in">' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text) + '<span class="go">' + esc(U.read) + ' →</span></div></article>'; };
+    var gy = d.gyor;
+    $('#gyorW').innerHTML = '<div class="s-head"><div><p class="kick" data-p="gyor.kicker">' + esc(gy.kicker) + '</p>' + T('h2', 'gyor.title', gy.title, '', 1) + '</div>' + T('p', 'gyor.text', gy.text, '', 0, 'data-ml') + '</div>' +
+      '<div class="arts">' + gy.items.map(function (x, i) { return artCard('gyor', x, i); }).join('') + '</div>';
+    var bl = d.blog;
+    $('#blogW').innerHTML = '<div class="s-head"><div><p class="kick" data-p="blog.kicker">' + esc(bl.kicker) + '</p>' + T('h2', 'blog.title', bl.title, '', 1) + '</div></div>' +
+      '<div class="blog-grid">' + bl.items.map(function (x, i) { return artCard('blog', x, i); }).join('') + '</div>';
+
+    /* faq + FAQPage */
     var fq = d.faq;
-    $('#faqW').innerHTML = '<div class="faq-grid"><div class="s-head"><p class="kick" data-p="faq.kicker">' + esc(fq.kicker) + '</p>' + T('h2', 'faq.title', fq.title, '', 1) + '<p class="lead">Ihre Frage ist nicht dabei? Rufen Sie uns gebührenfrei an oder <a href="#kontakt">schreiben Sie uns</a>.</p></div>' +
+    $('#faqW').innerHTML = '<div class="faq-grid"><div class="s-head"><p class="kick" data-p="faq.kicker">' + esc(fq.kicker) + '</p>' + T('h2', 'faq.title', fq.title, '', 1) + '<p class="lead">' + U.faqMore + '</p></div>' +
       '<div class="faq">' + fq.items.map(function (x, i) { var p = 'faq.items.' + i; return '<details' + SE.LI('faq.items', i) + (i === 0 ? ' open' : '') + '><summary>' + T('span', p + '.q', x.q) + '<i aria-hidden="true"></i></summary>' + T('p', p + '.a', x.a, 'ans', 0, 'data-ml') + '</details>'; }).join('') + '</div></div>';
     var ld = document.getElementById('ldFaq'); if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ldFaq'; document.head.appendChild(ld); }
-    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fq.items.map(function (x) { return { '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } }; }) });
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: LG, mainEntity: fq.items.map(function (x) { return { '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } }; }) });
 
     /* kontakt */
     var mapQ = encodeURIComponent('Smile Zentrum, ' + c.address);
     $('#conInfo').innerHTML = '<p class="kick" data-p="contact.kicker">' + esc(c.kicker) + '</p>' + T('h2', 'contact.title', c.title, '', 1) + T('p', 'contact.text', c.text, 'lead', 0, 'data-ml') +
-      '<div class="free">' + c.free.map(function (x, i) { var p = 'contact.free.' + i; return '<a href="tel:' + esc(x.tel) + '"' + SE.LI('contact.free', i) + '><span>' + T('span', p + '.land', x.land, 'cc') + '<small>gebührenfrei</small></span>' + T('b', p + '.nr', x.nr) + '</a>'; }).join('') + '</div>' +
-      '<div class="ct-list"><div><span class="l">Ungarn</span><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a><br><a href="' + SE.tel(c.phone2) + '">' + T('span', 'contact.phone2', c.phone2) + '</a><br><a href="' + SE.tel(c.mobile) + '">' + T('span', 'contact.mobile', c.mobile) + '</a></div>' +
-      '<div><span class="l">E-Mail</span><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a><span class="l" style="margin-top:18px">Adresse</span>' + T('span', 'contact.address', c.address) + '</div>' +
-      '<div style="grid-column:1/-1"><span class="l">Telefonisch erreichbar</span><div class="hrs">' + c.hours.map(function (x, i) { var p = 'contact.hours.' + i; return '<div' + SE.LI('contact.hours', i) + '>' + T('span', p + '.d', x.d) + T('span', p + '.h', x.h) + '</div>'; }).join('') + '</div></div></div>' +
-      '<a class="route" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + mapQ + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route in Google Maps planen</a>';
-    $('#formBtn').innerHTML = T('span', 'contact.btn', c.btn) + arrow;
-    $('#formPriv').innerHTML = T('span', 'contact.privacy', c.privacy);
+      '<div class="free">' + c.free.map(function (x, i) { var p = 'contact.free.' + i; return '<a href="tel:' + esc(x.tel) + '"' + SE.LI('contact.free', i) + '><span>' + T('span', p + '.land', x.land, 'cc') + '<small>' + esc(U.free) + '</small></span>' + T('b', p + '.nr', x.nr) + '</a>'; }).join('') + '</div>' +
+      '<div class="ct-list"><div><span class="l">' + esc(U.hu) + '</span><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a><br><a href="' + SE.tel(c.phone2) + '">' + T('span', 'contact.phone2', c.phone2) + '</a><br><a href="' + SE.tel(c.mobile) + '">' + T('span', 'contact.mobile', c.mobile) + '</a></div>' +
+      '<div><span class="l">' + esc(U.email) + '</span><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a><span class="l" style="margin-top:18px">' + esc(U.addr) + '</span>' + T('span', 'contact.address', c.address) + '</div>' +
+      '<div style="grid-column:1/-1"><span class="l">' + esc(U.phoneHrs) + '</span><div class="hrs">' + c.hours.map(function (x, i) { var p = 'contact.hours.' + i; return '<div' + SE.LI('contact.hours', i) + '>' + T('span', p + '.d', x.d) + T('span', p + '.h', x.h) + '</div>'; }).join('') + '</div></div></div>' +
+      '<a class="route" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + mapQ + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>' + esc(U.route) + '</a>';
+    var F = U.form, form = $('#form'), keep = form.querySelector('#msgVis') ? form.querySelector('#msgVis').value : '';
+    form.innerHTML = '<h3 id="formT">' + esc(F.title) + '</h3><fieldset class="topics"><legend>' + esc(F.legend) + '</legend>' +
+      F.topics.map(function (t, i) { return '<label><input type="radio" name="topic" value="' + esc(t) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(t) + '</span></label>'; }).join('') + '</fieldset>' +
+      '<div class="two"><label>' + esc(F.name) + '<input name="name" autocomplete="name" required></label><label>' + esc(F.contact) + '<input name="contact" autocomplete="email" required></label></div>' +
+      '<label>' + esc(F.when) + '<select name="when">' + F.whenOpts.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select></label>' +
+      '<label>' + esc(F.msg) + '<textarea id="msgVis" rows="5" required placeholder="' + esc(F.msgPh) + '"></textarea></label>' +
+      '<input type="hidden" name="message"><input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<button type="submit" class="btn btn-t" id="formBtn">' + T('span', 'contact.btn', c.btn) + arrow + '</button><p class="small">' + T('span', 'contact.privacy', c.privacy) + '</p>';
+    form.querySelector('#msgVis').value = keep;
+    window._fill = function (txt, topicIdx) { var v = document.querySelector('#msgVis'); if (v && !v.value.trim()) v.value = txt; var rr = document.querySelectorAll('#form input[name="topic"]')[topicIdx || 0]; if (rr) rr.checked = true; };
 
     /* lábléc + impresszum */
     $('#foot').innerHTML = '<div class="ft"><div><img src="assets/smilezentrum-logo.webp" alt="Smile Zentrum Zahnklinik" width="284" height="126" loading="lazy">' + T('p', 'footer.text', d.footer.text, '', 0, 'data-ml') + '</div>' +
-      '<div><h4>Klinik</h4><ul>' + d.menu.map(function (m) { return '<li><a href="' + esc(m.href) + '">' + esc(m.label) + '</a></li>'; }).join('') + '</ul></div>' +
-      '<div><h4>Kontakt</h4><ul><li><a href="' + SE.tel(c.phone) + '">' + esc(c.phone) + '</a></li><li><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></li><li><span style="font-size:.92rem;color:var(--ink2)">' + esc(c.address) + '</span></li></ul></div>' +
-      '<div><h4>Rechtliches</h4><ul><li><button type="button" data-imp>Impressum</button></li><li><button type="button" data-imp>Datenschutz</button></li><li><a href="https://www.facebook.com/smilezentrum" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@smilezentrumzahnkliniktv9635" target="_blank" rel="noopener">YouTube</a></li></ul></div></div>' +
-      '<div class="fb"><span>© ' + new Date().getFullYear() + ' Smile Zentrum Zahnklinik, Győr</span><a class="flogin" href="' + SE.dir('admin/') + '" rel="nofollow">Login</a></div>';
+      '<div><h4>' + esc(U.clinic) + '</h4><ul>' + d.menu.map(function (m) { return '<li><a href="' + esc(m.href) + '">' + esc(m.label) + '</a></li>'; }).join('') + '<li><a href="#gyor">' + esc(d.gyor.kicker) + '</a></li><li><a href="#videos">' + esc(d.videos.kicker) + '</a></li></ul></div>' +
+      '<div><h4>' + esc(U.contactH) + '</h4><ul><li><a href="' + SE.tel(c.phone) + '">' + esc(c.phone) + '</a></li><li><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></li><li><span style="font-size:.92rem;color:var(--ink2)">' + esc(c.address) + '</span></li></ul></div>' +
+      '<div><h4>' + esc(U.legal) + '</h4><ul><li><button type="button" data-imp>' + esc(U.imprint) + '</button></li><li><button type="button" data-imp>' + esc(U.privacy) + '</button></li><li><a href="https://www.facebook.com/smilezentrum" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@smilezentrumzahnkliniktv9635" target="_blank" rel="noopener">YouTube</a></li></ul></div></div>' +
+      '<div class="fb"><span>© ' + new Date().getFullYear() + ' Smile Zentrum Zahnklinik, Győr</span><span><a href="?lang=de" data-l="de">Deutsch</a> · <a href="?lang=hu" data-l="hu">Magyar</a> · <a href="?lang=en" data-l="en">English</a> · <a class="flogin" href="' + SE.dir('admin/') + '" rel="nofollow">' + esc(U.login) + '</a></span></div>';
     var imp = $('#imp');
-    imp.innerHTML = '<h3 id="impT">Impressum</h3><p><b>Smile Zentrum Zahnklinik</b><br>' + esc(c.address) + '</p><p>Telefon: ' + esc(c.phone) + '<br>E-Mail: ' + esc(c.email) + '</p>' +
-      '<p>Firmenbuchnummer, Steuernummer und die zuständige Kammer werden vor der Veröffentlichung ergänzt. Die ausführliche Datenschutzerklärung (DSGVO) erscheint ebenfalls hier.</p><form method="dialog"><button class="btn btn-p" type="submit">Schließen</button></form>';
-    var ft = $('#foot');
-    if (!ft._b) { ft._b = 1; ft.addEventListener('click', function (e) { if (e.target.closest('[data-imp]') && imp.showModal) imp.showModal(); }); }
+    imp.innerHTML = '<h3 id="impT">' + esc(U.imprint) + '</h3><p><b>Smile Zentrum Zahnklinik</b><br>' + esc(c.address) + '</p><p>' + esc(c.phone) + '<br>' + esc(c.email) + '</p><p>' + esc(U.impText) + '</p><form method="dialog"><button class="btn btn-p" type="submit">' + esc(U.close) + '</button></form>';
 
     /* mobil gyorssáv */
-    $('#mbar').innerHTML = '<a href="tel:' + esc(at.tel) + '">' + phone + 'Gratis anrufen</a><a class="p" href="#kontakt">' + mail + 'Angebot</a>';
+    $('#mbar').innerHTML = '<a href="tel:' + esc(hot.tel) + '">' + phone + esc(U.mbarCall) + '</a><a class="p" href="#kontakt">' + mail + esc(U.mbarOffer) + '</a>';
+
+    /* részletes panel (kezelés / orvos / cikk) és videó – egyszer kötjük be */
+    var TIMG = { allon4: 'behandlung-5', veneers: 'behandlung-8', bleaching: 'behandlung-2', aligner: 'behandlung-7', knochen: 'ct', chirurgie: 'behandlung-3', teleskop: 'labor-3', geschiebe: 'labor-2', steg: 'raum', verschleiss: 'empfang-5', fuellungen: 'behandlung-4', prophylaxe: 'raum-2' };
+    window._openDetail = function (kind, key, noHash) {
+      var dd = window._d, dt = window._DT, u = dd.ui, html = '', dr = document.getElementById('drawer'), blocks = function (bs) { return (bs || []).map(function (b) { return '<div class="blk"><h3>' + esc(b.h) + '</h3>' + (b.ul ? '<ul>' + b.ul.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p>' + esc(b.p) + '</p>') + '</div>'; }).join(''); };
+      var cta = '<div class="dcta"><a class="btn btn-t" href="#kontakt" data-dgo>' + esc(u.offer) + arrow + '</a><a class="btn btn-g" href="tel:' + esc(dd.contact.free[0].tel) + '">' + phone + esc(u.call) + '</a></div>';
+      if (kind === 't') {
+        var it = dd.services.items.filter(function (x) { return x.key === key; })[0], t = dt.t[key] || window.SZ_DETAIL.de.t[key]; if (!it || !t) return;
+        var img = it.img || 'assets/foto/' + (TIMG[key] || 'behandlung') + '.webp';
+        html = '<div class="dh"><img src="' + esc(img) + '" alt="' + esc(it.alt || t.title) + '"></div><div class="db"><p class="kick">' + esc(dd.services.kicker) + '</p><h2 id="drT">' + esc(t.title) + '</h2><p class="ld">' + esc(t.lead) + '</p><div class="price">' + tag + esc(t.price) + '</div>' + blocks(t.blocks) + cta + '</div>';
+        dr.dataset.subject = t.title;
+      } else if (kind === 'd') {
+        var dc = dd.team.items.filter(function (x) { return x.key === key; })[0], b = dt.d[key] || window.SZ_DETAIL.de.d[key]; if (!dc || !b) return;
+        html = '<div class="dh por"><img src="' + esc(dc.img) + '" alt="' + esc(u.portrait + ' ' + dc.name) + '"></div><div class="db"><p class="kick">' + esc(dd.team.kicker) + '</p><h2 id="drT">' + esc(dc.name) + '</h2><p class="ld">' + esc(dc.role) + '</p>' + (b.since ? '<span class="since">' + esc(u.since) + ' ' + esc(b.since) + '</span>' : '') + '<div class="blk"><p>' + esc(b.text) + '</p></div>' + cta + '</div>';
+        dr.dataset.subject = dc.name;
+      } else {
+        var all = dd.blog.items.concat(dd.gyor.items), ar = all.filter(function (x) { return x.key === key; })[0], a = dt.a[key] || window.SZ_DETAIL.de.a[key]; if (!ar || !a) return;
+        var isG = dd.gyor.items.indexOf(ar) > -1;
+        html = '<div class="dh"><img src="' + esc(ar.img) + '" alt="' + esc(ar.alt) + '"></div><div class="db"><p class="kick">' + esc(isG ? dd.gyor.kicker : dd.blog.kicker) + '</p><h2 id="drT">' + esc(ar.title) + '</h2><p class="ld">' + esc(a.lead) + '</p>' + blocks(a.blocks) + (isG ? '' : cta) + '</div>';
+        dr.dataset.subject = ar.title;
+      }
+      dr.innerHTML = '<button type="button" class="x" data-dx aria-label="' + esc(u.close) + '">×</button>' + html;
+      dr.dataset.k = kind + '/' + key;
+      if (!dr.open) { window._dScroll = window.scrollY; dr.showModal(); }
+      dr.scrollTop = 0;
+      if (!noHash) history.replaceState(null, '', location.pathname + location.search + '#' + kind + '/' + key);
+    };
+    if (!window._dBound) { window._dBound = 1;
+      document.addEventListener('click', function (e) {
+        if (SE.edit) return;
+        var o = e.target.closest('[data-open]');
+        if (o && !o.closest('dialog')) { e.preventDefault(); var pp = o.dataset.open.split(':'); window._openDetail(pp[0], pp[1]); return; }
+        var v = e.target.closest('[data-vid]');
+        if (v) { var vb = document.getElementById('vbox'); vb.innerHTML = '<button type="button" class="x" data-vx aria-label="' + esc(window._d.ui.close) + '">×</button><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.dataset.vid) + '?autoplay=1&rel=0" title="' + esc(v.getAttribute('aria-label')) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'; vb.showModal(); return; }
+        if (e.target.closest('[data-vx]')) { var vb2 = document.getElementById('vbox'); vb2.close(); return; }
+        if (e.target.closest('[data-imp]')) { var im = document.getElementById('imp'); if (im.showModal) im.showModal(); return; }
+        var fl = e.target.closest('.fb a[data-l]'); if (fl) { e.preventDefault(); var lbtn = document.querySelector('#langs button[data-lang="' + fl.dataset.l + '"]'); if (lbtn) lbtn.click(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        var dr = document.getElementById('drawer');
+        if (e.target.closest('[data-dx]')) { dr.close(); return; }
+        if (e.target.closest('[data-dgo]')) { e.preventDefault(); var subj = dr.dataset.subject || ''; dr.close(); window._fill(subj + ': ', 0); setTimeout(function () { document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' }); }, 60); return; }
+        if (e.target === dr) dr.close();
+        if (e.target === document.getElementById('vbox')) document.getElementById('vbox').close();
+      });
+      document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-open]') && !SE.edit) { e.preventDefault(); var pp = e.target.dataset.open.split(':'); window._openDetail(pp[0], pp[1]); } });
+      document.getElementById('drawer').addEventListener('close', function () { if (/^#[tda]\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+      document.getElementById('vbox').addEventListener('close', function () { this.innerHTML = ''; });
+      var fromHash = function () { var m = location.hash.match(/^#([tda])\/([\w-]+)$/); if (m) window._openDetail(m[1], m[2], 1); };
+      window.addEventListener('hashchange', fromHash); setTimeout(fromHash, 0);
+    }
+    /* nyitott panel nyelvváltáskor frissül */
+    var drO = document.getElementById('drawer'); if (drO.open && drO.dataset.k) { var kk = drO.dataset.k.split('/'); window._openDetail(kk[0], kk[1], 1); }
 
     /* megjelenés görgetéskor */
     if (!window._rvObs && 'IntersectionObserver' in window) {
@@ -782,7 +1134,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     document.querySelectorAll('.rv:not(.in),.map-art:not(.in)').forEach(function (el) { if (window._rvObs && !SE.edit) window._rvObs.observe(el); else el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mxvr1mkq"></script>
-<script src="engine/se-core.js?v=mxvr1mkq"></script>
+<script src="engine/se-config.js?v=mxvs81bd"></script>
+<script src="engine/se-core.js?v=mxvs81bd"></script>
 </body>
 </html>
