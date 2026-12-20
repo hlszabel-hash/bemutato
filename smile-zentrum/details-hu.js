@@ -31,9 +31,9 @@ window.SZ_DETAIL.hu = {
     ] },
     bleaching: { title: "Fogfehérítés", lead: "A kávé, a tea, a dohányzás és az idő elszínezi a fogakat. Rendelői módszereinkkel kb. egy óra alatt több árnyalattal világosabbak lesznek.", price: "Biolase lézer 240 € állcsontonként · Philips ZOOM! 480 €", blocks: [
       { h: "Biolase lézeres fehérítés", p: "A fehérítő gélt lézerfény aktiválja néhány másodpercig – szükség esetén akár egyetlen fogon is." },
-      { h: "Philips ZOOM! White Speed", p: "Kíméletes fehérítés LED-fénnyel, több körben, szintén egyetlen alkalommal." },
+      { h: "Philips ZOOM!", p: "Akár 6–8 árnyalattal világosabb fogak LED-fénnyel – különösen kíméletes, ACP-tartalmú (amorf kalcium-foszfát) géllel, amely erősíti a zománcot és csökkenti az érzékenységet." },
       { h: "Felkészülés", ul: ["Előtte professzionális fogtisztítás", "Közvetlenül előtte ne használjon fluoridot", "Utána 3–5 napig „fehér diéta”: kávé, tea, vörösbor, kóla és más színező ételek nélkül"] },
-      { h: "Biztonságos?", p: "Igen, ha fogorvos végzi. A koronák, tömések és héjak színe viszont nem változik – ezt előre megbeszéljük." }
+      { h: "Jó tudni", ul: ["A korona, a híd és a tömés színe nem változik – a látható régi töméseket utána esetleg cserélni kell", "Terhesség és szoptatás idején érdemes később fehéríteni", "A szuvasodást, a fogágybetegséget és a hibás töméseket előbb kezeljük", "18 év alatt nem javasoljuk a fogfehérítést"] }
     ] },
     aligner: { title: "Nuvola láthatatlan fogszabályozó", lead: "Olasz fejlesztésű, láthatatlan fogszabályozó: átlátszó, kivehető sínek igazítják finoman a helyükre a fogakat.", price: "1 490 €-tól · diagnózis és 3D-tervezés 400 €-tól (190 € beszámítható)", blocks: [
       { h: "Az eredmény előre látható", p: "A 3D-szkennelés után 7–10 napon belül animációban látja leendő mosolyát. A sínek csak akkor készülnek el, ha elégedett a tervvel." },
@@ -49,7 +49,7 @@ window.SZ_DETAIL.hu = {
     chirurgie: { title: "Szájsebészet", lead: "Az implantáción túl szájsebész szakorvosaink széles körű beavatkozásokat végeznek – kíméletesen és fájdalommentesen.", price: "Ár lelet alapján", blocks: [
       { h: "Küret", p: "A mély fogkő és a gyulladt szövet eltávolítása a tasakokból (25–45 perc). Zárt, nyitott vagy különösen kíméletes lézeres formában." },
       { h: "Gyökércsúcs-rezekció", p: "A gyökércsúcsot 2–3 mm-rel megrövidítjük és lezárjuk a csatornát – így a fog megmenthető." },
-      { h: "Műtéti foghúzás", p: "Elhelyezkedési rendellenességet mutató bölcsességfogaknál vagy letört gyökérnél, helyi érzéstelenítésben." }
+      { h: "Műtéti foghúzás", p: "Rendellenes helyzetű (impaktált) bölcsességfognál vagy letört gyökérnél, helyi érzéstelenítésben." }
     ] },
     teleskop: { title: "Teleszkópos fogsor", lead: "Kivehető, mégis stabil: saját fogaira primer koronák kerülnek, amelyekre a fogsor pontosan illeszkedő szekunder koronákkal csúszik rá.", price: "1 230 €-tól", blocks: [
       { h: "Ideális, ha …", ul: ["még van néhány stabil foga", "nem szeretne implantátumot, vagy kevés hozzá a csont", "nem szeretne látható kapcsokat", "gyors megoldást keres – kb. 8 munkanap alatt kész"] },
@@ -87,8 +87,8 @@ window.SZ_DETAIL.hu = {
     banhidi: { since: "2008", text: "2000-ben diplomázott, utána hat évig a budapesti Szent János Kórház Arc-, Állcsont- és Szájsebészeti Osztályán dolgozott. 2008-ban dentoalveoláris sebészetből tett szakvizsgát, 2013-ban „M.Sc. in Implantology and Dental Surgery” fokozatot szerzett. Fő területei: implantológia, csontpótlási technikák és implantátumon elhorgonyzott fogpótlás." },
     kover: { since: "2005", text: "1977-ben született, 2002-ben diplomázott Debrecenben, utána több mint két évig az egyetemi klinikán dolgozott. 2005 óta a Smile Zentrum orvosa, csak 2009-ben dolgozott egy évig Angliában. 2013-ban a Münsteri Egyetemen „Master of Implantology” fokozatot szerzett – azóta több ezer sikeres implantációt végzett." },
     kiss: { since: "", text: "A budapesti Semmelweis Egyetemen végzett 2014-ben, 2017-ben konzerváló fogászat és fogpótlástan szakvizsgát tett. 2020 óta az implantológia és a digitális fogtechnika áll a középpontjában. Mottója: a lelkiismeretes, precíz munka az első." },
-    gulyas: { since: "", text: "A Pécsi Tudományegyetemen diplomázott. „Gyerekként én sem jártam szívesen fogorvoshoz – ezért jól megértem a páciensek félelmeit.” Célja a pozitív, személyre szabott és fájdalommentes megoldás – szoros csapatmunkában tapasztalt kollégáival." },
-    gaspar: { since: "1997", text: "1994-ben végzett Szegeden, három évvel később a Smile Zentrum első orvosaként kezdett – ezért családjával Győr közelébe költözött. A klinikán töltött hosszú idő alatt sok pácienst évtizedeken át kísér. Fontos neki, hogy a fogpótlás illjen a páciens személyiségéhez – és a megelőzés." },
+    gulyas: { since: "", text: "A Pécsi Tudományegyetemen diplomázott. Gyerekként ő sem járt szívesen fogorvoshoz – ezért jól megérti a páciensek félelmeit. Célja a pozitív, személyre szabott és fájdalommentes megoldás – szoros csapatmunkában tapasztalt kollégáival." },
+    gaspar: { since: "1997", text: "1994-ben végzett Szegeden, három évvel később a Smile Zentrum első orvosaként kezdett – ezért családjával Győr közelébe költözött. A klinikán töltött hosszú idő alatt sok pácienst évtizedeken át kísér. Fontos neki, hogy a fogpótlás illeszkedjen a páciens személyiségéhez és elvárásaihoz, emellett nagy hangsúlyt fektet a megelőzésre és a szájhigiéniára." },
     bereczki: { since: "2011", text: "A Marosvásárhelyi Orvosi és Gyógyszerészeti Egyetemen végzett 2008-ban, szakvizsgáját 2013-ban tette le a Semmelweis Egyetemen. 2011 óta dolgozik a Smile Zentrumban, szakterülete a fogpótlás. Számára a minőségi munka és az elégedett páciens az első." },
     nagy: { since: "", text: "Pécsett végzett 1998-ban, 2000-ben „kiváló” minősítéssel tett államvizsgát. Több mint 22 éves tapasztalata van a konzerváló fogászatban és a fogpótlásban, az implantátumon elhorgonyzott pótlásokat is beleértve. Különösen fontos neki a tiszteletteljes, megnyugtató orvos–beteg kapcsolat." },
     hargitai: { since: "", text: "Konzerváló fogászat és fogpótlástan szakorvos, fő területei az esztétikai helyreállítások és a mikroszkópos gyökérkezelés. Előadóként hazai és nemzetközi szakmai rendezvényeken is átadja tudását. „A fogászat a tudomány és a művészet találkozása.”" },
@@ -121,16 +121,16 @@ window.SZ_DETAIL.hu = {
     ] },
     dietachmair: { lead: "Christian Dietachmair elmeséli, hogyan jutott el rossz gyerekkori élmények után egy magyarországi fogorvoshoz.", blocks: [
       { h: "Ígéretes kezdet", p: "Már az ingyenes telefonszám és a kiváló német nyelvtudás is meglepte. A két implantátumra szóló ajánlat gyorsan megjött, áttekinthető volt – és több mint 50%-kal olcsóbb egy német klinika árajánlatánál." },
-      { h: "A kezelés", p: "Két implantátum csontpótlással, az érzéstelenítést alig érezte, a beavatkozás fájdalommentes és gyorsabb volt a vártnál – a fogorvos rockzenéjének kíséretében." },
-      { h: "Ragyogó mosoly Magyarországról", p: "A gyógyulás után jött a felépítmény és a koronák. Énekesként gyakran áll színpadon: „Ezt a mosolyt most már gond nélkül vállalom.”" }
+      { h: "A kezelés", p: "Két implantátum csontpótlással: az érzéstelenítést alig érezte, a beavatkozás fájdalommentes és gyorsabb volt a vártnál – a fogorvos rockzenéjének kíséretében." },
+      { h: "Ragyogó mosoly Magyarországról", p: "A gyógyulás után elkészültek a felépítmények és a koronák. Énekesként gyakran áll színpadon: „Ezt a mosolyt most már gond nélkül vállalom.”" }
     ] },
     erfahrungen: { lead: "A szájpropaganda a legjobb forrás: páciensek mesélik el, mitől lett pozitív élmény a kezelésük.", blocks: [
       { h: "Ami számít", ul: ["Ár-érték arány", "A munka minősége", "Optimális kezelési terv", "Légkör és gondoskodás"] },
-      { h: "Akik meséltek", p: "Sylvia Holler, Uwe Fischer, Christoph Königsecker, Manuela Stegmann és Karl Feichtenschlager. Uwe Fischer: „A fő előny, hogy sok minden egyszerre elkészül – nem kell sokszor jönni. Az ár-érték arány pedig sokkal jobb, mint Ausztriában.”" }
+      { h: "Akik meséltek", p: "Sylvia Holler, Uwe Fischer, Christoph Königsecker, Manuela Stegmann és Karl Feichtenschlager. Uwe Fischer: „A fő előny egyrészt az, hogy sok minden egyszerre elkészül, nem kell túl sokszor jönni. Másrészt az ár-érték arány egyszerűen sokkal jobb, mint Ausztriában.”" }
     ] },
     stadt: { lead: "Győr mintegy 125 000 lakosával Nyugat-Magyarország legnagyobb és legmodernebb városa – félúton Bécs és Budapest között.", blocks: [
       { h: "Barokk belváros", p: "Barokk, romantikus és klasszicista házak és paloták, múzeumok, templomok és a bazilika – mintha a látogatóknak tervezték volna." },
-      { h: "Események az évben", ul: ["Június: Győri Nyár és Magyar Táncfesztivál", "Augusztus: gyereknapok, Barokk esküvő és Győri Bornapok", "Szeptember: a magyar hagyományok fesztiválja", "December: adventi vásár fényárban"] },
+      { h: "Események az évben", ul: ["Június: Győri Nyár és Magyar Táncfesztivál", "Augusztus: gyerekfesztivál, Barokk esküvő és Győri Bornapok", "Szeptember: a magyar hagyományok fesztiválja", "December: adventi vásár fényárban"] },
       { h: "Ipar", p: "A nemzetközi ipari parkban számos cég működik, köztük az AUDI – és több nagy bevásárlóközpont is." }
     ] },
     spaziergang: { lead: "Jó időben érdemes a klinikától a Rába mentén besétálni a történelmi belvárosba.", blocks: [

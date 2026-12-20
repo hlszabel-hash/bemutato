@@ -9,12 +9,12 @@ window.SZ_I18N = {
       skip: "Ugrás a tartalomra", menuOpen: "Menü megnyitása", menuClose: "Menü bezárása", noticeClose: "Értesítés bezárása", lang: "Nyelv",
       hotSmall: "Telefon", topCta: "Időpontot kérek", more: "Részletek", read: "Tovább olvasom", close: "Bezárás",
       offer: "Ingyenes árajánlat", call: "Hívás", watch: "Videó lejátszása",
-      atUs: "nálunk", saveLbl: "Az Ön megtakarítása kb.", avg: "Átlagár", us: "Smile Zentrum Győr",
+      atUs: "nálunk", saveLbl: "Az Ön megtakarítása kb.", ourPrice: "Az Ön kezelése nálunk", saveChip: "{s} megtakarítás · −{p}%", upTo: "Akár {s} megtakarítás a svájci árakhoz képest.", avg: "Átlagár", us: "Smile Zentrum Győr",
       pct: "Ez nagyjából {p}%-kal kevesebb, mint {land}.", choose: "Válasszon legalább egy kezelést.",
       lands: { at: "Ausztria", de: "Németország", ch: "Svájc" }, landIn: { at: "Ausztriában", de: "Németországban", ch: "Svájcban" },
       landGroup: "Összehasonlítás", less: "kevesebb", plus: "több",
       calcMsg: "Érdekel: {list}. Kérek pontos árajánlatot.",
-      filterGroup: "Szakterület szűrése", portrait: "Portré", since: "A Smile Zentrumban:",
+      filterGroup: "Szakterület szűrése", portrait: "Portré", since: "A Smile Zentrumban {y} óta",
       prevRev: "Előző vélemény", nextRev: "Következő vélemény", revOrig: "Eredeti, német nyelvű vélemények osztrák és német páciensektől.",
       compare: "Összehasonlító ajánlatot kérek", faqMore: "Nem találja a kérdését? Hívjon minket, vagy <a href=\"#kontakt\">írjon nekünk</a>.",
       free: "ingyenes", hu: "Magyarország", email: "E-mail", addr: "Cím", phoneHrs: "Telefonon elérhető", route: "Útvonaltervezés Google Térképpel",
@@ -36,11 +36,11 @@ window.SZ_I18N = {
     hero: {
       kicker: "Fogászati klinika Győrben · 1997 óta",
       title: "Fogászat nyugalommal és precizitással – *30 percre* a határtól.",
-      text: "Implantátum, korona és fogpótlás saját laborból, állandó, tapasztalt orvoscsapattól. Nyugat-európai anyagok, kedvező árak – és 5 év garancia.",
+      text: "Implantátum, korona és fogpótlás állandó, tapasztalt orvoscsapattól – a koronák és fogsorok saját laborunkban készülnek. Nyugat-európai anyagok, kedvező árak és 5 év garancia.",
       btn: "Ingyenes árajánlat", btn2: "Megtakarítás kiszámítása",
       alt: "A Smile Zentrum üvegtetős váróterme türkiz fotelekkel és növényekkel",
       alt2: "A Smile Zentrum kétszintes épülete Győrben",
-      route: "Határ (Nickelsdorf) → Smile Zentrum", routeTime: "kb. 30 perc",
+      route: "Határ (Hegyeshalom) → Smile Zentrum", routeTime: "kb. 30 perc",
       stats: [{ l: "alapítás Győrben" }, { l: "kezelőhelyiség" }, { n: "5 év", l: "garancia a fogpótlásra" }, { l: "pácienseink értékelése" }]
     },
     usp: ["Német nyelvű ellátás", "Saját labor 11 fogtechnikussal", "5 év garancia", "Ingyenes reptéri transzfer", "Ugyanaz a pénztári támogatás, mint otthon", "Nobel Biocare, Camlog és Cortex implantátumok"],
@@ -53,7 +53,7 @@ window.SZ_I18N = {
     },
     quiz: {
       kicker: "Implantátum-teszt", title: "Önnek is megoldás lehet az *implantátum*?",
-      text: "Öt rövid kérdés – utána munkatársunk egy munkanapon belül jelentkezik az első becsléssel a lehetőségeiről és a költségekről.",
+      text: "Öt rövid kérdés – utána munkatársunk egy munkanapon belül jelentkezik, és elsőként felméri az Ön lehetőségeit és a várható költségeket.",
       done: "Köszönjük! A válaszai alapján már jól fel tudjuk mérni a helyzetét. Küldje el nekünk – egy munkanapon belül jelentkezünk.",
       items: [
         { q: "Hány foga hiányzik jelenleg?", a: ["Az összes", "Több mint 6", "3–6", "Kevesebb mint 3"] },
@@ -70,14 +70,14 @@ window.SZ_I18N = {
         { title: "Fogimplantátum", text: "Négy tapasztalt implantológus, 3D-CT-s tervezés, azonnali implantáció – Nobel Biocare, Camlog és Cortex implantátumokkal.", price: "470 €-tól", alt: "Implantológus és asszisztens kezelés közben" },
         { title: "Koronák és hidak", text: "Fémkerámia vagy teljes cirkónium, precízen a saját laborunkban – a híd gyakran egy hét alatt kész.", price: "210 €-tól", alt: "Fogtechnikus koronát készít a klinika laborjában" },
         { title: "All-on-4", text: "Rögzített fogak négy implantátumon – ideiglenesen már 24 óra alatt, gyakran csontpótlás nélkül.", price: "7 500 €-tól / állcsont" },
-        { title: "Héjak (veneer)", text: "Lehelletvékony kerámiahéjak saját laborból a formáért, a színért és a kis résekért.", price: "450 € / fog" },
+        { title: "Héjak (veneer)", text: "Lehelletvékony kerámiahéjak saját laborból – szebb forma és szín, a kis rések bezárása.", price: "450 € / fog" },
         { title: "Fogfehérítés", text: "Biolase lézer vagy Philips ZOOM! – kb. egy óra alatt több árnyalattal világosabb fogak.", price: "240 €-tól / állcsont" },
         { title: "Nuvola láthatatlan fogszabályozó", text: "Olasz, átlátszó sínek – az eredményt előre látja 3D-ben.", price: "1 490 €-tól" },
         { title: "Csontpótlás és sinuslift", text: "Geistlich Bio-Oss anyaggal, többnyire az implantációval egy ülésben.", price: "270 €-tól" },
         { title: "Szájsebészet", text: "Küret, gyökércsúcs-rezekció és műtéti foghúzás – kíméletesen, fájdalommentesen.", price: "egyedi árajánlat" },
-        { title: "Teleszkópos fogsor", text: "Kivehető, mégis stabil – látható kapcsok nélkül, kb. 8 munkanap alatt.", price: "1 230 €-tól" },
+        { title: "Teleszkópos fogsor", text: "Kivehető, mégis stabil – látható kapcsok nélkül, kb. 8 munkanap alatt elkészül.", price: "1 230 €-tól" },
         { title: "Rejtett elhorgonyzású fogsor", text: "Kombinált pótlás rögzített hídból és kapocs nélküli részleges fogsorból.", price: "egyedi árajánlat" },
-        { title: "Stéges fogsor", text: "Fogsor négy implantátumon, stéggel – szájpadlás nélkül, biztosan.", price: "egyedi árajánlat" },
+        { title: "Stéges fogsor", text: "Fogsor négy implantátumra rögzített stégen – szájpadlás nélkül, biztos tartással.", price: "egyedi árajánlat" },
         { title: "Kopott fogak", text: "A foghossz, a forma és a harapás helyreállítása – a lehető legkíméletesebben.", price: "lelet alapján" },
         { title: "Tömések és inlayek", text: "Fogszínű kompozit és kerámia betétek, amelyek megőrzik a saját fogat.", price: "egyedi árajánlat" },
         { title: "Fogkő-eltávolítás", text: "Ultrahang, Air-Flow és polírozás 30–45 perc alatt – fájdalommentesen.", price: "40 €-tól" }
@@ -99,7 +99,7 @@ window.SZ_I18N = {
       ],
       docsTitle: "Az első alkalomra hozza magával",
       docs: ["Allergiaigazolás (ha van)", "Gyógyszereinek listája", "Véralvadásgátló szedésekor háziorvosi igazolás", "Friss röntgen vagy 3D-CT (ha van)"],
-      pdf: "Anamnézislap letöltése (PDF)", pdfNote: "Töltse ki otthon és hozza magával – így rövidebb a várakozás."
+      pdf: "Anamnézislap (PDF)", pdfNote: "Töltse ki otthon és hozza magával – így rövidebb a várakozás."
     },
     guarantee: {
       kicker: "Garancia", title: "5 év garancia – *írásban*",
@@ -110,14 +110,14 @@ window.SZ_I18N = {
     travel: {
       kicker: "Megközelítés", title: "Így jut el *hozzánk*",
       tabs: [
-        { label: "Autóval", title: "Nickelsdorftól kb. 30 perc", text: "Az M1-es autópályán a „Sopron, Csorna, Győr” lehajtóig, majd Győr-Centrum felé. A harmadik lámpánál balra a Kossuth Lajos utcába, a Lidl után kétszer jobbra (Selyem utca, Bálint Mihály utca). Ingyenes parkolás az udvaron.", tip: "Tipp: a Győr-Moson-Sopron vármegyei matrica gyakran elég, és olcsóbb az országosnál." },
-        { label: "Vonattal", title: "Győri pályaudvar – 5 perc taxival", text: "Közvetlen vonatok Bécsből és Budapestről. A győri pályaudvarról taxival kb. 5 perc és 8–10 € a klinika.", tip: "Célállomásként „Győr”-t adja meg." },
-        { label: "Repülővel", title: "Ingyenes reptéri transzfer", text: "Bécsbe, Budapestre vagy Pozsonyba érkezik? Ingyen kihozzuk és visszavisszük. Előbb egyeztessen időpontot, utána foglalja a járatot, és küldje el a járatszámot és az időpontokat.", tip: "A transzfer Bécsből, Budapestről és Pozsonyból érhető el." }
+        { label: "Autóval", title: "A határtól kb. 30 perc", text: "Hegyeshalomtól az M1-es autópályán a „Sopron, Csorna, Győr” lehajtóig, majd Győr-Centrum felé. A harmadik lámpánál balra a Kossuth Lajos utcába, a Lidl után kétszer jobbra (Selyem utca, Bálint Mihály utca). Ingyenes parkolás az udvaron.", tip: "Tipp: a Győr-Moson-Sopron vármegyei matrica gyakran elég, és olcsóbb az országosnál." },
+        { label: "Vonattal", title: "Győri pályaudvar – 5 perc taxival", text: "Közvetlen vonatok Bécsből és Budapestről. A győri pályaudvarról taxival kb. 5 perc alatt, nagyjából 8–10 €-ért ér a klinikára.", tip: "Célállomásként „Győr”-t adja meg." },
+        { label: "Repülővel", title: "Ingyenes reptéri transzfer", text: "Bécsbe, Budapestre vagy Pozsonyba érkezik? Ingyenesen elhozzuk a repülőtérről, és vissza is visszük. Előbb egyeztessen időpontot, utána foglalja a járatot, és küldje el a járatszámot és az időpontokat.", tip: "A transzfer Bécsből, Budapestről és Pozsonyból érhető el." }
       ]
     },
     stay: {
       kicker: "Szállás", title: "Szállás *a klinika közelében*",
-      text: "Szívesen foglalunk szobát partnerpanziónkban vagy az Ön által választott szálláson. Az árak a szállások saját árai a korábbi honlapunk adatai szerint.",
+      text: "Szívesen foglalunk szobát partnerpanziónkban vagy az Ön által választott szálláson. Az árak a szállások saját árai, és változhatnak.",
       items: [
         { dist: "6–7 perc gyalog", text: "Közvetlenül a Rába partján, 2019-ben felújítva: 12 klimatizált szoba, bőséges reggeli, zárt ingyenes parkoló, nagy udvari terasz.", single: "60 €", double: "70 €", alt: "A Relax Panzió szobája Győrben" },
         { dist: "Belváros, Radó-sziget", text: "Csendes környezet a Radó-szigeten, részben erkélyes szobák, hangulatos étterem a házban.", single: "59 €-tól", double: "69 €-tól", alt: "Szoba a Radó-szigeti Hotel ICON-ban" },
@@ -136,32 +136,32 @@ window.SZ_I18N = {
         { name: "Dr. Gáspár Hella", role: "Szakorvos, esztétikai fogászat, fogpótlás – 1997 óta a csapatban" },
         { name: "Dr. Bereczki Katalin", role: "Szakorvos, esztétikai fogászat, fogpótlás" },
         { name: "Dr. Nagy Zsuzsanna", role: "Szakorvos, esztétikai fogászat, fogpótlás" },
-        { name: "Dr. Hargitai Máté", role: "Szakorvos, esztétika és mikroszkópos gyökérkezelés" },
+        { name: "Dr. Hargitai Máté", role: "Szakorvos, esztétikai fogászat és mikroszkópos gyökérkezelés" },
         { name: "Dr. Brasnyó Annamária", role: "Szakorvos, esztétikai fogászat" },
         { name: "Dr. Opra Zsuzsanna", role: "Szakorvos, esztétikai fogászat" }
       ]
     },
     story: {
       kicker: "1997 óta", title: "Családi háztól a *tizenkét kezelős klinikáig*",
-      alt: "A Smile Zentrum a győri Bálint Mihály utca 121.-ben",
+      alt: "A Smile Zentrum a győri Bálint Mihály utca 121. alatt",
       items: [
         { text: "Megnyitás tavasszal egy győri családi házban, nyolcfős csapattal. Dr. Gáspár Hella kezdettől velünk van." },
-        { text: "Megalapítjuk saját fogtechnikai laborunkat a gyors, minőségi fogpótlásért." },
-        { text: "Költözés az új, kétszintes klinikaépületbe a Bálint Mihály utca 121.-be – közel az autópályához és a belvároshoz." },
+        { text: "Saját fogtechnikai labor alapítása a gyors, minőségi fogpótlásért." },
+        { text: "Költözés a Bálint Mihály utca 121. alatti új, kétszintes klinikaépületbe – közel az autópályához és a belvároshoz." },
         { year: "Ma", text: "Tizenkét kezelő, panoráma-röntgen, 3D-CT és digitális lenyomatvétel." }
       ]
     },
     gallery: {
       kicker: "Betekintés", title: "Világos, nyugodt, *várótermi hangulat nélkül*",
-      items: [{ alt: "Földszinti társalgó üvegpadlóval és türkiz fotelekkel" }, { alt: "A Smile Zentrum recepciója" }, { alt: "Kezelés három munkatárssal" }, { alt: "Modern kezelőszék világos helyiségben" }, { alt: "Felvétel a 3D-CT-ben" }, { alt: "Ülősarok tájékoztató anyagokkal" }, { alt: "Az orvosnő a képernyőn magyarázza a röntgenképet" }, { alt: "Személyes konzultáció a társalgóban" }, { alt: "A klinika épülete kerttel" }]
+      items: [{ alt: "Földszinti társalgó üvegpadlóval és türkiz fotelekkel" }, { alt: "A Smile Zentrum recepciója" }, { alt: "Kezelés három munkatárssal" }, { alt: "Modern kezelőszék világos helyiségben" }, { alt: "Felvétel a 3D-CT-ben" }, { alt: "Ülősarok tájékoztató anyagokkal" }, { alt: "Kezelés, a képernyőn a röntgenkép" }, { alt: "Személyes konzultáció a társalgóban" }, { alt: "A klinika épülete kerttel" }]
     },
     videos: {
       kicker: "Videók", title: "A klinika *mozgásban*",
-      items: [{ title: "Repülés a kezelőink között" }, { title: "Saját fogtechnikai laborunk" }, { title: "Pácienseink meséltek" }, { title: "Az implantációról" }, { title: "Fémkerámia vagy cirkónium?" }, { title: "Modern diagnosztika" }, { title: "Fogfehérítés – kérdések és tények" }, { title: "Miért fontos a professzionális fogtisztítás?" }, { title: "Egy páciens utazása" }, { title: "Fogászat és városnézés Győrben" }],
+      items: [{ title: "Repülés a kezelőink között" }, { title: "Saját fogtechnikai laborunk" }, { title: "Pácienseink mesélnek" }, { title: "Az implantációról" }, { title: "Fémkerámia vagy cirkónium?" }, { title: "Modern diagnosztika" }, { title: "Fogfehérítés – kérdések és tények" }, { title: "Miért fontos a professzionális fogtisztítás?" }, { title: "Egy páciens utazása" }, { title: "Fogászat és városnézés Győrben" }],
       more: "Összes videó a YouTube-on"
     },
     reviews: {
-      kicker: "Páciensek mondták", title: "Mit mondanak *pácienseink*",
+      kicker: "Vélemények", title: "Mit mondanak *pácienseink*",
       items: [{ doc: "Dr. Brasnyó Annamária páciense" }, { doc: "Dr. Opra Zsuzsanna páciense" }, { doc: "Dr. Gáspár Hella páciense" }, { doc: "Dr. Bereczki Katalin páciense" }, { doc: "Dr. Opra Zsuzsanna páciense" }, { doc: "Dr. Kövér Balázs páciense" }, { doc: "Dr. Opra Zsuzsanna páciense" }, { doc: "Dr. Brasnyó Annamária páciense" }, { doc: "Dr. Opra Zsuzsanna páciense" }, { doc: "Dr. Brasnyó Annamária páciense" }, { doc: "Dr. Gáspár Hella páciense" }, { doc: "Dr. Nagy Zsuzsanna páciense" }, { doc: "Dr. Kövér Balázs páciense" }, { doc: "Dr. Bánhidi Balázs páciense" }, { doc: "Dr. Bánhidi Balázs páciense" }, { doc: "Dr. Bánhidi Balázs páciense" }, { doc: "Dr. Brasnyó Annamária páciense" }, { doc: "Dr. Kövér Balázs páciense" }]
     },
     prices: {
@@ -190,8 +190,8 @@ window.SZ_I18N = {
       items: [
         { title: "Digitális lenyomat – beszélgetés Dr. Kiss Bencével", text: "Pontos 3D-szkennelés lenyomatanyag helyett: mikor érdemes?", alt: "Fogorvos és fogtechnikus tervez a képernyőn" },
         { title: "Azonnali implantáció – beszélgetés Dr. Kiss Bencével", text: "Gyorsabban rögzített fogak – és amire igazán figyelni kell.", alt: "Implantológus kezelés közben" },
-        { title: "Fogkezelés Magyarországon – minőség és korrekt árak", text: "Miért jönnek hozzánk Ausztriából, Németországból és Svájcból.", alt: "A Smile Zentrum kívülről" },
-        { title: "Miért kell pótolni a hiányzó fogakat?", text: "Mit jelent egy foghiány a harapásnak, az állcsontnak és a szomszédos fogaknak.", alt: "Kezelőhelyiség a Smile Zentrumban" },
+        { title: "Fogkezelés Magyarországon – minőség és korrekt árak", text: "Miért jönnek hozzánk páciensek Ausztriából, Németországból és Svájcból?", alt: "A Smile Zentrum kívülről" },
+        { title: "Miért kell pótolni a hiányzó fogakat?", text: "Mit jelent egy foghiány a harapásra, az állcsontra és a szomszédos fogakra nézve?", alt: "Kezelőhelyiség a Smile Zentrumban" },
         { title: "Beszéljünk a fogszuvasodásról!", text: "Fogaink három legnagyobb ellensége – és a megelőzés.", alt: "Fogorvosnő kontrollvizsgálat közben" },
         { title: "„Magyarországon kaptam vissza a mosolyom”", text: "Christian Dietachmair mesél külföldi fogorvosi élményéről.", alt: "Páciens és munkatárs a recepción" },
         { title: "Tapasztalatok magyar fogorvosokkal", text: "Öt páciens meséli el, mi tette számukra pozitívvá a kezelést.", alt: "Recepció munkatársakkal és páciensekkel" }
@@ -204,7 +204,7 @@ window.SZ_I18N = {
         { q: "Milyen garanciát kapok?", a: "Írásos garanciajegyet kap 5 évre minden laborban készült fogpótlásra és a nálunk beültetett implantátumokra. Feltétel a jó szájhigiénia és a kontrollok betartása." },
         { q: "Tényleg ingyenes az első konzultáció?", a: "Igen. Az első vizsgálat és az árajánlat ingyenes. Kérésre ugyanarra a napra első kezelési időpontot is foglalunk – így megspórolhat egy utat." },
         { q: "Hányszor kell Győrbe jönnöm?", a: "A kezeléstől függ. A híd saját laborunknak köszönhetően gyakran egy hét alatt kész, a teleszkópos fogsor kb. 8 munkanap alatt. Implantátumnál a csontnak 3–6 hónap kell a gyógyuláshoz, ezért általában két alkalom szükséges." },
-        { q: "Fáj az implantáció?", a: "A beavatkozás helyi érzéstelenítésben történik és fájdalommentes. Utána néhány napig duzzanat lehet – orvosaink pontos útmutatást adnak a beavatkozás utáni időszakra." },
+        { q: "Fáj az implantáció?", a: "Általában helyi érzéstelenítés is elég: a beavatkozás alatt rezgést és enyhe nyomást érez, fájdalmat nem. Egy implantátum beültetése átlagosan 30–60 perc. Az utána következő napokra orvosa pontos útmutatást ad." },
         { q: "Segítenek a szállásban és az utazásban?", a: "Szívesen. Szobát foglalunk partnerpanziónkban vagy az Ön által választott szálláson. A bécsi, budapesti és pozsonyi repülőtérről ingyen elhozzuk." },
         { q: "Milyen iratokat hozzak?", a: "Ha van: allergiaigazolást, gyógyszerlistát és friss röntgent vagy 3D-CT-t. Ha véralvadásgátlót szed, és foghúzás vagy implantáció várható, hozza el a háziorvos igazolását a gyógyszer elhagyásáról vagy átállításáról." }
       ]
@@ -221,19 +221,19 @@ window.SZ_I18N = {
   },
 
   en: {
-    meta: { title: "Dental Clinic Hungary – Smile Zentrum Győr | Implants & Crowns", description: "Dental clinic in Győr, 30 minutes from the Austrian border: implants from €470, crowns from €210, own dental lab, 5-year guarantee, German- and English-speaking team since 1997. Free first consultation." },
+    meta: { title: "Dental Clinic Hungary – Smile Zentrum Győr | Implants & Crowns", description: "Dental clinic in Győr, 30 minutes from the Austrian border: implants from €470, crowns from €210, own dental lab, 5-year guarantee, German-speaking team since 1997. Free first consultation." },
     notice: { text: "Christmas opening hours: closed from 19 Dec 2026 to 3 Jan 2027 – emergencies by phone appointment on 21–23 and 28–30 December, 8 am–5 pm." },
     menu: [{ label: "Treatments" }, { label: "Prices" }, { label: "Team" }, { label: "Your stay" }, { label: "Guide" }, { label: "Contact" }],
     ui: {
       skip: "Skip to content", menuOpen: "Open menu", menuClose: "Close menu", noticeClose: "Close notice", lang: "Language",
       hotSmall: "Free call from Austria", topCta: "Book a consultation", more: "Learn more", read: "Read more", close: "Close",
       offer: "Free quote", call: "Call", watch: "Play video",
-      atUs: "with us", saveLbl: "You save approx.", avg: "Average", us: "Smile Zentrum Győr",
+      atUs: "with us", saveLbl: "You save approx.", ourPrice: "Your treatment with us", saveChip: "{s} cheaper · −{p}%", upTo: "Up to {s} less than in Switzerland.", avg: "Average", us: "Smile Zentrum Győr",
       pct: "That is about {p}% less than {land}.", choose: "Choose at least one treatment.",
       lands: { at: "Austria", de: "Germany", ch: "Switzerland" }, landIn: { at: "in Austria", de: "in Germany", ch: "in Switzerland" },
       landGroup: "Compare with", less: "fewer", plus: "more",
       calcMsg: "I am interested in: {list}. Please send me a detailed quote.",
-      filterGroup: "Filter by specialty", portrait: "Portrait of", since: "At Smile Zentrum since",
+      filterGroup: "Filter by specialty", portrait: "Portrait of", since: "At Smile Zentrum since {y}",
       prevRev: "Previous review", nextRev: "Next review", revOrig: "Original reviews in German by our patients from Austria and Germany.",
       compare: "Request a comparison quote", faqMore: "Your question isn’t here? Call us free of charge or <a href=\"#kontakt\">write to us</a>.",
       free: "toll-free", hu: "Hungary", email: "Email", addr: "Address", phoneHrs: "Phone hours", route: "Plan route in Google Maps",
@@ -255,7 +255,7 @@ window.SZ_I18N = {
     hero: {
       kicker: "Dental clinic in Győr · since 1997",
       title: "Dentistry with calm and precision – *30 minutes* across the border.",
-      text: "Implants, crowns and dentures from our own lab, by a permanent, experienced team. Western European materials, Hungarian prices – and a 5-year guarantee.",
+      text: "Implants, crowns and dentures by a permanent, experienced team – crowns and dentures made in our own lab. Western European materials, Hungarian prices and a 5-year guarantee.",
       btn: "Free quote", btn2: "Calculate savings",
       alt: "Waiting area of Smile Zentrum with glass roof, turquoise armchairs and plants",
       alt2: "The two-storey Smile Zentrum building in Győr",
@@ -318,7 +318,7 @@ window.SZ_I18N = {
       ],
       docsTitle: "For your first appointment",
       docs: ["Allergy card (if available)", "List of your medication", "If you take blood thinners: confirmation from your GP", "Recent X-ray or 3D CT (if available)"],
-      pdf: "Download medical history form (PDF, German)", pdfNote: "Fill it in at home and bring it along – it saves waiting time."
+      pdf: "Medical history form (PDF)", pdfNote: "Fill it in at home and bring it along – it saves waiting time."
     },
     guarantee: {
       kicker: "Guarantee", title: "5-year guarantee – *in writing*",
@@ -336,7 +336,7 @@ window.SZ_I18N = {
     },
     stay: {
       kicker: "Accommodation", title: "Stay *close to the clinic*",
-      text: "We are happy to book a room for you – in our partner guesthouse or a place of your choice. Prices are those of the accommodation, as listed on our previous website.",
+      text: "We are happy to book a room for you – in our partner guesthouse or a place of your choice. Prices are set by the accommodation and may change.",
       items: [
         { dist: "6–7 min walk", text: "Right on the Rába river, renovated in 2019: 12 air-conditioned rooms, generous breakfast, secure free parking, large courtyard terrace.", single: "€60", double: "€70", alt: "Room at Pension Relax in Győr" },
         { dist: "City centre, Radó Island", text: "Quiet location on Radó Island, some rooms with balcony, cosy restaurant in the house.", single: "from €59", double: "from €69", alt: "Room at Hotel ICON on Radó Island" },
@@ -355,7 +355,7 @@ window.SZ_I18N = {
         { role: "Specialist dentist, aesthetic dentistry, prosthodontics – on the team since 1997" },
         { role: "Specialist dentist, aesthetic dentistry, prosthodontics" },
         { role: "Specialist dentist, aesthetic dentistry, prosthodontics" },
-        { role: "Specialist dentist, aesthetics & microscope endodontics" },
+        { role: "Specialist dentist, aesthetics & microscope-assisted root canal treatment" },
         { role: "Specialist dentist, aesthetic dentistry" },
         { role: "Specialist dentist, aesthetic dentistry" }
       ]
@@ -365,14 +365,14 @@ window.SZ_I18N = {
       alt: "Smile Zentrum at Bálint Mihály utca 121 in Győr",
       items: [
         { text: "Opened in spring in a family house in Győr with a team of eight. Dr. Hella Gáspár has been there from day one." },
-        { text: "Our own dental laboratory is founded for high-quality restorations in a short time." },
+        { text: "We open our own dental laboratory for high-quality restorations in a short time." },
         { text: "Move to the new two-storey clinic at Bálint Mihály utca 121 – close to the motorway and the old town." },
         { year: "Today", text: "Twelve treatment rooms, panoramic X-ray, 3D computed tomography and digital impressions." }
       ]
     },
     gallery: {
       kicker: "Inside", title: "Bright, calm, *no waiting-room feeling*",
-      items: [{ alt: "Ground-floor lounge with glass floor and turquoise armchairs" }, { alt: "Smile Zentrum reception" }, { alt: "Treatment with three staff members" }, { alt: "Modern dental chair in a bright room" }, { alt: "Scan in the 3D CT" }, { alt: "Seating area with information material" }, { alt: "Dentist explaining an X-ray on screen" }, { alt: "Personal consultation in the lounge" }, { alt: "Clinic building with garden" }]
+      items: [{ alt: "Ground-floor lounge with glass floor and turquoise armchairs" }, { alt: "Smile Zentrum reception" }, { alt: "Treatment with three staff members" }, { alt: "Modern dental chair in a bright room" }, { alt: "Scan in the 3D CT" }, { alt: "Seating area with information material" }, { alt: "Treatment with the X-ray on screen" }, { alt: "Personal consultation in the lounge" }, { alt: "Clinic building with garden" }]
     },
     videos: {
       kicker: "Videos", title: "The clinic *in motion*",
@@ -422,8 +422,8 @@ window.SZ_I18N = {
         { q: "Will my health insurance contribute?", a: "Yes. Since 2004, statutory insurers must accept original invoices across the EU and pay the same fixed subsidy. Our invoices are recognised just like those of an Austrian or German practice – and your own share is much lower thanks to our prices." },
         { q: "What guarantee do I get?", a: "You receive a written 5-year guarantee on all lab-made restorations and implants placed at our clinic, provided you maintain good oral hygiene and attend check-ups." },
         { q: "Is the first consultation really free?", a: "Yes. The first examination and the quote are free. If you wish, we can book your first treatment on the same day – saving you a trip." },
-        { q: "How often do I need to come to Győr?", a: "It depends on your treatment. Bridges are often ready within a week thanks to our own lab, telescopic dentures in about 8 working days. Implants need 3–6 months to heal, so usually two stays are needed." },
-        { q: "Does implantation hurt?", a: "The procedure is done under local anaesthesia and is pain-free. Some swelling may occur for a few days – our dentists will give you clear instructions for afterwards." },
+        { q: "How often do I need to come to Győr?", a: "It depends on your treatment. Bridges are often ready within a week thanks to our own lab, telescopic dentures in about 8 working days. With implants the bone needs 3–6 months to heal, so usually two stays are needed." },
+        { q: "Does implantation hurt?", a: "Local anaesthesia is usually enough: during the procedure you feel vibration and slight pressure, but no pain. One implant takes 30–60 minutes on average. Your dentist will give you clear instructions for the days afterwards." },
         { q: "Do you help with accommodation and travel?", a: "Gladly. We book a room in our partner guesthouse nearby or a place of your choice, and pick you up free of charge from Vienna, Budapest and Bratislava airports." },
         { q: "What documents should I bring?", a: "If available: allergy card, medication list and a recent X-ray or 3D CT. If you take blood thinners and an extraction or implant is planned, please bring your GP’s confirmation about stopping or adjusting them." }
       ]

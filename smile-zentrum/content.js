@@ -22,12 +22,12 @@ window.SE_DEFAULTS = {
     skip: "Zum Inhalt springen", menuOpen: "Menü öffnen", menuClose: "Menü schließen", noticeClose: "Hinweis schließen", lang: "Sprache",
     hotSmall: "Gratis aus Österreich", topCta: "Termin anfragen", more: "Mehr erfahren", read: "Weiterlesen", close: "Schließen",
     offer: "Kostenloses Angebot", call: "Anrufen", watch: "Video ansehen",
-    atUs: "bei uns", saveLbl: "Ihre Ersparnis ca.", avg: "Durchschnitt", us: "Smile Zentrum Győr",
+    atUs: "bei uns", saveLbl: "Ihre Ersparnis ca.", ourPrice: "Ihre Behandlung bei uns", saveChip: "{s} günstiger · −{p} %", upTo: "Bis zu {s} günstiger als in der Schweiz.", avg: "Durchschnitt", us: "Smile Zentrum Győr",
     pct: "Das sind rund {p} % weniger als {land}.", choose: "Wählen Sie mindestens eine Behandlung.",
     lands: { at: "Österreich", de: "Deutschland", ch: "Schweiz" }, landIn: { at: "in Österreich", de: "in Deutschland", ch: "in der Schweiz" },
     landGroup: "Vergleichsland", less: "weniger", plus: "mehr",
     calcMsg: "Ich interessiere mich für: {list}. Bitte senden Sie mir ein genaues Angebot.",
-    filterGroup: "Fachgebiet filtern", portrait: "Porträt", since: "Im Smile Zentrum seit",
+    filterGroup: "Fachgebiet filtern", portrait: "Porträt", since: "Im Smile Zentrum seit {y}",
     prevRev: "Vorherige Bewertung", nextRev: "Nächste Bewertung", revOrig: "",
     compare: "Vergleichsangebot anfordern", faqMore: "Ihre Frage ist nicht dabei? Rufen Sie uns gebührenfrei an oder <a href=\"#kontakt\">schreiben Sie uns</a>.",
     free: "gebührenfrei", hu: "Ungarn", email: "E-Mail", addr: "Adresse", phoneHrs: "Telefonisch erreichbar", route: "Route in Google Maps planen",
@@ -54,7 +54,7 @@ window.SE_DEFAULTS = {
   hero: {
     kicker: "Zahnklinik in Győr · seit 1997",
     title: "Zahnmedizin mit Ruhe und Präzision – *30 Minuten* hinter der Grenze.",
-    text: "Implantate, Kronen und Zahnersatz aus dem eigenen Labor, von einem festen, deutschsprachigen Ärzteteam. Westeuropäische Materialien, ungarische Preise – und 5 Jahre Garantie.",
+    text: "Implantate, Kronen und Zahnersatz von einem festen, deutschsprachigen Ärzteteam – Kronen und Prothesen aus dem eigenen Labor. Westeuropäische Materialien, ungarische Preise und 5 Jahre Garantie.",
     btn: "Kostenloses Angebot",
     btn2: "Ersparnis berechnen",
     img: "assets/foto/lounge.webp",
@@ -150,7 +150,7 @@ window.SE_DEFAULTS = {
     ],
     docsTitle: "Für Ihren ersten Termin",
     docs: ["Allergiepass (falls vorhanden)", "Liste Ihrer Medikamente", "Bei Blutverdünnern: Bestätigung Ihres Hausarztes", "Aktuelles Röntgenbild oder 3D-CT (falls vorhanden)"],
-    pdf: "Anamnesebogen herunterladen (PDF)",
+    pdf: "Anamnesebogen (PDF)",
     pdfUrl: "https://smilezentrum.hu/wp-content/uploads/2026/01/Anamnesebogen-2026.pdf",
     pdfNote: "Vorab zu Hause ausfüllen und mitbringen – so sparen Sie Wartezeit."
   },
@@ -175,7 +175,7 @@ window.SE_DEFAULTS = {
   stay: {
     kicker: "Übernachten",
     title: "Unterkunft *in Klinik-Nähe*",
-    text: "Wir buchen Ihnen gern ein Zimmer – in unserer Partnerpension oder einer Unterkunft Ihrer Wahl. Preise laut Unterkunft, Stand der Angaben auf unserer bisherigen Website.",
+    text: "Wir buchen Ihnen gern ein Zimmer – in unserer Partnerpension oder einer Unterkunft Ihrer Wahl. Die Preise sind Angaben der Unterkünfte und können sich ändern.",
     items: [
       { name: "Pension Relax", addr: "Rába utca 60, 9025 Győr", dist: "6–7 Gehminuten", text: "Direkt an der Raab, 2019 renoviert: 12 klimatisierte Zimmer, reichhaltiges Frühstück, geschlossener Gratis-Parkplatz, große Hofterrasse.", single: "60 €", double: "70 €", img: "assets/foto/hotel-relax.webp", alt: "Zimmer der Pension Relax in Győr" },
       { name: "Hotel ICON", addr: "Radó sétány 1, 9025 Győr", dist: "Stadtzentrum, Radó-Insel", text: "Ruhige Lage auf der Radó-Insel, Zimmer teils mit Balkon, gemütliches Restaurant im Haus.", single: "ab 59 €", double: "ab 69 €", img: "assets/foto/hotel-icon.webp", alt: "Zimmer im Hotel ICON auf der Radó-Insel" },
@@ -227,7 +227,7 @@ window.SE_DEFAULTS = {
       { img: "assets/foto/raum-3.webp", alt: "Moderner Behandlungsstuhl in hellem Raum" },
       { img: "assets/foto/ct.webp", alt: "Aufnahme im 3D-Computertomographen" },
       { img: "assets/foto/lounge-5.webp", alt: "Sitzecke mit Informationsmaterial" },
-      { img: "assets/foto/behandlung-7.webp", alt: "Ärztin erklärt einer Patientin das Röntgenbild am Bildschirm" },
+      { img: "assets/foto/behandlung-7.webp", alt: "Behandlung mit dem Röntgenbild im Blick am Bildschirm" },
       { img: "assets/foto/beratung.webp", alt: "Persönliches Beratungsgespräch in der Lounge" },
       { img: "assets/foto/haus-4.webp", alt: "Außenansicht der Klinik mit Garten" }
     ]
@@ -342,7 +342,7 @@ window.SE_DEFAULTS = {
       { q: "Welche Garantie bekomme ich?", a: "Sie erhalten einen schriftlichen Garantieschein über 5 Jahre auf alle im Labor gefertigten Zahnersätze und die bei uns eingesetzten Implantate. Voraussetzung sind gute Mundhygiene und die Kontrolltermine." },
       { q: "Ist die Erstberatung wirklich kostenlos?", a: "Ja. Die Voruntersuchung und der Kostenvoranschlag sind gratis. Wenn Sie möchten, reservieren wir Ihnen für denselben Tag gleich einen ersten Behandlungstermin – so sparen Sie sich eine Reise." },
       { q: "Wie oft muss ich nach Győr kommen?", a: "Das hängt von Ihrer Behandlung ab. Brücken sind dank unseres eigenen Labors oft in einer Woche fertig, Teleskopprothesen in etwa 8 Arbeitstagen. Bei Implantaten braucht der Knochen 3–6 Monate zum Einheilen, daher sind meist zwei Aufenthalte nötig." },
-      { q: "Tut eine Implantation weh?", a: "Der Eingriff erfolgt in der Regel unter örtlicher Betäubung und ist schmerzfrei. Danach kann es einige Tage zu Schwellungen kommen – unsere Ärzte geben Ihnen genaue Hinweise für die Zeit nach dem Eingriff." },
+      { q: "Tut eine Implantation weh?", a: "In aller Regel genügt eine örtliche Betäubung: Sie spüren während des Eingriffs eine Vibration und leichten Druck, aber keine Schmerzen. Ein Implantat dauert im Schnitt 30–60 Minuten. Für die Zeit danach erhalten Sie von Ihrer Ärztin oder Ihrem Arzt genaue Hinweise." },
       { q: "Helfen Sie bei Unterkunft und Anreise?", a: "Gerne. Wir buchen Ihnen ein Zimmer in unserer Partnerpension in der Nähe oder in einer Unterkunft Ihrer Wahl. Von den Flughäfen Wien, Budapest und Bratislava holen wir Sie kostenlos ab." },
       { q: "Welche Unterlagen soll ich mitbringen?", a: "Wenn vorhanden: Allergiepass, Medikamentenliste und ein aktuelles Röntgenbild oder eine 3D-CT-Aufnahme. Wenn Sie Blutverdünner nehmen und eine Zahnentfernung oder Implantation geplant ist, bringen Sie bitte die Bestätigung Ihres Hausarztes über das Absetzen bzw. Umstellen mit." }
     ]

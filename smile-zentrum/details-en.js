@@ -31,9 +31,9 @@ window.SZ_DETAIL.en = {
     ] },
     bleaching: { title: "Teeth whitening", lead: "Coffee, tea, smoking and time stain the teeth. With our in-office methods they become several shades lighter in about an hour.", price: "Biolase laser €240 per jaw · Philips ZOOM! €480", blocks: [
       { h: "Biolase laser whitening", p: "The bleaching gel is activated by laser light for a few seconds – even on a single tooth if needed." },
-      { h: "Philips ZOOM! White Speed", p: "Gentle whitening with LED light in several rounds, also in a single session." },
+      { h: "Philips ZOOM!", p: "Up to 6–8 shades lighter with LED light – especially gentle, with ACP (amorphous calcium phosphate), which strengthens the enamel and reduces sensitivity." },
       { h: "Good preparation", ul: ["Professional cleaning beforehand", "No fluoride shortly before whitening", "Afterwards 3–5 days of a “white diet”: no coffee, tea, red wine, cola or other staining foods"] },
-      { h: "Is whitening safe?", p: "Yes, when done by a dentist. Crowns, fillings and veneers do not change colour – we discuss this with you beforehand." }
+      { h: "Good to know", ul: ["Crowns, bridges and fillings do not change colour – visible old fillings may need replacing afterwards", "Better to wait during pregnancy and breastfeeding", "Decay, gum disease or leaking fillings are treated first", "We do not recommend whitening under 18"] }
     ] },
     aligner: { title: "Nuvola aligners", lead: "Invisible braces from Italy: clear, removable aligners gently move your teeth into the right position.", price: "from €1,490 · diagnosis & 3D planning from €400 (€190 credited)", blocks: [
       { h: "See the result first", p: "7–10 days after the 3D scan you receive an animation of your future smile. The aligners are only produced once you are happy." },
@@ -87,8 +87,8 @@ window.SZ_DETAIL.en = {
     banhidi: { since: "2008", text: "Graduated in 2000, then six years in the Department of Oral and Maxillofacial Surgery at Szent János Hospital in Budapest. Specialist exam in dentoalveolar surgery in 2008, “M.Sc. in Implantology and Dental Surgery” in 2013. Focus: implantology, bone grafting techniques and implant-supported prosthetics." },
     kover: { since: "2005", text: "Born in 1977, graduated in Debrecen in 2002, then over two years at the university clinic. At Smile Zentrum since 2005, interrupted only in 2009 for a year as a dentist in England. “Master of Implantology” from the University of Münster in 2013 – several thousand successful implantations since." },
     kiss: { since: "", text: "Graduated from Semmelweis University, Budapest in 2014; specialist in conservative dentistry and prosthodontics since 2017. Since 2020 his focus has been implantology and digital dental technology. Motto: conscientious, precise work comes first." },
-    gulyas: { since: "", text: "Graduated from the University of Pécs. “As a child I didn’t enjoy going to the dentist either – so I understand my patients’ fears well.” His goal: positive, individual and pain-free solutions – in close teamwork with experienced colleagues." },
-    gaspar: { since: "1997", text: "Graduated in Szeged in 1994 and three years later became the first dentist at Smile Zentrum – moving near Győr with her family. Her long time at the clinic means she has accompanied many patients for decades. She cares that a restoration suits the patient’s personality – and about prevention." },
+    gulyas: { since: "", text: "Graduated from the University of Pécs. As a child he did not enjoy going to the dentist either – so he understands his patients’ fears well. His goal: positive, individual and pain-free solutions – in close teamwork with experienced colleagues." },
+    gaspar: { since: "1997", text: "Graduated in Szeged in 1994 and three years later became the first dentist at Smile Zentrum – moving near Győr with her family. Her long time at the clinic means she has accompanied many patients for decades. She makes sure each restoration suits the patient’s personality and expectations, and places great emphasis on prevention and oral hygiene." },
     bereczki: { since: "2011", text: "Studied at the University of Medicine and Pharmacy in Târgu Mureș (2008), specialist exam in 2013 at Semmelweis University. At Smile Zentrum since 2011, specialising in prosthodontics. Her priorities: high-quality work and satisfied patients." },
     nagy: { since: "", text: "Graduated in Pécs in 1998, state exam in 2000 with distinction. Over 22 years of experience in conservative dentistry and prosthodontics, including implant-supported restorations. A respectful, reassuring dentist–patient relationship matters most to her." },
     hargitai: { since: "", text: "Specialist in conservative dentistry and prosthodontics, focusing on aesthetic restorations and microscope-assisted root canal treatment. He regularly lectures at national and international conferences. “Dentistry combines science and art.”" },
@@ -121,12 +121,12 @@ window.SZ_DETAIL.en = {
     ] },
     dietachmair: { lead: "Christian Dietachmair tells how, after bad childhood experiences, he found his way to a dentist in Hungary.", blocks: [
       { h: "A promising start", p: "The free phone number and the excellent German on the phone surprised him. The quote for two implants arrived quickly, was clear – and more than 50% below a German clinic’s estimate." },
-      { h: "The treatment", p: "Two implants with bone grafting, he hardly felt the anaesthetic, and the procedure was painless and faster than expected – accompanied by the dentist’s rock music." },
+      { h: "The treatment", p: "Two implants with bone grafting: he hardly felt the anaesthetic, and the procedure was painless and faster than expected – accompanied by the dentist’s rock music." },
       { h: "A shining smile from Hungary", p: "After healing came the abutments and crowns. As a singer he is often on stage: “Now I can wear this smile without a second thought.”" }
     ] },
     erfahrungen: { lead: "Word of mouth is the best source: patients describe what made their treatment a positive experience.", blocks: [
       { h: "What makes the difference", ul: ["Value for money", "Quality of work", "Optimal treatment planning", "Atmosphere and care"] },
-      { h: "Who shared their story", p: "Sylvia Holler, Uwe Fischer, Christoph Königsecker, Manuela Stegmann and Karl Feichtenschlager. Uwe Fischer: “The main advantage is that a lot is done at once – you don’t have to come often. And value for money is simply far better than in Austria.”" }
+      { h: "Who shared their story", p: "Sylvia Holler, Uwe Fischer, Christoph Königsecker, Manuela Stegmann and Karl Feichtenschlager. Uwe Fischer: “The main advantage, first, is that a lot is done at once – you don’t have to come too often. Second, value for money is simply far better than in Austria.”" }
     ] },
     stadt: { lead: "With about 125,000 inhabitants, Győr is the largest and most modern city in Western Hungary – halfway between Vienna and Budapest.", blocks: [
       { h: "Baroque old town", p: "Baroque, Romantic and Classicist houses and palaces, museums, churches and the basilica – as if made for visitors." },
