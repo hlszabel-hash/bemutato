@@ -1,7 +1,7 @@
 /* Alapértelmezett tartalom – az admin "Alaphelyzet" gombja is ezt használja. */
 window.SE_DEFAULTS = {
   menu: [
-    { label: "Ünnepi kosár", href: "#kosar" },
+    { label: "Árlap", href: "#kosar" },
     { label: "Torták", href: "#tortak" },
     { label: "Workshop", href: "#workshop" },
     { label: "Céges makaron", href: "#ceges" },
@@ -15,8 +15,8 @@ window.SE_DEFAULTS = {
   hero: {
     kicker: "Egressy Béni út 18. · Kazincbarcika",
     title: "Minden torta egy *külön történet*",
-    text: "Egyedi torták, realisztikus desszertek, mentes sütik a pultban – és karácsonyra linzer, hókifli, stangli kilóra. Gyere be, vagy rakd össze itt a kosarad.",
-    btn: "Összerakom a kosaram",
+    text: "Egyedi torták, realisztikus desszertek, mentes sütik a pultban – és karácsonyra linzer, hókifli, stangli kilóra. Gyere be, vagy mesélj itt a tortádról.",
+    btn: "Árlap és tortarendelés",
     btn2: "Tortát kérek",
     stat: "211 Google-értékelés · 4,7 ★",
     snaps: [
@@ -27,8 +27,8 @@ window.SE_DEFAULTS = {
   },
   basket: {
     kicker: "Karácsonyi ajánlat 2026",
-    title: "Rakd össze az *ünnepi kosarad*",
-    text: "A karácsonyi árlapunk, kilóra. Válaszd ki, miből mennyit kérsz – a végösszeg azonnal látszik, és egy gombbal elküldheted nekünk. Minimum rendelés: 0,5 kg tételenként.",
+    title: "Ünnepi árlap – és a *te tortád*",
+    text: "A karácsonyi árlapunk kilóra (minimum 0,5 kg tételenként). Mellette pedig mesélj a tortáról, amit kérnél – minden torta egy külön történet.",
     groups: [
       { g: "Édes apró", items: [
         { n: "Virágos linzer", p: 6290 }, { n: "Karácsonyi linzer", p: 6490 }, { n: "Csizmás isler", p: 5990 },
@@ -48,6 +48,10 @@ window.SE_DEFAULTS = {
       { n: "Nagy karácsony – nagy keksz box (24 db)", p: "5 490 Ft" },
       { n: "Sós box", p: "7 290 Ft / kg" }
     ]
+  },
+  story: {
+    likes: ["Csoki", "Gyümölcs", "Karamell", "Autók", "Állatok", "Mese"],
+    occasions: [{ n: "Születésnap", s: "születésnapjára" }, { n: "Névnap", s: "névnapjára" }, { n: "Évforduló", s: "évfordulójára" }, { n: "Ballagás", s: "ballagására" }, { n: "Céges ünnep", s: "céges ünnepére" }]
   },
   cakes: {
     kicker: "Torták",

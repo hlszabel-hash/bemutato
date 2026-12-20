@@ -71,18 +71,18 @@
   .tabs button{font:500 .95rem/1 var(--sans);padding:.7rem 1.1rem;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;color:var(--ink)}
   .tabs button[aria-pressed=true]{background:var(--blush);border-color:var(--rose);color:var(--dk)}
   .lines{border-top:1px solid var(--line)}
-  .ln{display:grid;grid-template-columns:1fr auto auto;gap:1rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .ln{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
   .ln .pr{color:var(--mute);font-size:.92rem;white-space:nowrap}
-  .step{display:flex;align-items:center;gap:.35rem}
-  .step button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--coc);background:none;color:var(--coc);cursor:pointer;font-size:1.1rem;line-height:1}
-  .step output{min-width:4.2ch;text-align:center;font-weight:600}
   .rcpt{background:#fff;padding:1.5rem 1.4rem 1.8rem;position:sticky;top:96px;box-shadow:0 20px 40px -30px rgba(62,39,29,.6);
     -webkit-mask:radial-gradient(circle at 8px 100%,transparent 7px,#000 7.5px) 0 0/16px 100%;mask:radial-gradient(circle at 8px 100%,transparent 7px,#000 7.5px) 0 0/16px 100% }
   .rcpt h3{font-size:1.4rem;text-align:center;margin:0 0 .2rem}
   .rcpt .sub{text-align:center;color:var(--mute);font-size:.82rem;margin:0 0 1rem;letter-spacing:.1em;text-transform:uppercase}
-  .rcpt ul{list-style:none;padding:0;margin:0 0 1rem;font-size:.92rem;min-height:3rem}
-  .rcpt li{display:flex;justify-content:space-between;gap:.6rem;padding:.25rem 0;border-bottom:1px dotted var(--line)}
-  .rcpt .tot{display:flex;justify-content:space-between;font:400 1.5rem var(--disp);border-top:2px solid var(--dk);padding-top:.7rem;margin-bottom:1rem}
+  .mini{display:block;font-size:.85rem;font-weight:500;margin:0 0 .5rem;color:var(--mute)}
+  .mini input,.mini select{display:block;width:100%;margin-top:.3rem;padding:.6rem;border:1.5px solid var(--line);border-radius:10px;font:400 .95rem var(--sans);background:var(--paper)}
+  .likes{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
+  .likes button{font:500 .85rem/1 var(--sans);padding:.5rem .75rem;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;color:var(--ink)}
+  .likes button[aria-pressed=true]{background:var(--blush);border-color:var(--rose)}
+  .story{font:600 1.45rem/1.25 var(--hand);color:var(--coc);background:var(--bg);border-radius:12px;padding:1rem;margin:.8rem 0 1rem;min-height:5.5rem}
   .boxes{margin-top:1.6rem;display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
   .boxes div{background:var(--bg);border-radius:14px;padding:.9rem 1rem}
   .boxes b{display:block;font-weight:600;font-size:.95rem}
@@ -160,10 +160,12 @@
         <div class="boxes" id="boxes"></div>
       </div>
       <aside class="rcpt" aria-live="polite">
-        <h3>Pöttöm Patti</h3><p class="sub">A te kosarad</p>
-        <ul id="rList"></ul>
-        <div class="tot"><span>Összesen</span><span id="rTot">0 Ft</span></div>
-        <button type="button" class="btn p" id="rGo" style="width:100%">Elküldöm rendelésnek →</button>
+        <h3>A te tortád története</h3><p class="sub">Minden torta egy külön történet</p>
+        <label class="mini">Kinek lesz?<input id="sWho" placeholder="pl. Bence, 8 éves"></label>
+        <p class="mini">Mit szeret?</p><div class="likes" id="sLike"></div>
+        <label class="mini">Alkalom<select id="sOcc"></select></label>
+        <p class="story" id="sStory"></p>
+        <button type="button" class="btn p" id="sGo" style="width:100%">Ezt a történetet küldöm →</button>
       </aside>
     </div>
   </div></section>
@@ -203,9 +205,9 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#kapcsolat">Rendelés</a>
 
-<script src="content.js?v=mxw3yybr"></script>
+<script src="content.js?v=mxw4mxa7"></script>
 <script>
-var TAB = 0, QTY = {};
+var TAB = 0, LIKES = [];
 window.SE_SITE = { id: "pottom-patti-kazincbarcika", name: "Pöttöm Patti", accent: "#7a4a33", demoBadge: true,
   zoom: ".snaps img, .ck img, .ws img, .cp img",
   themeFields: [
@@ -238,23 +240,24 @@ window.SE_SITE = { id: "pottom-patti-kazincbarcika", name: "Pöttöm Patti", acc
     if (TAB >= b.groups.length) TAB = 0;
     $('bkTxt').innerHTML = T('p', 'basket.kicker', b.kicker, 'cap') + T('h2', 'basket.title', b.title, '', 1) + T('p', 'basket.text', b.text, 'lead', 0, 'data-ml');
     $('tabs').innerHTML = b.groups.map(function (g, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === TAB) + '">' + T('span', 'basket.groups.' + i + '.g', g.g) + '</button>'; }).join('');
-    function key(gi, ii) { return gi + '-' + ii; }
     function lines() {
       var g = b.groups[TAB];
-      $('lines').innerHTML = g.items.map(function (x, ii) { var k = key(TAB, ii), q = QTY[k] || 0, p = 'basket.groups.' + TAB + '.items.' + ii;
-        return '<div class="ln">' + T('span', p + '.n', x.n) + '<span class="pr">' + ft(x.p) + '/kg</span><div class="step"><button type="button" data-k="' + k + '" data-d="-1" aria-label="Kevesebb">−</button><output>' + (q ? q.toString().replace('.', ',') + ' kg' : '–') + '</output><button type="button" data-k="' + k + '" data-d="1" aria-label="Több">+</button></div></div>'; }).join('');
+      $('lines').innerHTML = g.items.map(function (x, ii) { var p = 'basket.groups.' + TAB + '.items.' + ii;
+        return '<div class="ln">' + T('span', p + '.n', x.n) + '<span class="pr">' + ft(x.p) + '/kg</span></div>'; }).join('');
     }
-    function rcpt() {
-      var tot = 0, rows = [];
-      b.groups.forEach(function (g, gi) { g.items.forEach(function (x, ii) { var q = QTY[key(gi, ii)]; if (q) { tot += q * x.p; rows.push([x.n, q]); } }); });
-      $('rList').innerHTML = rows.length ? rows.map(function (r) { return '<li><span>' + esc(r[0]) + '</span><span>' + r[1].toString().replace('.', ',') + ' kg</span></li>'; }).join('') : '<li><span>Még üres – adj hozzá valamit!</span></li>';
-      $('rTot').textContent = ft(tot);
-      $('rGo').onclick = function () { if (!rows.length) return; $('fMsg').value = 'Karácsonyi rendelés:\n' + rows.map(function (r) { return '– ' + r[0] + ': ' + r[1].toString().replace('.', ',') + ' kg'; }).join('\n') + '\nKb. összesen: ' + ft(tot) + '\nÁtvétel napja: '; location.hash = '#kapcsolat'; setTimeout(function () { $('fMsg').focus(); }, 300); };
-    }
-    $('lines').onclick = function (e) { var x = e.target.closest('button'); if (!x) return; var k = x.dataset.k, q = QTY[k] || 0;
-      q = +x.dataset.d > 0 ? (q ? q + .5 : .5) : (q > .5 ? q - .5 : 0); if (q) QTY[k] = q; else delete QTY[k]; lines(); rcpt(); };
     $('tabs').onclick = function (e) { var x = e.target.closest('button'); if (!x || SE.edit) return; TAB = +x.dataset.i; [].forEach.call($('tabs').children, function (y) { y.setAttribute('aria-pressed', y === x); }); lines(); };
-    lines(); rcpt();
+    lines();
+    var st = d.story;
+    $('sLike').innerHTML = st.likes.map(function (l) { return '<button type="button" aria-pressed="' + (LIKES.indexOf(l) > -1) + '">' + esc(l) + '</button>'; }).join('');
+    $('sOcc').innerHTML = st.occasions.map(function (o, i) { return '<option value="' + i + '">' + esc(o.n) + '</option>'; }).join('');
+    function story() {
+      var who = $('sWho').value.trim() || 'valaki különleges', occ = st.occasions[+$('sOcc').value || 0].s;
+      var lk = LIKES.length ? LIKES.join(' és ').toLowerCase() : 'a meglepetéseket';
+      $('sStory').textContent = 'Ez a torta ' + who + ' ' + occ + ' készül – és mivel ' + lk + ' a kedvence, ebből indulunk ki.';
+    }
+    $('sLike').onclick = function (e) { var x = e.target.closest('button'); if (!x) return; var t = x.textContent, i = LIKES.indexOf(t); if (i > -1) LIKES.splice(i, 1); else LIKES.push(t); x.setAttribute('aria-pressed', i < 0); story(); };
+    $('sWho').oninput = story; $('sOcc').onchange = story; story();
+    $('sGo').onclick = function () { $('fMsg').value = 'Tortarendelés – ' + $('sStory').textContent + '\nHány főre, mikorra: '; location.hash = '#kapcsolat'; setTimeout(function () { $('fMsg').focus(); }, 300); };
     $('boxes').innerHTML = b.boxes.map(function (x, i) { var p = 'basket.boxes.' + i; return '<div' + LI('basket.boxes', i) + '>' + T('b', p + '.n', x.n) + T('span', p + '.p', x.p) + '</div>'; }).join('');
 
     var k2 = d.cakes;
@@ -285,7 +288,7 @@ window.SE_SITE = { id: "pottom-patti-kazincbarcika", name: "Pöttöm Patti", acc
       '<div><iframe title="Térkép: Pöttöm Patti" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxw3yybr"></script>
-<script src="engine/se-core.js?v=mxw3yybr"></script>
+<script src="engine/se-config.js?v=mxw4mxa7"></script>
+<script src="engine/se-core.js?v=mxw4mxa7"></script>
 </body>
 </html>

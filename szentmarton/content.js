@@ -30,20 +30,15 @@ window.SE_DEFAULTS = {
   },
   bouquets: {
     kicker: "Csokrok",
-    title: "Milyen *színben* kéred?",
-    text: "Válassz színt – megmutatjuk a legutóbb kötött csokrainkból, ami hozzá illik. A virág mindig a napi kínálatból készül, a hangulatot tartjuk.",
-    colors: [
-      { n: "Piros", c: "#b8243a" },
-      { n: "Rózsaszín", c: "#e98aa5" },
-      { n: "Fehér, pasztell", c: "#efe4d8" }
-    ],
+    title: "Legutóbb *kötöttük*",
+    text: "Néhány csokor az elmúlt hetekből. A virág mindig a napi kínálatból készül – írd meg, kinek lesz és milyen hangulatban, a többit ránk bízhatod.",
     items: [
-      { col: 0, src: "assets/kepek/csokor-voros-rozsa.jpg", t: "Vörös rózsák gipszvirággal" },
-      { col: 1, src: "assets/kepek/csokor-rozsaszin.jpg", t: "Rózsaszín rózsák" },
-      { col: 1, src: "assets/kepek/csokor-pink.jpg", t: "Pink-fehér rózsacsokor" },
-      { col: 1, src: "assets/kepek/csokor-rozsa-mix.jpg", t: "Rózsa-mix, eukaliptusszal" },
-      { col: 2, src: "assets/kepek/csokor-liziantusz.jpg", t: "Fehér-lila liziantusz" },
-      { col: 2, src: "assets/kepek/csokor-feher-rozsaszin.jpg", t: "Fehér és púder rózsák" }
+      { src: "assets/kepek/csokor-voros-rozsa.jpg", t: "Vörös rózsák gipszvirággal" },
+      { src: "assets/kepek/csokor-rozsaszin.jpg", t: "Rózsaszín rózsák" },
+      { src: "assets/kepek/csokor-pink.jpg", t: "Pink-fehér rózsacsokor" },
+      { src: "assets/kepek/csokor-rozsa-mix.jpg", t: "Rózsa-mix, eukaliptusszal" },
+      { src: "assets/kepek/csokor-liziantusz.jpg", t: "Fehér-lila liziantusz" },
+      { src: "assets/kepek/csokor-feher-rozsaszin.jpg", t: "Fehér és púder rózsák" }
     ]
   },
   deco: {
@@ -72,6 +67,18 @@ window.SE_DEFAULTS = {
       { src: "assets/kepek/cymbidium.jpg", t: "Csónakorchidea" },
       { src: "assets/kepek/kaktuszok.jpg", t: "Virágzó kaktuszok" },
       { src: "assets/kepek/uzletbelso.jpg", t: "Az üzlet szökőkúttal" }
+    ]
+  },
+  care: {
+    title: "Hazavitted? Így marad szép",
+    text: "Válaszd ki a növényt – megmutatjuk a legfontosabbat a gondozásáról.",
+    list: [
+      { n: "Orchidea", light: "Világos hely, de ne tűző napon.", water: "Hetente egyszer áztasd be 10 percre, aztán hagyd alaposan lecsepegni.", tip: "Elvirágzás után a szárat a második rügy fölött vágd vissza." },
+      { n: "Anturium", light: "Világos, félárnyékos hely.", water: "Akkor öntözd, ha a föld felső 2 cm-e kiszáradt.", tip: "Szereti a párát: időnként permetezd meg a leveleit." },
+      { n: "Mikulásvirág", light: "Világos, huzatmentes hely, 18–22 °C.", water: "Mérsékelten öntözd, ne álljon vízben.", tip: "Fázós: hazafelé csomagold be, a hidegtől lehullatja a leveleit." },
+      { n: "Amarillisz", light: "Világos, meleg ablakpárkány.", water: "Amíg a szár meg nem indul, keveset kérjen.", tip: "Elnyílás után a virágszárat vágd le, a leveleket hagyd meg." },
+      { n: "Pozsgás, kaktusz", light: "A lakás legnaposabb ablaka.", water: "Ritkán, de alaposan; télen havonta egyszer is elég.", tip: "Inkább kevesebb víz, mint több – a túlöntözés a fő ellenség." },
+      { n: "Bromélia", light: "Világos hely, közvetlen nap nélkül.", water: "A levéltölcsérbe önts vizet, a földet tartsd enyhén nyirkosan.", tip: "Elvirágzás után oldalhajtásokat hoz – ezekből lesz az új növény." }
     ]
   },
   hours: {

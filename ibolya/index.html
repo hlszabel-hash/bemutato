@@ -74,14 +74,14 @@
   .gl .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
   .flv{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0}
   .flv button{display:flex;align-items:center;gap:.5rem;font:700 .95rem/1 var(--sans);padding:.65rem 1rem .65rem .65rem;border-radius:999px;border:2px solid #5a3a82;background:none;color:#fff;cursor:pointer}
-  .flv button i{width:22px;height:22px;border-radius:50%;display:block}
   .flv button[aria-pressed=true]{background:#fff;color:var(--plum);border-color:#fff}
-  .mine{display:flex;flex-direction:column;align-items:center}
-  .mine .stack{display:flex;flex-direction:column-reverse;align-items:center;min-height:250px;justify-content:flex-start}
-  .mine .stack i{width:130px;height:110px;border-radius:50% 50% 46% 46%;margin-top:-38px;box-shadow:inset -10px -12px 0 rgba(0,0,0,.08);transition:transform .3s}
-  .mine .stack i:first-child{margin-top:0}
-  .mine .cn{width:0;height:0;border-left:62px solid transparent;border-right:62px solid transparent;border-top:150px solid #e3a96b;margin-top:-30px}
-  .mine p{margin:1rem 0 0;font-weight:700;text-align:center;min-height:1.6em}
+  .trip{background:rgba(255,255,255,.07);border-radius:28px;padding:2rem 1.6rem}
+  .road{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;font-weight:800}
+  .road .line{height:12px;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 30px);border-radius:6px;position:relative;opacity:.9}
+  .road .line i{position:absolute;left:0;top:0;bottom:0;background:var(--peach);border-radius:6px;transition:width .5s}
+  .road .to{color:var(--peach)}
+  #tripTx{margin:1.2rem 0 0;color:#e6dcf3}
+  #tripTx b{font:800 1.8rem var(--disp);color:#fff;display:block}
   .gl .pics{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.4rem}
   .gl .pics img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
 
@@ -151,10 +151,10 @@
   <section class="gl" id="fagyi"><div class="wrap"><div class="grid">
     <div>
       <div id="gTxt"></div>
-      <div class="flv" id="flv" role="group" aria-label="Ízek"></div>
+      <div class="flv" id="flv" role="group" aria-label="Honnan jössz?"></div>
       <div class="pics" id="gPics"></div>
     </div>
-    <div class="mine"><div class="stack" id="stack"></div><div class="cn"></div><p id="mineTx" aria-live="polite"></p></div>
+    <div class="trip" aria-live="polite"><div class="road" id="road"></div><p id="tripTx"></p></div>
   </div></div></section>
   <div class="drip" aria-hidden="true"></div>
 
@@ -192,9 +192,9 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#rendeles">Rendelés</a>
 
-<script src="content.js?v=mxw3vorj"></script>
+<script src="content.js?v=mxw4mxd2"></script>
 <script>
-var PICK = [0, 2];
+var PICK = 0;
 window.SE_SITE = { id: "ibolya-cukraszda-torokszentmiklos", name: "Ibolya Cukrászda", logo: "assets/logo.jpg", accent: "#7b4bb7", demoBadge: true,
   zoom: ".cone img, .gl .pics img, .bub img, .ab img",
   themeFields: [
@@ -224,14 +224,14 @@ window.SE_SITE = { id: "ibolya-cukraszda-torokszentmiklos", name: "Ibolya Cukrá
 
     var g = d.gelato;
     $('gTxt').innerHTML = T('p', 'gelato.kicker', g.kicker, 'cap') + T('h2', 'gelato.title', g.title, '', 1) + T('p', 'gelato.text', g.text, 'lead', 0, 'data-ml');
-    PICK = PICK.filter(function (i) { return i < g.flavors.length; });
+    if (PICK >= g.towns.length) PICK = 0;
     function drawF() {
-      $('flv').innerHTML = g.flavors.map(function (f, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (PICK.indexOf(i) > -1) + '"><i style="background:' + esc(f.c) + '"></i>' + T('span', 'gelato.flavors.' + i + '.n', f.n) + '</button>'; }).join('');
-      $('stack').innerHTML = PICK.map(function (i) { return '<i style="background:' + esc(g.flavors[i].c) + '"></i>'; }).join('');
-      $('mineTx').textContent = PICK.length ? PICK.map(function (i) { return g.flavors[i].n; }).join(' + ') : 'Válassz egy ízt!';
+      $('flv').innerHTML = g.towns.map(function (f, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === PICK) + '">' + T('span', 'gelato.towns.' + i + '.n', f.n) + '</button>'; }).join('');
+      var x = g.towns[PICK], max = Math.max.apply(null, g.towns.map(function (t) { return t.min; }));
+      $('road').innerHTML = '<span class="from">' + esc(x.n) + '</span><span class="line"><i style="width:' + Math.max(12, Math.round(x.min / max * 100)) + '%"></i></span><span class="to">🍦 Ibolya</span>';
+      $('tripTx').innerHTML = '<b>kb. ' + x.min + ' perc</b> autóval (' + x.km + ' km) – ' + esc(g.note);
     }
-    $('flv').onclick = function (e) { var b = e.target.closest('button'); if (!b || SE.edit) return; var i = +b.dataset.i, at = PICK.indexOf(i);
-      if (at > -1) PICK.splice(at, 1); else { if (PICK.length >= 3) PICK.shift(); PICK.push(i); } drawF(); };
+    $('flv').onclick = function (e) { var b = e.target.closest('button'); if (!b || SE.edit) return; PICK = +b.dataset.i; drawF(); };
     drawF();
     $('gPics').setAttribute('data-gallery', 'gelato.images');
     $('gPics').innerHTML = g.images.map(function (y, i) { return '<div' + LI('gelato.images', i) + '>' + SE.IMG('gelato.images.' + i + '.src', y.src, y.alt) + '</div>'; }).join('');
@@ -266,7 +266,7 @@ window.SE_SITE = { id: "ibolya-cukraszda-torokszentmiklos", name: "Ibolya Cukrá
       '<div><iframe title="Térkép: Ibolya Cukrászda" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxw3vorj"></script>
-<script src="engine/se-core.js?v=mxw3vorj"></script>
+<script src="engine/se-config.js?v=mxw4mxd2"></script>
+<script src="engine/se-core.js?v=mxw4mxd2"></script>
 </body>
 </html>

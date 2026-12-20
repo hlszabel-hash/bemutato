@@ -1,7 +1,7 @@
 /* Alapértelmezett tartalom – az admin "Alaphelyzet" gombja is ezt használja. */
 window.SE_DEFAULTS = {
   menu: [
-    { label: "Fagyi", href: "#fagyi" },
+    { label: "Merről jössz?", href: "#fagyi" },
     { label: "Desszertek", href: "#desszertek" },
     { label: "Nyitvatartás", href: "#nyitva" },
     { label: "Rendelés", href: "#rendeles" }
@@ -16,7 +16,7 @@ window.SE_DEFAULTS = {
     title: "Szeretet *első harapásra*",
     text: "Kézműves fagylalt, realisztikus desszertek, torták, édes és sós teasütemények – a főút mellett, nagy parkolóval. Ha arra jársz, térj be!",
     btn: "Tortát rendelek",
-    btn2: "Rakd össze a fagyid",
+    btn2: "Merről jössz?",
     stat: "960 Google-értékelés · 3 400 követő",
     scoops: [
       { src: "assets/kepek/fagyi-1.jpg", alt: "Kézműves fagylalt a pultban" },
@@ -25,19 +25,18 @@ window.SE_DEFAULTS = {
     ]
   },
   gelato: {
-    kicker: "Fagyi",
-    title: "Rakd össze a *tölcséred*",
-    text: "Válassz legfeljebb három gombócot – így néz ki a tölcséred. A napi ízeket a pultnál találod, a kínálat naponta változik.",
-    flavors: [
-      { n: "Vanília", c: "#f6e7b8" },
-      { n: "Csokoládé", c: "#6b3f2a" },
-      { n: "Eper", c: "#f08aa0" },
-      { n: "Pisztácia", c: "#b8cf7a" },
-      { n: "Citrom", c: "#f5e66e" },
-      { n: "Mangó", c: "#f7b24a" },
-      { n: "Málna", c: "#d94a72" },
-      { n: "Kávé", c: "#a9805e" }
+    kicker: "Útközben",
+    title: "Merről *jössz?*",
+    text: "Sokan útközben ugranak be hozzánk. Válaszd ki, honnan indulsz – megmutatjuk, nagyjából mennyi az út egy gombócig. A napi fagyiízeket a pultnál találod.",
+    towns: [
+      { n: "Fegyvernek", km: 11, min: 10 },
+      { n: "Szolnok", km: 22, min: 20 },
+      { n: "Martfű", km: 27, min: 25 },
+      { n: "Kunhegyes", km: 27, min: 25 },
+      { n: "Kisújszállás", km: 31, min: 25 },
+      { n: "Karcag", km: 47, min: 35 }
     ],
+    note: "a Kossuth úton, nagy parkolóval. Szállj ki, nyújtózz egyet, és kérj egy gombócot!",
     images: [
       { src: "assets/kepek/fagyi-2.jpg", alt: "Fagylaltok a pultban" },
       { src: "assets/kepek/fagyi-3.jpg", alt: "Csokis és gyümölcsös fagylaltok" }

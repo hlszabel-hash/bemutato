@@ -66,9 +66,8 @@
   /* csokrok szín szerint */
   .sw{display:flex;gap:.8rem;margin:1.8rem 0;flex-wrap:wrap}
   .sw button{display:flex;align-items:center;gap:.6rem;font:500 .98rem/1 var(--sans);padding:.6rem 1.1rem .6rem .6rem;border:1.5px solid var(--line);background:#fff;cursor:pointer;border-radius:999px;color:var(--ink)}
-  .sw button i{width:30px;height:30px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
   .sw button[aria-pressed=true]{border-color:var(--ever);box-shadow:0 0 0 2px var(--ever)}
-  .bq{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+  .bq{margin-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
   .bq figure{margin:0;background:#fff;padding:10px 10px 0;border:1px solid var(--line);min-width:0}
   .bq figcaption{flex-wrap:wrap}
   .bq img{width:100%;aspect-ratio:4/5;object-fit:cover}
@@ -93,6 +92,12 @@
   .gd img{width:100%;aspect-ratio:1;object-fit:cover}
   .gd figcaption{position:absolute;left:0;bottom:0;background:var(--bg);padding:.35rem .8rem;font:400 1rem var(--disp);color:var(--ever);border-radius:0 12px 0 0}
 
+  .care{margin-top:3rem;background:#e9efe3;padding:clamp(1.4rem,3vw,2.2rem);border-radius:0 40px 0 40px}
+  .care h3{font-size:1.7rem;margin:0 0 .3rem}
+  .card{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .card div{background:#fff;padding:1rem 1.1rem;border-radius:0 18px 0 18px}
+  .card b{color:var(--ever)}
+  .card p{margin:.3rem 0 0;color:var(--mute);font-size:.95rem}
   .hr{background:#efe6e4}
   .hr .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,5vw,4rem);align-items:start}
   .hr ul{list-style:none;padding:0;margin:0;border-top:1px solid #d9c8c4}
@@ -127,6 +132,7 @@
     .mtoggle{display:block}
     .hero .grid,.hr .grid,.ab .grid,.ct .grid,footer .wrap{grid-template-columns:1fr}
     .bq{grid-template-columns:1fr 1fr}
+    .card{grid-template-columns:1fr}
     .gd .grid{grid-template-columns:1fr 1fr}
     .row2{grid-template-columns:1fr}
     .callbar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--ever);color:#fff;text-align:center;padding:1rem;font-weight:700;text-decoration:none}
@@ -149,7 +155,6 @@
 
   <section id="csokrok"><div class="wrap">
     <div id="bTxt"></div>
-    <div class="sw" id="sw" role="group" aria-label="Színek"></div>
     <div class="bq" id="bq" aria-live="polite"></div>
   </div></section>
 
@@ -161,6 +166,7 @@
   <section class="gd" id="kerteszet"><div class="wrap">
     <div id="gTxt"></div>
     <div class="grid" id="gGrid"></div>
+    <div class="care"><div id="cTxt"></div><div class="sw" id="sw" role="group" aria-label="Növények"></div><div class="card" id="card" aria-live="polite"></div></div>
   </div></section>
 
   <section class="hr" id="nyitva"><div class="wrap"><div class="grid">
@@ -191,9 +197,9 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <a class="callbar" id="callbar" href="#rendeles">Rendelés</a>
 
-<script src="content.js?v=mxw4exnt"></script>
+<script src="content.js?v=mxw4mxgb"></script>
 <script>
-var COL = 1;
+var PL = 0;
 window.SE_SITE = { id: "szentmartoni-viraguzlet-berettyoujfalu", name: "Szentmártoni Virágüzlet", accent: "#c9496a", demoBadge: true,
   zoom: ".gh img, .bq img, .rail img, .gd img, .ab img",
   themeFields: [
@@ -222,16 +228,13 @@ window.SE_SITE = { id: "szentmartoni-viraguzlet-berettyoujfalu", name: "Szentmá
     $('panes').innerHTML = h.panes.map(function (y, i) { return '<div' + LI('hero.panes', i) + '>' + SE.IMG('hero.panes.' + i + '.src', y.src, y.alt, i < 3 ? 'fetchpriority="high"' : '') + '</div>'; }).join('');
 
     var b = d.bouquets;
-    if (COL >= b.colors.length) COL = 0;
     $('bTxt').innerHTML = T('p', 'bouquets.kicker', b.kicker, 'cap') + T('h2', 'bouquets.title', b.title, '', 1) + T('p', 'bouquets.text', b.text, 'lead', 0, 'data-ml');
-    $('sw').innerHTML = b.colors.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === COL) + '"><i style="background:' + esc(x.c) + '"></i>' + T('span', 'bouquets.colors.' + i + '.n', x.n) + '</button>'; }).join('');
     function draw() {
       $('bq').setAttribute('data-gallery', 'bouquets.items');
-      $('bq').innerHTML = b.items.map(function (y, i) { if (!SE.edit && y.col !== COL) return ''; var p = 'bouquets.items.' + i;
+      $('bq').innerHTML = b.items.map(function (y, i) { var p = 'bouquets.items.' + i;
         return '<figure' + LI('bouquets.items', i) + '>' + SE.IMG(p + '.src', y.src, y.t) + '<figcaption>' + T('span', p + '.t', y.t) + '<button type="button" data-t="' + esc(y.t) + '">Ilyet kérek →</button></figcaption></figure>'; }).join('');
     }
-    $('sw').onclick = function (e) { var x = e.target.closest('button'); if (!x || SE.edit) return; COL = +x.dataset.i; [].forEach.call($('sw').children, function (y) { y.setAttribute('aria-pressed', y === x); }); draw(); };
-    $('bq').onclick = function (e) { var x = e.target.closest('button[data-t]'); if (!x || SE.edit) return; $('fMsg').value = 'Ilyen csokrot szeretnék: ' + x.dataset.t + ' (' + b.colors[COL].n.toLowerCase() + ').\nMikorra, kinek, kb. mennyiért: '; location.hash = '#rendeles'; setTimeout(function () { $('fMsg').focus(); }, 300); };
+    $('bq').onclick = function (e) { var x = e.target.closest('button[data-t]'); if (!x || SE.edit) return; $('fMsg').value = 'Ilyen csokrot szeretnék: ' + x.dataset.t + '.\nMikorra, kinek, kb. mennyiért: '; location.hash = '#rendeles'; setTimeout(function () { $('fMsg').focus(); }, 300); };
     draw();
 
     var dc = d.deco;
@@ -243,6 +246,14 @@ window.SE_SITE = { id: "szentmartoni-viraguzlet-berettyoujfalu", name: "Szentmá
     $('gTxt').innerHTML = T('p', 'garden.kicker', g.kicker, 'cap') + T('h2', 'garden.title', g.title, '', 1) + T('p', 'garden.text', g.text, 'lead', 0, 'data-ml');
     $('gGrid').setAttribute('data-gallery', 'garden.items');
     $('gGrid').innerHTML = g.items.map(function (y, i) { var p = 'garden.items.' + i; return '<figure' + LI('garden.items', i) + '>' + SE.IMG(p + '.src', y.src, y.t) + T('figcaption', p + '.t', y.t) + '</figure>'; }).join('');
+
+    var cr = d.care;
+    if (PL >= cr.list.length) PL = 0;
+    $('cTxt').innerHTML = T('h3', 'care.title', cr.title) + T('p', 'care.text', cr.text, 'lead', 0, 'data-ml');
+    $('sw').innerHTML = cr.list.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === PL) + '">' + T('span', 'care.list.' + i + '.n', x.n) + '</button>'; }).join('');
+    function card() { var x = cr.list[PL], p = 'care.list.' + PL; $('card').innerHTML = '<div><b>☀ Fény</b>' + T('p', p + '.light', x.light) + '</div><div><b>💧 Öntözés</b>' + T('p', p + '.water', x.water) + '</div><div><b>✂ Tipp</b>' + T('p', p + '.tip', x.tip) + '</div>'; }
+    $('sw').onclick = function (e) { var x = e.target.closest('button'); if (!x || SE.edit) return; PL = +x.dataset.i; [].forEach.call($('sw').children, function (y) { y.setAttribute('aria-pressed', y === x); }); card(); };
+    card();
 
     var o = d.hours;
     $('hTxt').innerHTML = T('p', 'hours.kicker', o.kicker, 'cap') + T('h2', 'hours.title', o.title, '', 1);
@@ -268,7 +279,7 @@ window.SE_SITE = { id: "szentmartoni-viraguzlet-berettyoujfalu", name: "Szentmá
       '<div><iframe title="Térkép: Szentmártoni Virágüzlet" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
   } };
 </script>
-<script src="engine/se-config.js?v=mxw4exnt"></script>
-<script src="engine/se-core.js?v=mxw4exnt"></script>
+<script src="engine/se-config.js?v=mxw4mxgb"></script>
+<script src="engine/se-core.js?v=mxw4mxgb"></script>
 </body>
 </html>
