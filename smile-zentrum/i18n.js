@@ -18,11 +18,12 @@ window.SZ_I18N = {
       filterGroup: "Szakterület szűrése", portrait: "Portré", since: "A Smile Zentrumban {y} óta",
       prevRev: "Előző vélemény", nextRev: "Következő vélemény", revOrig: "Eredeti, német nyelvű vélemények osztrák és német páciensektől.",
       compare: "Összehasonlító ajánlatot kérek", faqMore: "Nem találja a kérdését? Hívjon minket, vagy <a href=\"#kontakt\">írjon nekünk</a>.",
-      free: "ingyenes", hu: "Magyarország", email: "E-mail", addr: "Cím", phoneHrs: "Telefonon elérhető", route: "Útvonaltervezés Google Térképpel",
+      free: "ingyenes", hu: "Magyarország", email: "E-mail", addr: "Cím", phoneHrs: "Telefonon elérhető", route: "Útvonal a Google Térképen",
       clinic: "Klinika", contactH: "Kapcsolat", legal: "Jogi információk", imprint: "Impresszum", privacy: "Adatvédelem", login: "Belépés",
       impText: "A cégjegyzékszám, az adószám és az illetékes kamara élesítés előtt kerül ide. A részletes adatkezelési tájékoztató (GDPR) is itt jelenik meg.",
       mapBorder: "Határ AT | HU", mapCap: "Határ → Smile Zentrum<br>az M1-es autópályán", mapTime: "≈ 30 perc",
       perNight: "éjszakánként reggelivel", single: "Egyágyas", double: "Kétágyas", toClinic: "a klinikáig",
+      openYes: "Most elérhetők vagyunk", openTill: "Ma {h} óráig · hívjon minket", openNo: "Most zárva vagyunk", openNext: "H–P 8–18 óra · szívesen visszahívjuk", openHol: "Karácsonyi szünet", openHolT: "Sürgős esetben telefonos bejelentkezéssel", whatsapp: "Írjon WhatsAppon", stayWeb: "Weboldal", stayMap: "Térkép", stayBook: "Szobát kérek önökön keresztül", stayMsg: "Kérem, foglaljanak nekem szobát: {n}. Érkezés: ",
       mbarCall: "Hívás", mbarOffer: "Ajánlat", guarantee: "5 év garancia",
       form: {
         title: "Az Ön kérése", legend: "Miben segíthetünk?",
@@ -54,7 +55,7 @@ window.SZ_I18N = {
     },
     quiz: {
       kicker: "Implantátum-teszt", title: "Implantátumra van szüksége?",
-      text: "Ha hiányzó fogak pótlásáról van szó, az implantátumok jelentik a legkorszerűbb megoldást. Válaszoljon öt rövid kérdésre, és munkatársunk jelentkezik egy első felméréssel.",
+      text: "Ha hiányzó fogak pótlásáról van szó, az implantátumok jelentik a legkorszerűbb megoldást. Válaszoljon öt rövid kérdésre, és munkatársunk egy munkanapon belül jelentkezik egy első felméréssel.",
       done: "Köszönjük! A válaszai alapján már jól fel tudjuk mérni a helyzetét. Küldje el nekünk, és jelentkezünk.",
       items: [
         { q: "Hány foga hiányzik jelenleg?", a: ["Az összes", "Több mint 6", "3–6", "Kevesebb mint 3"] },
@@ -257,6 +258,7 @@ window.SZ_I18N = {
       impText: "Company registration number, tax number and the competent chamber will be added before publication. The full privacy policy (GDPR) will also appear here.",
       mapBorder: "Border AT | HU", mapCap: "Border → Smile Zentrum<br>via the M1 motorway", mapTime: "≈ 30 min",
       perNight: "per night incl. breakfast", single: "Single room", double: "Double room", toClinic: "to the clinic",
+      openYes: "We are available now", openTill: "Today until {h}:00 · call us free", openNo: "Currently closed", openNext: "Mon–Fri 8 am–6 pm · we will call you back", openHol: "Christmas break", openHolT: "Emergencies by phone appointment", whatsapp: "Message us on WhatsApp", stayWeb: "Website", stayMap: "Map", stayBook: "Book a room through us", stayMsg: "Please book a room for me: {n}. Arrival: ",
       mbarCall: "Free call", mbarOffer: "Quote", guarantee: "5-year guarantee",
       form: {
         title: "Your enquiry", legend: "What is it about?",
@@ -288,7 +290,7 @@ window.SZ_I18N = {
     },
     quiz: {
       kicker: "Implant check", title: "Do you need implants?",
-      text: "When it comes to replacing missing teeth, implants are the most modern solution. Answer five short questions and our team will get back to you with a first assessment.",
+      text: "When it comes to replacing missing teeth, implants are the most modern solution. Answer five short questions and our team will get back to you within one working day with a first assessment.",
       done: "Thank you! Your answers already tell us a lot about your situation. Send them to us and we will get back to you.",
       items: [
         { q: "How many teeth are you missing?", a: ["All teeth", "More than 6", "3 to 6", "Fewer than 3"] },

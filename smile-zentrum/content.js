@@ -35,6 +35,7 @@ window.SE_DEFAULTS = {
     impText: "Firmenbuchnummer, Steuernummer und die zuständige Kammer werden vor der Veröffentlichung ergänzt. Die ausführliche Datenschutzerklärung (DSGVO) erscheint ebenfalls hier.",
     mapBorder: "Grenze AT | HU", mapCap: "Grenze → Smile Zentrum<br>über die Autobahn M1", mapTime: "≈ 30 Min.",
     perNight: "pro Nacht inkl. Frühstück", single: "Einzelzimmer", double: "Doppelzimmer", toClinic: "zur Klinik",
+    openYes: "Jetzt erreichbar", openTill: "Heute bis {h} Uhr · gebührenfrei anrufen", openNo: "Gerade geschlossen", openNext: "Mo–Fr 8–18 Uhr · gern rufen wir Sie zurück", openHol: "Weihnachtspause", openHolT: "Notfälle bitte telefonisch anmelden", whatsapp: "WhatsApp schreiben", stayWeb: "Website", stayMap: "Karte", stayBook: "Zimmer über uns anfragen", stayMsg: "Bitte reservieren Sie mir ein Zimmer: {n}. Anreise am: ",
     mbarCall: "Gratis anrufen", mbarOffer: "Angebot", guarantee: "5 Jahre Garantie",
     form: {
       title: "Ihre Anfrage", legend: "Worum geht es?",
@@ -100,7 +101,7 @@ window.SE_DEFAULTS = {
   quiz: {
     kicker: "Implantat-Check",
     title: "Benötigen Sie Implantate?",
-    text: "Wenn es darum geht, fehlende Zähne zu ersetzen, bieten Implantate die modernste Lösung. Beantworten Sie fünf kurze Fragen – unser Team meldet sich mit einer ersten Einschätzung.",
+    text: "Wenn es darum geht, fehlende Zähne zu ersetzen, bieten Implantate die modernste Lösung. Beantworten Sie fünf kurze Fragen – unser deutschsprachiges Team meldet sich innerhalb eines Werktages mit einer ersten Einschätzung.",
     done: "Danke! Mit Ihren Antworten können wir Ihre Situation schon gut einschätzen. Senden Sie sie uns – wir melden uns bei Ihnen.",
     items: [
       { q: "Wie viele Zähne fehlen Ihnen derzeit?", a: ["Alle Zähne", "Mehr als 6 Zähne", "3 bis 6 Zähne", "Weniger als 3 Zähne"] },
@@ -194,9 +195,9 @@ window.SE_DEFAULTS = {
     title: "Übernachtungstipps",
     text: "Wir buchen Ihnen gern ein Zimmer – in unserer Partnerpension oder einer Unterkunft Ihrer Wahl. Die Preise sind Angaben der Unterkünfte und können sich ändern.",
     items: [
-      { name: "Pension Relax", addr: "Rába utca 60, 9025 Győr", dist: "6–7 Gehminuten", text: "Direkt an der Raab, 2019 renoviert: 12 klimatisierte Zimmer, reichhaltiges Frühstück, geschlossener Gratis-Parkplatz, große Hofterrasse.", single: "60 €", double: "70 €", img: "assets/foto/hotel-relax.webp", alt: "Zimmer der Pension Relax in Győr" },
-      { name: "Hotel ICON", addr: "Radó sétány 1, 9025 Győr", dist: "Stadtzentrum, Radó-Insel", text: "Ruhige Lage auf der Radó-Insel, Zimmer teils mit Balkon, gemütliches Restaurant im Haus.", single: "ab 59 €", double: "ab 69 €", img: "assets/foto/hotel-icon.webp", alt: "Zimmer im Hotel ICON auf der Radó-Insel" },
-      { name: "Hotel Famulus", addr: "Budai út 4–6, 9024 Győr", dist: "ca. 3 km", text: "4-Sterne-Hotel neben dem Einkaufszentrum Árkád, Restaurant Podium mit internationaler Küche.", single: "ab 95 €", double: "ab 95 €", img: "assets/foto/hotel-famulus.webp", alt: "Lobby des Hotels Famulus in Győr" }
+      { name: "Pension Relax", addr: "Rába utca 60, 9025 Győr", dist: "6–7 Gehminuten", text: "Direkt an der Raab, 2019 renoviert: 12 klimatisierte Zimmer, reichhaltiges Frühstück, geschlossener Gratis-Parkplatz, große Hofterrasse.", single: "60 €", double: "70 €", url: "http://www.relaxpanzio.hu", img: "assets/foto/hotel-relax.webp", alt: "Zimmer der Pension Relax in Győr" },
+      { name: "Hotel ICON", addr: "Radó sétány 1, 9025 Győr", dist: "Stadtzentrum, Radó-Insel", text: "Ruhige Lage auf der Radó-Insel, Zimmer teils mit Balkon, gemütliches Restaurant im Haus.", single: "ab 59 €", double: "ab 69 €", url: "https://icongyor.com/hotel/", img: "assets/foto/hotel-icon.webp", alt: "Zimmer im Hotel ICON auf der Radó-Insel" },
+      { name: "Hotel Famulus", addr: "Budai út 4–6, 9024 Győr", dist: "ca. 3 km", text: "4-Sterne-Hotel neben dem Einkaufszentrum Árkád, Restaurant Podium mit internationaler Küche.", single: "ab 95 €", double: "ab 95 €", url: "https://famulushotel.hu/", img: "assets/foto/hotel-famulus.webp", alt: "Lobby des Hotels Famulus in Győr" }
     ]
   },
   team: {
@@ -374,6 +375,8 @@ window.SE_DEFAULTS = {
     phone: "+36 96 431 210",
     phone2: "+36 96 528 910",
     mobile: "+36 30 936 1839",
+    whatsapp: "+36 30 904 1884",
+    closed: [{ from: "2026-12-19", to: "2027-01-03" }],
     free: [
       { land: "Österreich", nr: "0800 28 14 20", tel: "+43800281420" },
       { land: "Deutschland", nr: "0800 1 82 73 29", tel: "+498001827329" },

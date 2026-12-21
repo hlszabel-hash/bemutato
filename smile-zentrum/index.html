@@ -24,7 +24,7 @@
 <link rel="preload" as="image" href="assets/foto/lounge.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -714,102 +714,86 @@
     .doc.off{display:none}
   }
   .card h3,.doc h3,.art h3,.pgroup .n{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
-  /* ===== v2: kevésbé "sablonos" – egyenes grotesk címek, szögletes formák, valódi információ díszítés helyett ===== */
-  :root{--r:6px;--serif:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
-  body{font-size:18px;line-height:1.6}
-  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.022em;line-height:1.1}
-  h2{font-size:clamp(1.9rem,3.3vw,2.85rem);max-width:22ch}
-  h3{font-weight:600;letter-spacing:-.012em}
+  /* ===== v3: eredeti szövegek, elegáns talpas címek (dőlt kiemelés nélkül), lekerekített, prémium formák ===== */
+  :root{--r:22px}
   h1 em,h2 em,.hero h1 em,.calc h2 em,.contact h2 em{font-style:normal;color:inherit}
-  .kick{gap:0;font:600 .8rem/1.2 var(--sans);letter-spacing:.06em;color:var(--teal-d);margin-bottom:14px}
-  .kick::before{display:none}
+  h2{font-size:clamp(2.2rem,4.2vw,3.6rem);max-width:20ch;line-height:1.05}
+  .kick{color:var(--teal-d);font-weight:600;letter-spacing:.18em}
+  .kick::before{width:22px;background:var(--gold)}
   .calc .kick,.contact .kick,.gyor-sec .kick{color:var(--gold)}
-  .s-head{border-top:1px solid var(--ink);padding-top:22px;align-items:start;margin-bottom:48px}
-  .calc .s-head,.contact .s-head,.gyor-sec .s-head{border-top-color:rgba(245,242,236,.35)}
-  .s-head > p,.s-head .lead{padding-top:30px}
-  .btn{border-radius:4px;font-weight:600;padding:16px 24px}
-  .top .btn{padding:12px 18px}
-  :focus-visible{border-radius:2px}
+  .s-head{align-items:end}
   /* hero */
-  .hero h1{font-size:clamp(2.4rem,4.6vw,4.1rem);line-height:1.04;letter-spacing:-.03em;font-weight:600;max-width:16ch}
-  .hero .kick{margin-bottom:22px}
-  .hero-art{height:auto}
-  .hero-ph{margin:0;height:clamp(460px,48vw,640px);border-radius:var(--r);overflow:hidden;background:var(--mist)}
-  .hero-ph img{width:100%;height:100%;object-fit:cover;animation:none}
-  .stats b{font:600 clamp(1.5rem,2.2vw,2rem)/1 var(--serif);letter-spacing:-.02em}
-  /* partnerek a futószalag helyett */
-  .partners{margin-top:clamp(50px,7vw,90px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
-  .partners .wrap{display:flex;align-items:center;gap:14px 36px;flex-wrap:wrap}
-  .pa-l{font-size:.86rem;color:var(--ink3);flex:0 0 auto;max-width:15em;line-height:1.35}
-  .pa{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 30px;flex:1}
-  .pa li{font:600 1.02rem/1.2 var(--serif);letter-spacing:-.01em;color:var(--ink2);white-space:nowrap}
-  /* sötét panelek: teljes szélesség, nem lekerekített "kártya" */
-  .calc{border-radius:0;margin-left:0;margin-right:0}
-  .res{border-radius:var(--r);background:rgba(42,154,154,.1)}
-  .card,.rev,.stay,.pgroup,.art,.qz,form.f,.docs-box,dialog{border-radius:var(--r)}
-  .card{box-shadow:0 0 0 1px var(--line)}
+  .hero h1{font-size:clamp(3rem,6vw,5.6rem);line-height:.98;letter-spacing:-.02em;max-width:13ch}
+  .hero-art{height:auto;position:relative}
+  .hero-ph{margin:0;height:clamp(480px,50vw,660px);border-radius:200px 200px 28px 28px;overflow:hidden;background:var(--mist);box-shadow:0 50px 90px -50px rgba(12,43,46,.55)}
+  .hero-ph img{width:100%;height:100%;object-fit:cover}
+  .hero-ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);pointer-events:none}
+  .open-now{position:absolute;left:-22px;bottom:42px;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;background:var(--paper);box-shadow:0 24px 50px -24px rgba(12,43,46,.45),0 0 0 1px var(--line);font-size:.9rem;line-height:1.3}
+  .open-now i{width:10px;height:10px;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 5px rgba(47,163,107,.16);flex:none}
+  .open-now.off i{background:var(--ink3);box-shadow:0 0 0 5px rgba(124,145,148,.16)}
+  .open-now b{display:block;font-weight:600}
+  .open-now span{color:var(--ink2)}
+  /* partnerek */
+  .partners{margin-top:clamp(50px,7vw,90px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+  .partners .wrap{display:flex;align-items:center;gap:14px 40px;flex-wrap:wrap}
+  .pa-l{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);flex:0 0 auto;max-width:17em;line-height:1.45}
+  .pa{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 34px;flex:1;justify-content:space-between}
+  .pa li{font:400 1.45rem/1.1 var(--serif);color:var(--ink2);white-space:nowrap}
+  .calc{margin-top:0}
   .card .no{display:none}
-  .card.ph{border-radius:var(--r)}
-  .doc .pic{border-radius:4px;aspect-ratio:4/5}
-  .st-img,.lab-art figure,.gal figure{border-radius:4px}
-  .chips button,.tabs button{border-radius:4px}
-  .g-big{font:700 clamp(8rem,15vw,12rem)/.8 var(--serif);letter-spacing:-.06em}
-  .g-big small{font:600 1.05rem/1.2 var(--sans);letter-spacing:.02em}
-  .tl b,.pgroup .n,.price b{font-family:var(--serif)}
-  .qz .opt i,.qz em{font-style:normal}
-  /* anreise: valódi fotó + menetidő-tábla + három út */
+  .card.ph .no{display:none}
+  .g-big small,.lab-art .yr,.tl li:last-child b{font-style:normal}
+  /* anreise */
   .tr-top{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:stretch}
-  .tr-ph{margin:0;position:relative;border-radius:var(--r);overflow:hidden;min-height:380px;background:var(--mist)}
+  .tr-ph{margin:0;position:relative;border-radius:var(--r);overflow:hidden;min-height:400px;background:var(--mist);box-shadow:0 40px 80px -50px rgba(12,43,46,.5)}
   .tr-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .tr-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 18px;color:#fff;font-size:.95rem;background:linear-gradient(transparent,rgba(12,43,46,.78))}
-  .times{display:flex;flex-direction:column}
-  .times h3{font-size:1.3rem;margin-bottom:10px}
+  .tr-ph figcaption{position:absolute;left:16px;bottom:16px;padding:10px 16px;color:var(--ink);font-size:.9rem;background:rgba(251,250,247,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px}
+  .times{display:flex;flex-direction:column;background:var(--paper);border-radius:var(--r);padding:clamp(24px,3vw,34px);box-shadow:0 0 0 1px var(--line)}
+  .times h3{font-size:1.7rem;margin-bottom:12px}
   .times table{width:100%;border-collapse:collapse;margin-bottom:16px}
-  .times th,.times td{padding:14px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:baseline}
-  .times tr:first-child th,.times tr:first-child td{border-top:1px solid var(--ink)}
-  .times td{text-align:right;font:600 1.05rem/1.3 var(--serif);white-space:nowrap;padding-left:16px;font-variant-numeric:tabular-nums}
+  .times th,.times td{padding:13px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:baseline}
+  .times td{text-align:right;font:400 1.4rem/1.2 var(--serif);white-space:nowrap;padding-left:16px}
   .times tr:first-child td{color:var(--teal-d)}
-  .t-note{font-size:.88rem;color:var(--ink3);margin-bottom:22px;line-height:1.5}
+  .t-note{font-size:.86rem;color:var(--ink3);margin-bottom:22px;line-height:1.5}
   .t-note span{display:block}
   .times .btn{align-self:flex-start;margin-top:auto}
-  .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
-  .way{border-top:1px solid var(--line);padding-top:20px}
-  .w-l{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-d);margin-bottom:10px}
-  .way h3{font-size:1.25rem;margin-bottom:10px}
-  .way p:not(.w-l){color:var(--ink2);font-size:.98rem}
-  .way .tip{margin-top:14px;font-size:.9rem;padding:12px 14px;border-left:2px solid var(--gold);background:var(--paper);border-radius:0}
-  .res .big{font-weight:600;letter-spacing:-.035em;font-variant-numeric:normal;font-size:clamp(3rem,6vw,4.8rem)}
-  .calc{margin-top:0}
-  .bento .card:not(.ph) h3{font-size:clamp(1.12rem,1.45vw,1.32rem);line-height:1.2}
-  .card.ph h3{font-size:clamp(1.6rem,2.4vw,2.2rem)}
-  .times td{font-variant-numeric:normal;letter-spacing:0}
+  .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px);margin-top:clamp(28px,4vw,44px)}
+  .way{background:var(--paper);border-radius:var(--r);padding:26px 26px 24px;box-shadow:0 0 0 1px var(--line)}
+  .w-l{font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .w-l svg{width:20px;height:20px;color:var(--gold)}
+  .way h3{font-size:1.6rem;margin-bottom:10px}
+  .way p:not(.w-l){color:var(--ink2);font-size:.96rem}
+  .way .tip{margin-top:14px;font-size:.88rem;padding:12px 14px;border-radius:12px;background:var(--bg)}
   .blk.bio p+p{margin-top:12px}
-  .docs-box li,.docs-box span,.chips button{border-radius:4px}
-  h2{max-width:24ch}
-  .stay .pp b{white-space:nowrap;font-size:clamp(1.05rem,1.6vw,1.3rem)}
-  .f .topics span,.f .topics label,.rev-nav button,.revs-nav button{border-radius:4px}
-  .free b{white-space:nowrap;font-weight:600;font-size:1.3rem;letter-spacing:-.01em}
-  @media (max-width:400px){.free b{font-size:1.05rem}}
-  .card.ph .pr,.card .pr{border-radius:3px}
-  .steps li::before{font-style:normal;font-family:var(--serif);font-weight:600;border-radius:4px}
-  .lab-art .yr,.tl li:last-child b,.qz .opts b,.g-big small{font-style:normal}
-  .qz .opts b{font-family:var(--serif);font-weight:600;border-radius:4px}
+  .stay .pp b{white-space:nowrap}
+  .free b{white-space:nowrap}
+  @media (max-width:400px){.free b{font-size:1.25rem}}
+  /* szállás: linkek */
+  .stay-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .stay-links a{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s}
+  .stay-links a:hover{background:var(--bg)}
+  .stay-links a.p{background:var(--ink);color:var(--bg);box-shadow:none}
+  .stay-links svg{width:14px;height:14px}
+  /* WhatsApp */
+  .wa{display:inline-flex;align-items:center;gap:10px;margin-top:14px;color:#9FE3BE;text-decoration:none;font-weight:500}
+  .wa svg{width:20px;height:20px}
   @media (max-width:960px){
     .tr-top,.ways{grid-template-columns:1fr}
     .tr-ph{min-height:0;aspect-ratio:3/2}
-    .hero-ph{height:auto;aspect-ratio:4/3}
-    .s-head > p,.s-head .lead{padding-top:0}
+    .hero-ph{height:auto;aspect-ratio:4/4.4;border-radius:160px 160px 24px 24px}
+    .open-now{left:14px;bottom:14px}
+    .pa{justify-content:flex-start}
   }
   @media (max-width:640px){
-    body{font-size:17px}
-    .hero h1{font-size:clamp(2.05rem,9vw,2.6rem)}
-    h2{font-size:clamp(1.65rem,7.4vw,2.1rem)}
+    .hero h1{font-size:clamp(2.5rem,11vw,3.2rem)}
     .partners .wrap{display:block}
-    .pa-l{margin-bottom:10px;max-width:none}
-    .pa{gap:8px 20px}
-    .pa li{font-size:.92rem}
-    .g-big{font-size:7rem}
+    .pa-l{margin-bottom:12px;max-width:none}
+    .pa{gap:8px 22px}
+    .pa li{font-size:1.15rem}
+    .hero-ph{border-radius:999px 999px 22px 22px}
+    .times .btn{align-self:stretch;padding:15px 16px;font-size:.92rem}
   }
+  @media (max-width:400px){.hero .kick{letter-spacing:.1em}}
 </style>
 </head>
 <body>
@@ -886,11 +870,11 @@
 <dialog class="vbox" id="vbox" aria-label="Video"></dialog>
 <nav class="mbar" id="mbar" aria-label="Schnellkontakt"></nav>
 
-<script src="content.js?v=mxwxhnwh"></script>
-<script src="i18n.js?v=mxwxhnwh"></script>
-<script src="details.js?v=mxwxhnwh"></script>
-<script src="details-hu.js?v=mxwxhnwh"></script>
-<script src="details-en.js?v=mxwxhnwh"></script>
+<script src="content.js?v=mxwxvjxk"></script>
+<script src="i18n.js?v=mxwxvjxk"></script>
+<script src="details.js?v=mxwxvjxk"></script>
+<script src="details-hu.js?v=mxwxvjxk"></script>
+<script src="details-en.js?v=mxwxvjxk"></script>
 <script>
 (function () {
   /* nyelv: ?lang= > elmentett > német */
@@ -980,7 +964,10 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       T('p', 'hero.text', h.text, 'lead', 0, 'data-ml') +
       '<div class="cta"><a class="btn btn-p" href="#kontakt">' + T('span', 'hero.btn', h.btn) + arrow + '</a><a class="btn btn-g" href="#sparrechner">' + T('span', 'hero.btn2', h.btn2) + '</a></div>' +
       '<div class="stats">' + h.stats.map(function (s, i) { var p = 'hero.stats.' + i; return '<div' + SE.LI('hero.stats', i) + '>' + T('b', p + '.n', s.n) + T('span', p + '.l', s.l) + '</div>'; }).join('') + '</div>';
-    $('#heroArt').innerHTML = '<figure class="hero-ph">' + SE.IMG('hero.img', h.img, h.alt, 'fetchpriority="high" width="720" height="1080"') + '</figure>';
+    var bud = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Budapest' })), wd = bud.getDay(), hr = bud.getHours() + bud.getMinutes() / 60, ymd = bud.getFullYear() + '-' + ('0' + (bud.getMonth() + 1)).slice(-2) + '-' + ('0' + bud.getDate()).slice(-2);
+    var hol = (d.contact.closed || []).some(function (x) { return ymd >= x.from && ymd <= x.to; }), endH = wd >= 1 && wd <= 5 ? 18 : wd === 6 ? 14 : 0, isOpen = !hol && endH && hr >= 8 && hr < endH;
+    var openHtml = '<div class="open-now' + (isOpen ? '' : ' off') + '" role="status"><i aria-hidden="true"></i><div><b>' + esc(hol ? U.openHol : isOpen ? U.openYes : U.openNo) + '</b><span>' + esc(hol ? U.openHolT : isOpen ? U.openTill.replace('{h}', endH) : U.openNext) + '</span></div></div>';
+    $('#heroArt').innerHTML = '<figure class="hero-ph">' + SE.IMG('hero.img', h.img, h.alt, 'fetchpriority="high" width="720" height="1080"') + '</figure>' + openHtml;
     var pa = d.partners || { items: [] };
     $('#marq').innerHTML = '<p class="pa-l" data-p="partners.label">' + esc(pa.label) + '</p><ul class="pa">' + pa.items.map(function (x, i) { return '<li' + SE.LI('partners.items', i) + ' data-p="partners.items.' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul>';
 
@@ -1094,20 +1081,24 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       T('h3', 'guarantee.ctrlTitle', g.ctrlTitle) + '<ul>' + g.ctrl.map(function (x, i) { return '<li' + SE.LI('guarantee.ctrl', i) + ' data-p="guarantee.ctrl.' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul></div></div>';
 
     /* anreise */
+    var WICO = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M5 11h14"/><circle cx="8" cy="13.5" r=".8"/><circle cx="16" cy="13.5" r=".8"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 19l-2 2M15 19l2 2M9 13h.01M15 13h.01"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10.5 13.5L3 11l1.5-1.5 8 .5 4-4a2 2 0 0 1 3 3l-4 4 .5 8L14.5 22 12 14.5l-3 3V20l-1.5 1.5-1-3.5-3.5-1L4.5 15.5H7z"/></svg>'];
     var tr = d.travel, maps = 'https://www.google.com/maps/dir/?api=1&destination=47.6787500,17.6160556';
     $('#travel').innerHTML = '<div class="s-head"><div><p class="kick" data-p="travel.kicker">' + esc(tr.kicker) + '</p>' + T('h2', 'travel.title', tr.title, '', 1) + '</div>' + T('p', 'travel.text', tr.text || '', '', 0, 'data-ml') + '</div>' +
       '<div class="tr-top"><figure class="tr-ph rv">' + SE.IMG('travel.photo', tr.photo, tr.photoAlt, 'loading="lazy" width="1800" height="1200"') + '<figcaption data-p="travel.photoCap">' + esc(tr.photoCap) + '</figcaption></figure>' +
       '<div class="times rv">' + T('h3', 'travel.timesTitle', tr.timesTitle) + '<table><tbody>' + (tr.times || []).map(function (x, i) { var p = 'travel.times.' + i; return '<tr' + SE.LI('travel.times', i) + '><th scope="row" data-p="' + p + '.from">' + esc(x.from) + '</th><td data-p="' + p + '.t">' + esc(x.t) + '</td></tr>'; }).join('') + '</tbody></table>' +
         '<p class="t-note"><span data-p="travel.timesNote">' + esc(tr.timesNote) + '</span> <span data-p="travel.gps">' + esc(tr.gps) + '</span></p>' +
         '<a class="btn btn-p" href="' + maps + '" target="_blank" rel="noopener">' + esc(U.route) + arrow + '</a></div></div>' +
-      '<div class="ways">' + tr.tabs.map(function (x, i) { var p = 'travel.tabs.' + i; return '<div class="way rv"' + SE.LI('travel.tabs', i) + '><p class="w-l" data-p="' + p + '.label">' + esc(x.label) + '</p>' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + T('p', p + '.tip', x.tip, 'tip') + '</div>'; }).join('') + '</div>';
+      '<div class="ways">' + tr.tabs.map(function (x, i) { var p = 'travel.tabs.' + i; return '<div class="way rv"' + SE.LI('travel.tabs', i) + '><p class="w-l">' + WICO[i % 3] + '<span data-p="' + p + '.label">' + esc(x.label) + '</span></p>' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + T('p', p + '.tip', x.tip, 'tip') + '</div>'; }).join('') + '</div>';
 
     /* unterkunft */
     var sy = d.stay;
     $('#stay').innerHTML = '<div class="s-head"><div><p class="kick" data-p="stay.kicker">' + esc(sy.kicker) + '</p>' + T('h2', 'stay.title', sy.title, '', 1) + '</div>' + T('p', 'stay.text', sy.text, '', 0, 'data-ml') + '</div>' +
       '<div class="stays">' + sy.items.map(function (x, i) { var p = 'stay.items.' + i;
         return '<article class="stay rv"' + SE.LI('stay.items', i) + '><figure>' + SE.IMG(p + '.img', x.img, x.alt) + '</figure><div class="in">' + T('h3', p + '.name', x.name) + '<p class="meta">' + T('span', p + '.addr', x.addr) + ' · ' + T('span', p + '.dist', x.dist) + '</p>' + T('p', p + '.text', x.text, '', 0, 'data-ml') +
-          '<div class="pp"><div><small>' + esc(U.single) + '</small>' + T('b', p + '.single', x.single) + '</div><div><small>' + esc(U.double) + '</small>' + T('b', p + '.double', x.double) + '</div></div><p class="stay-note">' + esc(U.perNight) + '</p></div></article>'; }).join('') + '</div>';
+          '<div class="pp"><div><small>' + esc(U.single) + '</small>' + T('b', p + '.single', x.single) + '</div><div><small>' + esc(U.double) + '</small>' + T('b', p + '.double', x.double) + '</div></div><p class="stay-note">' + esc(U.perNight) + '</p><div class="stay-links">' + '<a class="p" href="#kontakt" data-book="' + esc(x.name) + '">' + esc(U.stayBook) + '</a>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(U.stayWeb) + ' ↗</a>' : '') + '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.name + ', ' + x.addr) + '" target="_blank" rel="noopener">' + esc(U.stayMap) + ' ↗</a></div></div></article>'; }).join('') + '</div>';
+
+    var stEl = $('#stay');
+    if (!stEl._b) { stEl._b = 1; stEl.addEventListener('click', function (e) { var a = e.target.closest('[data-book]'); if (!a || SE.edit) return; e.preventDefault(); var v = document.querySelector('#msgVis'); if (v) v.value = ''; window._fill(window._d.ui.stayMsg.replace('{n}', a.dataset.book), 3); document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' }); setTimeout(function () { var m = document.querySelector('#msgVis'); if (m) { m.focus({ preventScroll: true }); m.setSelectionRange(m.value.length, m.value.length); } }, 700); }); }
 
     /* team */
     var tm = d.team; window._tf = window._tf || 'alle';
@@ -1179,7 +1170,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       '<div class="ct-list"><div><span class="l">' + esc(U.hu) + '</span><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a><br><a href="' + SE.tel(c.phone2) + '">' + T('span', 'contact.phone2', c.phone2) + '</a><br><a href="' + SE.tel(c.mobile) + '">' + T('span', 'contact.mobile', c.mobile) + '</a></div>' +
       '<div><span class="l">' + esc(U.email) + '</span><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a><span class="l" style="margin-top:18px">' + esc(U.addr) + '</span>' + T('span', 'contact.address', c.address) + '</div>' +
       '<div style="grid-column:1/-1"><span class="l">' + esc(U.phoneHrs) + '</span><div class="hrs">' + c.hours.map(function (x, i) { var p = 'contact.hours.' + i; return '<div' + SE.LI('contact.hours', i) + '>' + T('span', p + '.d', x.d) + T('span', p + '.h', x.h) + '</div>'; }).join('') + '</div></div></div>' +
-      '<a class="route" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + mapQ + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>' + esc(U.route) + '</a>';
+      (c.whatsapp ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + c.whatsapp.replace(/\D/g, '') + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>' + esc(U.whatsapp) + ' · ' + esc(c.whatsapp) + '</a><br>' : '') + '<a class="route" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + mapQ + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>' + esc(U.route) + '</a>';
     var F = U.form, form = $('#form'), keep = form.querySelector('#msgVis') ? form.querySelector('#msgVis').value : '';
     form.innerHTML = '<h3 id="formT">' + esc(F.title) + '</h3><fieldset class="topics"><legend>' + esc(F.legend) + '</legend>' +
       F.topics.map(function (t, i) { return '<label><input type="radio" name="topic" value="' + esc(t) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(t) + '</span></label>'; }).join('') + '</fieldset>' +
@@ -1264,7 +1255,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     document.querySelectorAll('.rv:not(.in)').forEach(function (el) { if (window._rvObs && !SE.edit) window._rvObs.observe(el); else el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mxwxhnwh"></script>
-<script src="engine/se-core.js?v=mxwxhnwh"></script>
+<script src="engine/se-config.js?v=mxwxvjxk"></script>
+<script src="engine/se-core.js?v=mxwxvjxk"></script>
 </body>
 </html>
