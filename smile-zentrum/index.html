@@ -820,9 +820,7 @@
 
   <section class="calc pad" id="sparrechner" aria-labelledby="calcT"><div class="wrap" id="calc"></div></section>
 
-  <section class="pad" id="implantat-check"><div class="wrap quiz-w" id="quizW"></div></section>
-
-  <section class="pad" id="behandlungen" style="padding-top:0"><div class="wrap">
+  <section class="pad" id="behandlungen"><div class="wrap">
     <div class="s-head" id="svcHead"></div>
     <div class="bento" id="svc"></div>
   </div></section>
@@ -870,11 +868,11 @@
 <dialog class="vbox" id="vbox" aria-label="Video"></dialog>
 <nav class="mbar" id="mbar" aria-label="Schnellkontakt"></nav>
 
-<script src="content.js?v=mxwxvjxk"></script>
-<script src="i18n.js?v=mxwxvjxk"></script>
-<script src="details.js?v=mxwxvjxk"></script>
-<script src="details-hu.js?v=mxwxvjxk"></script>
-<script src="details-en.js?v=mxwxvjxk"></script>
+<script src="content.js?v=mxwy0u1o"></script>
+<script src="i18n.js?v=mxwy0u1o"></script>
+<script src="details.js?v=mxwy0u1o"></script>
+<script src="details-hu.js?v=mxwy0u1o"></script>
+<script src="details-en.js?v=mxwy0u1o"></script>
 <script>
 (function () {
   /* nyelv: ?lang= > elmentett > német */
@@ -1020,34 +1018,6 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
           var dd = window._d, list = dd.calc.items.map(function (x, i) { return window._cq[i] ? window._cq[i] + '× ' + x.name : ''; }).filter(Boolean);
           if (list.length) window._fill(dd.ui.calcMsg.replace('{list}', list.join(', ')), 0);
         }
-      });
-    }
-
-    /* implantat-check */
-    var qz = d.quiz; window._qz = window._qz || { i: 0, a: [] };
-    $('#quizW').innerHTML = '<div><p class="kick" data-p="quiz.kicker">' + esc(qz.kicker) + '</p>' + T('h2', 'quiz.title', qz.title, '', 1) + T('p', 'quiz.text', qz.text, 'lead', 0, 'data-ml style="margin-top:22px"') + '</div><div class="qz" id="qz" aria-live="polite"></div>';
-    function quizDraw() {
-      var Q = window._qz, dd = window._d, z = dd.quiz, u = dd.ui.quiz, n = z.items.length, el = $('#qz'); if (!el) return;
-      if (Q.i >= n) {
-        el.innerHTML = '<div class="prog"><i style="width:100%"></i></div><div class="done"><h3>✓</h3><p>' + esc(z.done) + '</p><ul class="sum">' + z.items.map(function (x, i) { return '<li>' + esc(x.q) + ' <b>' + esc(x.a[Q.a[i]] || '–') + '</b></li>'; }).join('') + '</ul>' +
-          '<a class="btn btn-t" href="#kontakt" data-qsend>' + esc(u.send) + arrow + '</a></div><div class="nav"><button type="button" data-qback>← ' + esc(u.back) + '</button><button type="button" data-qreset>' + esc(u.restart) + '</button></div>';
-        return;
-      }
-      var it = z.items[Q.i];
-      el.innerHTML = '<div class="prog"><i style="width:' + (Q.i / n * 100) + '%"></i></div><p class="st">' + esc(u.step.replace('{n}', Q.i + 1).replace('{t}', n)) + '</p><h3>' + esc(it.q) + '</h3>' +
-        '<div class="opts">' + it.a.map(function (a, j) { return '<button type="button" data-qa="' + j + '" aria-pressed="' + (Q.a[Q.i] === j) + '"><b>' + 'ABCD'[j] + '</b>' + esc(a) + '</button>'; }).join('') + '</div>' +
-        '<div class="nav"><button type="button" data-qback' + (Q.i ? '' : ' disabled') + '>← ' + esc(u.back) + '</button><button type="button" data-qnext' + (Q.a[Q.i] != null ? '' : ' disabled') + '>' + esc(u.next) + ' →</button></div>';
-    }
-    window._quizDraw = quizDraw; quizDraw();
-    var qw = $('#quizW');
-    if (!qw._b) { qw._b = 1;
-      qw.addEventListener('click', function (e) {
-        var Q = window._qz, b;
-        if ((b = e.target.closest('[data-qa]'))) { Q.a[Q.i] = +b.dataset.qa; Q.i++; window._quizDraw(); return; }
-        if (e.target.closest('[data-qnext]')) { Q.i++; window._quizDraw(); return; }
-        if (e.target.closest('[data-qback]')) { Q.i = Math.max(0, Q.i - 1); window._quizDraw(); return; }
-        if (e.target.closest('[data-qreset]')) { window._qz = { i: 0, a: [] }; window._quizDraw(); return; }
-        if (e.target.closest('[data-qsend]')) { var dd = window._d; window._fill(dd.ui.quiz.msgIntro + ' ' + dd.quiz.items.map(function (x, i) { return x.q + ' ' + (x.a[Q.a[i]] || '–'); }).join(' | '), 0); }
       });
     }
 
@@ -1255,7 +1225,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     document.querySelectorAll('.rv:not(.in)').forEach(function (el) { if (window._rvObs && !SE.edit) window._rvObs.observe(el); else el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mxwxvjxk"></script>
-<script src="engine/se-core.js?v=mxwxvjxk"></script>
+<script src="engine/se-config.js?v=mxwy0u1o"></script>
+<script src="engine/se-core.js?v=mxwy0u1o"></script>
 </body>
 </html>
