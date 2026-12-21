@@ -794,6 +794,27 @@
     .times .btn{align-self:stretch;padding:15px 16px;font-size:.92rem}
   }
   @media (max-width:400px){.hero .kick{letter-spacing:.1em}}
+  /* magazin */
+  .mag{background:linear-gradient(180deg,var(--bg),var(--mist) 55%,var(--bg))}
+  .mag-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,6vw,96px);align-items:center}
+  .mag-cover{display:block;position:relative;max-width:420px;justify-self:center;border-radius:6px 14px 14px 6px;overflow:hidden;transform:perspective(1400px) rotateY(-9deg) rotateX(2deg);box-shadow:-2px 0 0 rgba(0,0,0,.08),30px 50px 80px -30px rgba(12,43,46,.55),0 0 0 1px rgba(12,43,46,.08);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+  .mag-cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.15) 40%,transparent);z-index:1}
+  .mag-cover:hover{transform:perspective(1400px) rotateY(-2deg) translateY(-6px);box-shadow:20px 60px 90px -30px rgba(12,43,46,.55)}
+  .mag-cover img{width:100%;height:auto}
+  .mag-lang{font-size:.88rem;color:var(--ink3);margin-top:10px}
+  .mag-toc{list-style:none;margin:28px 0 30px;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+  .mag-toc li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .mag-toc .n{font:400 1.2rem/1 var(--serif);color:var(--gold);width:1.2em}
+  .mag-toc .t{flex:1;font-size:.97rem}
+  .mag-toc .pg{font-size:.82rem;color:var(--ink3)}
+  .mag-pages{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(50px,7vw,90px)}
+  .mag-page{text-decoration:none;color:inherit}
+  .mag-page figure{margin:0 0 12px;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(12,43,46,.5),0 0 0 1px var(--line);background:#fff}
+  .mag-page img{width:100%;height:auto;transition:transform .8s var(--ease)}
+  .mag-page:hover img{transform:scale(1.035)}
+  .mag-page span{font-size:.92rem;color:var(--ink2)}
+  @media (max-width:960px){.mag-grid{grid-template-columns:1fr}.mag-cover{max-width:300px}}
+  @media (max-width:640px){.mag-toc{grid-template-columns:1fr}.mag-pages{grid-template-columns:1fr 1fr}.mag-pages a:last-child{display:none}}
 </style>
 </head>
 <body>
@@ -854,6 +875,8 @@
 
   <section class="pad" id="ratgeber"><div class="wrap" id="blogW"></div></section>
 
+  <section class="mag pad" id="magazin"><div class="wrap" id="magW"></div></section>
+
   <section class="pad" id="faq" style="padding-top:0"><div class="wrap" id="faqW"></div></section>
 
   <section class="contact pad" id="kontakt"><div class="wrap ct-grid">
@@ -868,11 +891,11 @@
 <dialog class="vbox" id="vbox" aria-label="Video"></dialog>
 <nav class="mbar" id="mbar" aria-label="Schnellkontakt"></nav>
 
-<script src="content.js?v=mxwy4jxm"></script>
-<script src="i18n.js?v=mxwy4jxm"></script>
-<script src="details.js?v=mxwy4jxm"></script>
-<script src="details-hu.js?v=mxwy4jxm"></script>
-<script src="details-en.js?v=mxwy4jxm"></script>
+<script src="content.js?v=mxx0y64x"></script>
+<script src="i18n.js?v=mxx0y64x"></script>
+<script src="details.js?v=mxx0y64x"></script>
+<script src="details-hu.js?v=mxx0y64x"></script>
+<script src="details-en.js?v=mxx0y64x"></script>
 <script>
 (function () {
   /* nyelv: ?lang= > elmentett > német */
@@ -1067,6 +1090,14 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
         return '<article class="stay rv"' + SE.LI('stay.items', i) + '><figure>' + SE.IMG(p + '.img', x.img, x.alt) + '</figure><div class="in">' + T('h3', p + '.name', x.name) + '<p class="meta">' + T('span', p + '.addr', x.addr) + ' · ' + T('span', p + '.dist', x.dist) + '</p>' + T('p', p + '.text', x.text, '', 0, 'data-ml') +
           '<div class="pp"><div><small>' + esc(U.single) + '</small>' + T('b', p + '.single', x.single) + '</div><div><small>' + esc(U.double) + '</small>' + T('b', p + '.double', x.double) + '</div></div><p class="stay-note">' + esc(U.perNight) + '</p><div class="stay-links">' + '<a class="p" href="tel:' + esc(LG === 'de' ? d.contact.free[0].tel : d.contact.phone.replace(/\s/g, '')) + '">' + phone + esc(U.stayBook) + '</a>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(U.stayWeb) + ' ↗</a>' : '') + '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.name + ', ' + x.addr) + '" target="_blank" rel="noopener">' + esc(U.stayMap) + ' ↗</a></div></div></article>'; }).join('') + '</div>';
 
+    /* magazin */
+    var mg = d.magazin;
+    if (mg) $('#magW').innerHTML = '<div class="mag-grid"><a class="mag-cover rv" href="' + esc(mg.pdf) + '" target="_blank" rel="noopener" aria-label="' + esc(mg.read) + '">' + SE.IMG('magazin.cover', mg.cover, mg.coverAlt, 'loading="lazy" width="910" height="1287"') + '</a>' +
+      '<div><p class="kick" data-p="magazin.kicker">' + esc(mg.kicker) + '</p>' + T('h2', 'magazin.title', mg.title, '', 1) + T('p', 'magazin.text', mg.text, 'lead', 0, 'data-ml') + (mg.lang ? '<p class="mag-lang">' + esc(mg.lang) + '</p>' : '') +
+      '<ol class="mag-toc">' + mg.chapters.map(function (x, i) { var p = 'magazin.chapters.' + i; return '<li' + SE.LI('magazin.chapters', i) + '><span class="n">' + (i + 1) + '</span>' + T('span', p + '.t', x.t, 't') + '<span class="pg">' + esc(x.p) + '</span></li>'; }).join('') + '</ol>' +
+      '<div class="cta"><a class="btn btn-p" href="' + esc(mg.pdf) + '" target="_blank" rel="noopener">' + esc(mg.read) + arrow + '</a><a class="btn btn-g" href="' + esc(mg.pdf) + '" download>' + esc(mg.dl) + '</a></div></div></div>' +
+      '<div class="mag-pages">' + mg.pages.map(function (x, i) { var p = 'magazin.pages.' + i; return '<a class="mag-page rv" href="' + esc(mg.pdf) + '#page=' + x.n + '" target="_blank" rel="noopener"' + SE.LI('magazin.pages', i) + '><figure>' + SE.IMG(p + '.img', x.img, x.t, 'loading="lazy" width="1100" height="778"') + '</figure>' + T('span', p + '.t', x.t) + '</a>'; }).join('') + '</div>';
+
     /* team */
     var tm = d.team; window._tf = window._tf || 'alle';
     $('#teamW').innerHTML = '<div class="s-head"><div><p class="kick" data-p="team.kicker">' + esc(tm.kicker) + '</p>' + T('h2', 'team.title', tm.title, '', 1) + '</div>' + T('p', 'team.text', tm.text, '', 0, 'data-ml') + '</div>' +
@@ -1151,7 +1182,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
 
     /* lábléc + impresszum */
     $('#foot').innerHTML = '<div class="ft"><div><img src="assets/smilezentrum-logo.webp" alt="Smile Zentrum Zahnklinik" width="284" height="126" loading="lazy">' + T('p', 'footer.text', d.footer.text, '', 0, 'data-ml') + '</div>' +
-      '<div><h4>' + esc(U.clinic) + '</h4><ul>' + d.menu.map(function (m) { return '<li><a href="' + esc(m.href) + '">' + esc(m.label) + '</a></li>'; }).join('') + '<li><a href="#gyor">' + esc(d.gyor.kicker) + '</a></li><li><a href="#videos">' + esc(d.videos.kicker) + '</a></li></ul></div>' +
+      '<div><h4>' + esc(U.clinic) + '</h4><ul>' + d.menu.map(function (m) { return '<li><a href="' + esc(m.href) + '">' + esc(m.label) + '</a></li>'; }).join('') + '<li><a href="#gyor">' + esc(d.gyor.kicker) + '</a></li><li><a href="#magazin">' + esc(d.magazin.kicker) + '</a></li><li><a href="#videos">' + esc(d.videos.kicker) + '</a></li></ul></div>' +
       '<div><h4>' + esc(U.contactH) + '</h4><ul><li><a href="' + SE.tel(c.phone) + '">' + esc(c.phone) + '</a></li><li><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></li><li><span style="font-size:.92rem;color:var(--ink2)">' + esc(c.address) + '</span></li></ul></div>' +
       '<div><h4>' + esc(U.legal) + '</h4><ul><li><button type="button" data-imp>' + esc(U.imprint) + '</button></li><li><button type="button" data-imp>' + esc(U.privacy) + '</button></li><li><a href="https://www.facebook.com/smilezentrum" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@smilezentrumzahnkliniktv9635" target="_blank" rel="noopener">YouTube</a></li></ul></div></div>' +
       '<div class="fb"><span>© ' + new Date().getFullYear() + ' Smile Zentrum Zahnklinik, Győr</span><span><a href="?lang=de" data-l="de">Deutsch</a> · <a href="?lang=hu" data-l="hu">Magyar</a> · <a href="?lang=en" data-l="en">English</a> · <a class="flogin" href="' + SE.dir('admin/') + '" rel="nofollow">' + esc(U.login) + '</a></span></div>';
@@ -1222,7 +1253,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     document.querySelectorAll('.rv:not(.in)').forEach(function (el) { if (window._rvObs && !SE.edit) window._rvObs.observe(el); else el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mxwy4jxm"></script>
-<script src="engine/se-core.js?v=mxwy4jxm"></script>
+<script src="engine/se-config.js?v=mxx0y64x"></script>
+<script src="engine/se-core.js?v=mxx0y64x"></script>
 </body>
 </html>

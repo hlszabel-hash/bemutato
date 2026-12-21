@@ -353,6 +353,29 @@ window.SE_DEFAULTS = {
       { key: "erfahrungen", title: "Erfahrungen mit ungarischen Zahnärzten", text: "Fünf Patientinnen und Patienten berichten, was für sie den Unterschied macht.", img: "assets/foto/empfang-2.webp", alt: "Empfang mit Mitarbeiterinnen und Patienten" }
     ]
   },
+  magazin: {
+    kicker: "Dental Magazin",
+    title: "Das Smile Zentrum Magazin",
+    text: "Über 100 Seiten über unsere Klinik, das Ärzteteam und das Zahnlabor – dazu ein Reiseführer für Győr mit Stadtplan, Insider-Tipps und Übernachtungstipps, Patientenberichte und zum Entspannen sogar ein Gulasch-Rezept.",
+    lang: "",
+    pdf: "https://smilezentrum.hu/wp-content/uploads/2025/03/Smile_Zentrum_Magazin_2025_0226_v2.pdf",
+    cover: "assets/foto/magazin-cover.webp", coverAlt: "Titelseite des Smile Zentrum Magazins",
+    read: "Magazin online lesen", dl: "Als PDF herunterladen (13 MB)",
+    chapters: [
+      { t: "Die Smile Zentrum Zahnklinik", p: "6" },
+      { t: "Bildergalerie – Impressionen", p: "8" },
+      { t: "Aus dem Sprechzimmer", p: "10" },
+      { t: "Willkommen in Győr", p: "42" },
+      { t: "Reiseführer", p: "66" },
+      { t: "Patienten berichten", p: "72" },
+      { t: "Entspannen", p: "84" }
+    ],
+    pages: [
+      { img: "assets/foto/magazin-klinik.webp", t: "Die Smile Zentrum Zahnklinik", n: 4 },
+      { img: "assets/foto/magazin-allon4.webp", t: "Feste Zähne mit All-on-4", n: 9 },
+      { img: "assets/foto/magazin-gyor.webp", t: "Spaziergang zur historischen Innenstadt", n: 26 }
+    ]
+  },
   faq: {
     kicker: "Häufige Fragen",
     title: "Wichtiges auf einen Blick",

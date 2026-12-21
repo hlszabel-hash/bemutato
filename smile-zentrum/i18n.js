@@ -213,6 +213,14 @@ window.SZ_I18N = {
         { title: "Tapasztalatok magyar fogorvosokkal", text: "Öt páciens meséli el, mi tette számukra pozitívvá a kezelést.", alt: "Recepció munkatársakkal és páciensekkel" }
       ]
     },
+    magazin: {
+      kicker: "Magazin", title: "A Smile Zentrum magazinja",
+      text: "Több mint 100 oldal a klinikáról, az orvoscsapatról és a fogtechnikai laborról – mellé győri útikalauz várostérképpel, bennfentes tippekkel és szállásajánlóval, pácienstörténetek, sőt egy gulyásrecept is.",
+      lang: "A magazin német nyelvű.",
+      read: "Magazin online", dl: "Letöltés PDF-ben (13 MB)",
+      chapters: [{ t: "A Smile Zentrum fogászati klinika" }, { t: "Képgaléria" }, { t: "A rendelőből" }, { t: "Üdvözöljük Győrben" }, { t: "Útikalauz" }, { t: "Pácienseink mesélik" }, { t: "Kikapcsolódás" }],
+      pages: [{ t: "A Smile Zentrum fogászati klinika" }, { t: "Fix fogak All-on-4 módszerrel" }, { t: "Séta a történelmi belvárosba" }]
+    },
     faq: {
       kicker: "Gyakori kérdések", title: "A legfontosabb információk egy helyen",
       items: [
@@ -447,6 +455,14 @@ window.SZ_I18N = {
         { title: "“I got my smile back in Hungary”", text: "Christian Dietachmair tells of his dental visit abroad.", alt: "Patient and staff at reception" },
         { title: "Experiences with Hungarian dentists", text: "Five patients describe what made the difference for them.", alt: "Reception with staff and patients" }
       ]
+    },
+    magazin: {
+      kicker: "Magazine", title: "The Smile Zentrum magazine",
+      text: "Over 100 pages about our clinic, the dental team and the lab – plus a Győr travel guide with city map, insider tips and places to stay, patient stories and even a goulash recipe.",
+      lang: "The magazine is in German.",
+      read: "Read the magazine online", dl: "Download PDF (13 MB)",
+      chapters: [{ t: "The Smile Zentrum dental clinic" }, { t: "Photo gallery" }, { t: "From the surgery" }, { t: "Welcome to Győr" }, { t: "Travel guide" }, { t: "Patient stories" }, { t: "Time to relax" }],
+      pages: [{ t: "The Smile Zentrum dental clinic" }, { t: "Fixed teeth with All-on-4" }, { t: "A walk to the historic old town" }]
     },
     faq: {
       kicker: "FAQ", title: "Important information at a glance",
