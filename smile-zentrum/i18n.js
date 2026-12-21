@@ -5,7 +5,7 @@ window.SZ_I18N = {
     partners: { label: "Partnereink anyagai és implantátumai" },
     meta: { title: "Fogászat Győrben – Smile Zentrum | Implantátum és fogpótlás", description: "Fogászati klinika Győrben, 1997 óta: implantátum 470 €-tól, korona 210 €-tól, saját fogtechnikai labor, 5 év garancia. Ingyenes első konzultáció." },
     notice: { text: "Karácsonyi nyitvatartás: 2026.12.19. és 2027.01.03. között zárva – sürgős esetben telefonos bejelentkezéssel december 21–23. és 28–30. között 8–17 óráig fogadunk." },
-    menu: [{ label: "Kezelések" }, { label: "Árak" }, { label: "Csapat" }, { label: "Utazás és szállás" }, { label: "Tudástár" }, { label: "Kapcsolat" }],
+    menu: [{ label: "Kezelések" }, { label: "Árak" }, { label: "Csapat" }, { label: "Utazás és szállás" }, { label: "Tudástár" }, { label: "Magazin" }, { label: "Kapcsolat" }],
     ui: {
       skip: "Ugrás a tartalomra", menuOpen: "Menü megnyitása", menuClose: "Menü bezárása", noticeClose: "Értesítés bezárása", lang: "Nyelv",
       hotSmall: "Telefon", topCta: "Időpontot kérek", more: "Részletek", read: "Tovább olvasom", close: "Bezárás",
@@ -217,9 +217,8 @@ window.SZ_I18N = {
       kicker: "Magazin", title: "A Smile Zentrum magazinja",
       text: "Több mint 100 oldal a klinikáról, az orvoscsapatról és a fogtechnikai laborról – mellé győri útikalauz várostérképpel, bennfentes tippekkel és szállásajánlóval, pácienstörténetek, sőt egy gulyásrecept is.",
       lang: "A magazin német nyelvű.",
-      read: "Magazin online", dl: "Letöltés PDF-ben (13 MB)",
-      chapters: [{ t: "A Smile Zentrum fogászati klinika" }, { t: "Képgaléria" }, { t: "A rendelőből" }, { t: "Üdvözöljük Győrben" }, { t: "Útikalauz" }, { t: "Pácienseink mesélik" }, { t: "Kikapcsolódás" }],
-      pages: [{ t: "A Smile Zentrum fogászati klinika" }, { t: "Fix fogak All-on-4 módszerrel" }, { t: "Séta a történelmi belvárosba" }]
+      read: "Magazin online", dl: "Letöltés PDF-ben (13 MB)", jump: "Ugrás ide", hint: "Lapozáshoz kattintson az oldalra, húzza el, vagy használja a nyílbillentyűket.", page: "Oldal", prev: "Előző oldal", next: "Következő oldal",
+      chapters: [{ t: "A Smile Zentrum fogászati klinika" }, { t: "Képgaléria" }, { t: "A rendelőből" }, { t: "Üdvözöljük Győrben" }, { t: "Útikalauz" }, { t: "Pácienseink mesélik" }, { t: "Kikapcsolódás" }]
     },
     faq: {
       kicker: "Gyakori kérdések", title: "A legfontosabb információk egy helyen",
@@ -248,7 +247,7 @@ window.SZ_I18N = {
     partners: { label: "Materials and implants from our partners" },
     meta: { title: "Dental Clinic Hungary – Smile Zentrum Győr | Implants & Crowns", description: "Dental clinic in Győr, 30 minutes from the Austrian border: implants from €470, crowns from €210, own dental lab, 5-year guarantee, German-speaking team since 1997. Free first consultation." },
     notice: { text: "Christmas opening hours: closed from 19 Dec 2026 to 3 Jan 2027 – emergencies by phone appointment on 21–23 and 28–30 December, 8 am–5 pm." },
-    menu: [{ label: "Treatments" }, { label: "Prices" }, { label: "Team" }, { label: "Your stay" }, { label: "Guide" }, { label: "Contact" }],
+    menu: [{ label: "Treatments" }, { label: "Prices" }, { label: "Team" }, { label: "Your stay" }, { label: "Guide" }, { label: "Magazine" }, { label: "Contact" }],
     ui: {
       skip: "Skip to content", menuOpen: "Open menu", menuClose: "Close menu", noticeClose: "Close notice", lang: "Language",
       hotSmall: "Free call from Austria", topCta: "Book a consultation", more: "Learn more", read: "Read more", close: "Close",
@@ -460,9 +459,8 @@ window.SZ_I18N = {
       kicker: "Magazine", title: "The Smile Zentrum magazine",
       text: "Over 100 pages about our clinic, the dental team and the lab – plus a Győr travel guide with city map, insider tips and places to stay, patient stories and even a goulash recipe.",
       lang: "The magazine is in German.",
-      read: "Read the magazine online", dl: "Download PDF (13 MB)",
-      chapters: [{ t: "The Smile Zentrum dental clinic" }, { t: "Photo gallery" }, { t: "From the surgery" }, { t: "Welcome to Győr" }, { t: "Travel guide" }, { t: "Patient stories" }, { t: "Time to relax" }],
-      pages: [{ t: "The Smile Zentrum dental clinic" }, { t: "Fixed teeth with All-on-4" }, { t: "A walk to the historic old town" }]
+      read: "Read the magazine online", dl: "Download PDF (13 MB)", jump: "Jump to", hint: "Click a page, swipe or use the arrow keys to turn pages.", page: "Page", prev: "Previous page", next: "Next page",
+      chapters: [{ t: "The Smile Zentrum dental clinic" }, { t: "Photo gallery" }, { t: "From the surgery" }, { t: "Welcome to Győr" }, { t: "Travel guide" }, { t: "Patient stories" }, { t: "Time to relax" }]
     },
     faq: {
       kicker: "FAQ", title: "Important information at a glance",

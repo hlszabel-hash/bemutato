@@ -16,6 +16,7 @@ window.SE_DEFAULTS = {
     { label: "Team", href: "#team" },
     { label: "Ihr Aufenthalt", href: "#anreise" },
     { label: "Ratgeber", href: "#ratgeber" },
+    { label: "Magazin", href: "#magazin" },
     { label: "Kontakt", href: "#kontakt" }
   ],
   ui: {
@@ -360,7 +361,7 @@ window.SE_DEFAULTS = {
     lang: "",
     pdf: "https://smilezentrum.hu/wp-content/uploads/2025/03/Smile_Zentrum_Magazin_2025_0226_v2.pdf",
     cover: "assets/foto/magazin-cover.webp", coverAlt: "Titelseite des Smile Zentrum Magazins",
-    read: "Magazin online lesen", dl: "Als PDF herunterladen (13 MB)",
+    read: "Magazin online lesen", dl: "Als PDF herunterladen (13 MB)", jump: "Direkt zu", hint: "Zum Blättern auf die Seite klicken, wischen oder die Pfeiltasten nutzen.", page: "Seite", prev: "Vorherige Seite", next: "Nächste Seite", count: 104,
     chapters: [
       { t: "Die Smile Zentrum Zahnklinik", p: "6" },
       { t: "Bildergalerie – Impressionen", p: "8" },
@@ -369,11 +370,6 @@ window.SE_DEFAULTS = {
       { t: "Reiseführer", p: "66" },
       { t: "Patienten berichten", p: "72" },
       { t: "Entspannen", p: "84" }
-    ],
-    pages: [
-      { img: "assets/foto/magazin-klinik.webp", t: "Die Smile Zentrum Zahnklinik", n: 4 },
-      { img: "assets/foto/magazin-allon4.webp", t: "Feste Zähne mit All-on-4", n: 9 },
-      { img: "assets/foto/magazin-gyor.webp", t: "Spaziergang zur historischen Innenstadt", n: 26 }
     ]
   },
   faq: {
@@ -416,3 +412,28 @@ window.SE_DEFAULTS = {
     text: "Zahnklinik in Győr für Patientinnen und Patienten aus Österreich, Deutschland und der Schweiz."
   }
 };
+
+/* ---------- Árlista: EGYETLEN forrás (admin › Árlista) ----------
+   Ebből jön az árlista, a kezeléskártyák „ab …” ára és a Sparrechner. A szöveges ár nyelvenként
+   automatikusan készül (ab 470 € / 470 €-tól / from €470). kind: from | fixed | range | free | ask */
+window.SE_DEFAULTS.pricing = { "updated": "2026-12-01", "groups": [ { "id": "diagnose-vorsorge", "title": { "de": "Diagnose & Vorsorge", "hu": "Diagnosztika és megelőzés", "en": "Diagnosis & prevention" }, "items": [ { "id": "voruntersuchung-kostenvoranschlag", "name": { "de": "Voruntersuchung & Kostenvoranschlag", "hu": "Első vizsgálat és árajánlat", "en": "First examination & quote" }, "kind": "free", "price": null, "to": null, "cmp": null, "calc": false, "qty": 0 }, { "id": "digitale-panorama-rontgenaufnahme", "name": { "de": "Digitale Panorama-Röntgenaufnahme", "hu": "Digitális panoráma-röntgen", "en": "Digital panoramic X-ray" }, "kind": "fixed", "price": 55, "to": null, "cmp": null, "calc": false, "qty": 0 }, { "id": "professionelle-zahnsteinentfernung", "name": { "de": "Professionelle Zahnsteinentfernung", "hu": "Professzionális fogkő-eltávolítás", "en": "Professional scaling" }, "kind": "from", "price": 40, "to": null, "cmp": null, "calc": false, "qty": 0 } ] }, { "id": "implantologie", "title": { "de": "Implantologie", "hu": "Implantológia", "en": "Implantology" }, "items": [ { "id": "zahnimplantat", "name": { "de": "Zahnimplantat", "hu": "Fogimplantátum", "en": "Dental implant" }, "kind": "from", "price": 470, "to": null, "cmp": { "at": 900, "de": 1380, "ch": 1750 }, "calc": true, "qty": 1 }, { "id": "implantat-inklusive-krone", "name": { "de": "Implantat inklusive Krone", "hu": "Implantátum koronával", "en": "Implant including crown" }, "kind": "from", "price": 930, "to": null, "cmp": null, "calc": false, "qty": 0 }, { "id": "knochenaufbau", "name": { "de": "Knochenaufbau", "hu": "Csontpótlás", "en": "Bone grafting" }, "kind": "range", "price": 270, "to": 470, "cmp": null, "calc": false, "qty": 0 }, { "id": "sinuslift", "name": { "de": "Sinuslift", "hu": "Sinuslift", "en": "Sinus lift" }, "kind": "range", "price": 470, "to": 890, "cmp": null, "calc": false, "qty": 0 }, { "id": "all-on-4-pro-kiefer", "name": { "de": "All-on-4 (pro Kiefer)", "hu": "All-on-4 (állcsontonként)", "en": "All-on-4 (per jaw)" }, "kind": "from", "price": 7500, "to": null, "cmp": null, "calc": false, "qty": 0 }, { "id": "all-on-6-pro-kiefer", "name": { "de": "All-on-6 (pro Kiefer)", "hu": "All-on-6 (állcsontonként)", "en": "All-on-6 (per jaw)" }, "kind": "from", "price": 11250, "to": null, "cmp": null, "calc": false, "qty": 0 } ] }, { "id": "kronen-brucken-zahnersatz", "title": { "de": "Kronen, Brücken & Zahnersatz", "hu": "Korona, híd és fogpótlás", "en": "Crowns, bridges & dentures" }, "items": [ { "id": "metallkeramikkrone", "name": { "de": "Metallkeramikkrone", "hu": "Fémkerámia korona", "en": "Metal-ceramic crown" }, "kind": "from", "price": 210, "to": null, "cmp": { "at": 380, "de": 500, "ch": 780 }, "calc": true, "qty": 0 }, { "id": "zirkonkrone", "name": { "de": "Zirkonkrone", "hu": "Cirkónium korona", "en": "Zirconia crown" }, "kind": "from", "price": 370, "to": null, "cmp": { "at": 660, "de": 830, "ch": 1250 }, "calc": true, "qty": 2 }, { "id": "3-gliedrige-metallkeramikbrucke", "name": { "de": "3-gliedrige Metallkeramikbrücke", "hu": "3 tagú fémkerámia híd", "en": "3-unit metal-ceramic bridge" }, "kind": "from", "price": 630, "to": null, "cmp": { "at": 1140, "de": 1500, "ch": 2340 }, "calc": true, "qty": 0 }, { "id": "3-gliedrige-zirkonbrucke", "name": { "de": "3-gliedrige Zirkonbrücke", "hu": "3 tagú cirkónium híd", "en": "3-unit zirconia bridge" }, "kind": "from", "price": 1110, "to": null, "cmp": { "at": 1980, "de": 2490, "ch": 3750 }, "calc": true, "qty": 0 }, { "id": "teleskopkrone", "name": { "de": "Teleskopkrone", "hu": "Teleszkóp korona", "en": "Telescopic crown" }, "kind": "from", "price": 340, "to": null, "cmp": { "at": 690, "de": 850, "ch": 1300 }, "calc": true, "qty": 0 }, { "id": "teleskopprothese", "name": { "de": "Teleskopprothese", "hu": "Teleszkópos fogsor", "en": "Telescopic denture" }, "kind": "from", "price": 1230, "to": null, "cmp": null, "calc": false, "qty": 0 } ] }, { "id": "asthetik", "title": { "de": "Ästhetik", "hu": "Esztétika", "en": "Aesthetics" }, "items": [ { "id": "keramik-veneer-pro-zahn", "name": { "de": "Keramik-Veneer (pro Zahn)", "hu": "Kerámia héj (fogankként)", "en": "Ceramic veneer (per tooth)" }, "kind": "fixed", "price": 450, "to": null, "cmp": null, "calc": false, "qty": 0 }, { "id": "biolase-laser-bleaching-pro-kiefer", "name": { "de": "Biolase Laser-Bleaching (pro Kiefer)", "hu": "Biolase lézeres fehérítés (állcsontonként)", "en": "Biolase laser whitening (per jaw)" }, "kind": "fixed", "price": 240, "to": null, "cmp": null, "calc": false, "qty": 0 }, { "id": "philips-zoom-bleaching-beide-kiefer", "name": { "de": "Philips ZOOM! Bleaching (beide Kiefer)", "hu": "Philips ZOOM! fehérítés (mindkét állcsont)", "en": "Philips ZOOM! whitening (both jaws)" }, "kind": "fixed", "price": 480, "to": null, "cmp": null, "calc": false, "qty": 0 }, { "id": "nuvola-aligner-leichte-korrektur", "name": { "de": "Nuvola Aligner – leichte Korrektur", "hu": "Nuvola fogszabályozó – enyhe korrekció", "en": "Nuvola aligners – mild correction" }, "kind": "from", "price": 1490, "to": null, "cmp": null, "calc": false, "qty": 0 }, { "id": "nuvola-aligner-komplexe-korrektur", "name": { "de": "Nuvola Aligner – komplexe Korrektur", "hu": "Nuvola fogszabályozó – összetett korrekció", "en": "Nuvola aligners – complex correction" }, "kind": "from", "price": 4100, "to": null, "cmp": null, "calc": false, "qty": 0 }, { "id": "aligner-diagnose-3d-planung", "name": { "de": "Aligner-Diagnose & 3D-Planung", "hu": "Fogszabályozási diagnózis és 3D-terv", "en": "Aligner diagnosis & 3D planning" }, "kind": "from", "price": 400, "to": null, "cmp": null, "calc": false, "qty": 0 } ] } ] };
+/* kezeléskártya → árlista-tétel (+ egység) */
+window.SE_DEFAULTS.services.items.forEach(function (s) { var m = {"implantate":["zahnimplantat"],"kronen":["metallkeramikkrone"],"allon4":["all-on-4-pro-kiefer","jaw"],"veneers":["keramik-veneer-pro-zahn","tooth"],"bleaching":["biolase-laser-bleaching-pro-kiefer","jaw"],"aligner":["nuvola-aligner-leichte-korrektur"],"knochen":["knochenaufbau"],"teleskop":["teleskopprothese"],"prophylaxe":["professionelle-zahnsteinentfernung"]}[s.key]; if (m) { s.priceRef = m[0]; if (m[1]) s.priceUnit = m[1]; } });
+
+/* ---------- Nyitvatartás (admin › Nyitvatartás) ----------
+   days: hétfő … vasárnap; null = zárva. phone: csak telefonon érhetők el. closed: zárva tartás (a hero „most nyitva” jelzése is ebből számol) */
+window.SE_DEFAULTS.schedule = {
+  days: [
+    { open: "08:00", close: "18:00" }, { open: "08:00", close: "18:00" }, { open: "08:00", close: "18:00" },
+    { open: "08:00", close: "18:00" }, { open: "08:00", close: "18:00" },
+    { open: "08:00", close: "14:00", phone: true }, null
+  ],
+  closed: [{ from: "2026-12-19", to: "2027-01-03", label: "Karácsonyi szünet" }]
+};
+/* értesítősáv időzítése: from–to között látszik (üres = nincs korlát) */
+window.SE_DEFAULTS.notice.from = "2026-12-01";
+window.SE_DEFAULTS.notice.to = "2027-01-03";
+/* szekciók sorrendje és elrejtése (szerkesztő › Blokkok); üres = az index.html sorrendje */
+window.SE_DEFAULTS.layout = { order: [], hidden: [] };
+/* SEO-mezők és szövegek fordításai, amelyeket az adminban/szerkesztőben írtak át (az i18n.js fölé kerül) */
+window.SE_DEFAULTS.i18n = { hu: {}, en: {} };

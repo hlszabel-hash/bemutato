@@ -794,27 +794,31 @@
     .times .btn{align-self:stretch;padding:15px 16px;font-size:.92rem}
   }
   @media (max-width:400px){.hero .kick{letter-spacing:.1em}}
-  /* magazin */
-  .mag{background:linear-gradient(180deg,var(--bg),var(--mist) 55%,var(--bg))}
-  .mag-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,6vw,96px);align-items:center}
-  .mag-cover{display:block;position:relative;max-width:420px;justify-self:center;border-radius:6px 14px 14px 6px;overflow:hidden;transform:perspective(1400px) rotateY(-9deg) rotateX(2deg);box-shadow:-2px 0 0 rgba(0,0,0,.08),30px 50px 80px -30px rgba(12,43,46,.55),0 0 0 1px rgba(12,43,46,.08);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
-  .mag-cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.15) 40%,transparent);z-index:1}
-  .mag-cover:hover{transform:perspective(1400px) rotateY(-2deg) translateY(-6px);box-shadow:20px 60px 90px -30px rgba(12,43,46,.55)}
-  .mag-cover img{width:100%;height:auto}
+  /* magazin – lapozható könyv */
+  .mag{background:linear-gradient(180deg,var(--bg),var(--mist) 50%,var(--bg))}
   .mag-lang{font-size:.88rem;color:var(--ink3);margin-top:10px}
-  .mag-toc{list-style:none;margin:28px 0 30px;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
-  .mag-toc li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
-  .mag-toc .n{font:400 1.2rem/1 var(--serif);color:var(--gold);width:1.2em}
-  .mag-toc .t{flex:1;font-size:.97rem}
-  .mag-toc .pg{font-size:.82rem;color:var(--ink3)}
-  .mag-pages{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(50px,7vw,90px)}
-  .mag-page{text-decoration:none;color:inherit}
-  .mag-page figure{margin:0 0 12px;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(12,43,46,.5),0 0 0 1px var(--line);background:#fff}
-  .mag-page img{width:100%;height:auto;transition:transform .8s var(--ease)}
-  .mag-page:hover img{transform:scale(1.035)}
-  .mag-page span{font-size:.92rem;color:var(--ink2)}
-  @media (max-width:960px){.mag-grid{grid-template-columns:1fr}.mag-cover{max-width:300px}}
-  @media (max-width:640px){.mag-toc{grid-template-columns:1fr}.mag-pages{grid-template-columns:1fr 1fr}.mag-pages a:last-child{display:none}}
+  .book-wrap{position:relative;margin:10px auto 0;max-width:1240px}
+  .book-stage{max-width:min(100%,calc((100vh - 230px) * 1.414));margin:0 auto;padding:clamp(10px,3vw,30px) 0;filter:drop-shadow(0 40px 50px rgba(12,43,46,.28))}
+  .flip{margin:0 auto}
+  .flip:not(.stf__parent){aspect-ratio:1.414/1;max-width:100%;background:rgba(255,255,255,.5);border-radius:6px}
+  .flip:not(.stf__parent) .pg{display:none}
+  @media (max-width:700px){.flip:not(.stf__parent){aspect-ratio:1/1.414}}
+  .flip .pg{background:#fff;overflow:hidden}
+  .flip .pg img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+  .book-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+  .bk-b{width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--ink);color:var(--bg);display:grid;place-items:center;transition:transform .3s var(--ease),background .2s}
+  .bk-b:hover{transform:scale(1.07);background:var(--teal-d)}
+  .bk-b svg{width:22px;height:22px}
+  .bk-c{min-width:9.5em;text-align:center;font:400 1.15rem/1 var(--serif);color:var(--ink2);font-variant-numeric:tabular-nums}
+  .mag-chips{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:34px}
+  .mag-chips .l{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-right:6px}
+  .mag-chips button{border:0;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:.9rem;transition:background .2s,color .2s}
+  .mag-chips button b{font:400 1rem/1 var(--serif);color:var(--gold)}
+  .mag-chips button:hover{background:var(--ink);color:var(--bg)}
+  @media (min-width:961px) and (max-width:1220px){.top-cta{display:none}.top .wrap{gap:16px}#nav a{padding:9px 8px;font-size:.9rem}}
+  .mag-hint{text-align:center;font-size:.85rem;color:var(--ink3);margin-top:14px}
+  .mag-pdf{font-size:.9rem;color:var(--teal-d);margin-left:10px;text-decoration:none;font-weight:500}
+  @media (max-width:640px){.mag-chips{justify-content:flex-start}.mag-chips .l{width:100%}.bk-b{width:46px;height:46px}}
 </style>
 </head>
 <body>
@@ -875,7 +879,10 @@
 
   <section class="pad" id="ratgeber"><div class="wrap" id="blogW"></div></section>
 
-  <section class="mag pad" id="magazin"><div class="wrap" id="magW"></div></section>
+  <section class="mag pad" id="magazin"><div class="wrap"><div id="magW"></div>
+    <div class="book-wrap"><div class="book-stage"><div id="flip" class="flip" aria-label="Smile Zentrum Magazin"></div></div>
+      <div class="book-nav"><button type="button" class="bk-b" data-fp="prev" aria-label="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="bk-c" id="bkC" aria-live="polite"></span><button type="button" class="bk-b" data-fp="next" aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    </div><div id="magChips"></div></div></section>
 
   <section class="pad" id="faq" style="padding-top:0"><div class="wrap" id="faqW"></div></section>
 
@@ -891,11 +898,11 @@
 <dialog class="vbox" id="vbox" aria-label="Video"></dialog>
 <nav class="mbar" id="mbar" aria-label="Schnellkontakt"></nav>
 
-<script src="content.js?v=mxx0y64x"></script>
-<script src="i18n.js?v=mxx0y64x"></script>
-<script src="details.js?v=mxx0y64x"></script>
-<script src="details-hu.js?v=mxx0y64x"></script>
-<script src="details-en.js?v=mxx0y64x"></script>
+<script src="content.js?v=mxx1ry89"></script>
+<script src="i18n.js?v=mxx1ry89"></script>
+<script src="details.js?v=mxx1ry89"></script>
+<script src="details-hu.js?v=mxx1ry89"></script>
+<script src="details-en.js?v=mxx1ry89"></script>
 <script>
 (function () {
   /* nyelv: ?lang= > elmentett > német */
@@ -1090,13 +1097,42 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
         return '<article class="stay rv"' + SE.LI('stay.items', i) + '><figure>' + SE.IMG(p + '.img', x.img, x.alt) + '</figure><div class="in">' + T('h3', p + '.name', x.name) + '<p class="meta">' + T('span', p + '.addr', x.addr) + ' · ' + T('span', p + '.dist', x.dist) + '</p>' + T('p', p + '.text', x.text, '', 0, 'data-ml') +
           '<div class="pp"><div><small>' + esc(U.single) + '</small>' + T('b', p + '.single', x.single) + '</div><div><small>' + esc(U.double) + '</small>' + T('b', p + '.double', x.double) + '</div></div><p class="stay-note">' + esc(U.perNight) + '</p><div class="stay-links">' + '<a class="p" href="tel:' + esc(LG === 'de' ? d.contact.free[0].tel : d.contact.phone.replace(/\s/g, '')) + '">' + phone + esc(U.stayBook) + '</a>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(U.stayWeb) + ' ↗</a>' : '') + '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.name + ', ' + x.addr) + '" target="_blank" rel="noopener">' + esc(U.stayMap) + ' ↗</a></div></div></article>'; }).join('') + '</div>';
 
-    /* magazin */
+    /* magazin – lapozható könyv */
     var mg = d.magazin;
-    if (mg) $('#magW').innerHTML = '<div class="mag-grid"><a class="mag-cover rv" href="' + esc(mg.pdf) + '" target="_blank" rel="noopener" aria-label="' + esc(mg.read) + '">' + SE.IMG('magazin.cover', mg.cover, mg.coverAlt, 'loading="lazy" width="910" height="1287"') + '</a>' +
-      '<div><p class="kick" data-p="magazin.kicker">' + esc(mg.kicker) + '</p>' + T('h2', 'magazin.title', mg.title, '', 1) + T('p', 'magazin.text', mg.text, 'lead', 0, 'data-ml') + (mg.lang ? '<p class="mag-lang">' + esc(mg.lang) + '</p>' : '') +
-      '<ol class="mag-toc">' + mg.chapters.map(function (x, i) { var p = 'magazin.chapters.' + i; return '<li' + SE.LI('magazin.chapters', i) + '><span class="n">' + (i + 1) + '</span>' + T('span', p + '.t', x.t, 't') + '<span class="pg">' + esc(x.p) + '</span></li>'; }).join('') + '</ol>' +
-      '<div class="cta"><a class="btn btn-p" href="' + esc(mg.pdf) + '" target="_blank" rel="noopener">' + esc(mg.read) + arrow + '</a><a class="btn btn-g" href="' + esc(mg.pdf) + '" download>' + esc(mg.dl) + '</a></div></div></div>' +
-      '<div class="mag-pages">' + mg.pages.map(function (x, i) { var p = 'magazin.pages.' + i; return '<a class="mag-page rv" href="' + esc(mg.pdf) + '#page=' + x.n + '" target="_blank" rel="noopener"' + SE.LI('magazin.pages', i) + '><figure>' + SE.IMG(p + '.img', x.img, x.t, 'loading="lazy" width="1100" height="778"') + '</figure>' + T('span', p + '.t', x.t) + '</a>'; }).join('') + '</div>';
+    if (mg) {
+      $('#magW').innerHTML = '<div class="s-head"><div><p class="kick" data-p="magazin.kicker">' + esc(mg.kicker) + '</p>' + T('h2', 'magazin.title', mg.title, '', 1) + '</div><div>' + T('p', 'magazin.text', mg.text, '', 0, 'data-ml') + (mg.lang ? '<p class="mag-lang">' + esc(mg.lang) + '</p>' : '') + '</div></div>';
+      $('#magChips').innerHTML = (mg.hint ? '<p class="mag-hint">' + esc(mg.hint) + '</p>' : '') + '<div class="mag-chips" role="group" aria-label="' + esc(mg.jump) + '"><span class="l">' + esc(mg.jump) + '</span>' + mg.chapters.map(function (x, i) { return '<button type="button" data-pg="' + esc(x.p) + '"' + SE.LI('magazin.chapters', i) + '><b>' + esc(x.p) + '</b>' + T('span', 'magazin.chapters.' + i + '.t', x.t) + '</button>'; }).join('') +
+        '<a class="mag-pdf" href="' + esc(mg.pdf) + '" target="_blank" rel="noopener">' + esc(mg.dl) + ' ↗</a></div>';
+      var bkPrev = document.querySelector('[data-fp="prev"]'), bkNext = document.querySelector('[data-fp="next"]');
+      bkPrev.setAttribute('aria-label', mg.prev); bkNext.setAttribute('aria-label', mg.next);
+      if (window._pfUpd) window._pfUpd();
+      if (!window._magInit) { window._magInit = 1;
+        var N = mg.count || 104, box = document.getElementById('flip');
+        for (var pi = 1; pi <= N; pi++) { var pg = document.createElement('div'); pg.className = 'pg' + (pi === 1 || pi === N ? ' hard' : ''); if (pi === 1 || pi === N) pg.setAttribute('data-density', 'hard');
+          pg.innerHTML = '<img alt="' + esc((mg.title || 'Magazin') + ' – ' + pi) + '" data-src="assets/magazin/p' + ('00' + pi).slice(-3) + '.webp" width="700" height="990" decoding="async">'; box.appendChild(pg); }
+        var PAGES = [].slice.call(box.querySelectorAll('.pg'));
+        var load = function (i) { for (var k = Math.max(0, i - 2); k < Math.min(N, i + 6); k++) { var im = PAGES[k] && PAGES[k].querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } } };
+        load(0);
+        window._pfUpd = function () { var c = document.getElementById('bkC'), m = window._d.magazin; if (!c) return; var i = window._pf ? window._pf.getCurrentPageIndex() : 0, port = window._pf && window._pf.getOrientation() === 'portrait';
+          var txt = (i === 0 || port || i >= N - 1) ? String(i + 1) : (i + 1) + '–' + (i + 2); c.textContent = m.page + ' ' + txt + ' / ' + N; };
+        var start = function () {
+          if (window._pf || !window.St) return;
+          var pf = window._pf = new St.PageFlip(box, { width: 500, height: 707, size: 'stretch', minWidth: 260, maxWidth: 620, minHeight: 368, maxHeight: 877, showCover: true, usePortrait: true, mobileScrollSupport: true, maxShadowOpacity: 0.45, flippingTime: 750, drawShadow: true, startZIndex: 2 });
+          pf.loadFromHTML(PAGES);
+          pf.on('flip', function (e) { load(e.data); window._pfUpd(); });
+          pf.on('changeOrientation', window._pfUpd);
+          window._pfUpd();
+        };
+        var boot = function () { if (window.St) return start(); var sc = document.createElement('script'); sc.src = 'assets/page-flip.js'; sc.onload = start; document.head.appendChild(sc); };
+        if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); boot(); } }, { rootMargin: '600px' }); io.observe(box); } else boot();
+        document.getElementById('magazin').addEventListener('click', function (e) {
+          var b = e.target.closest('[data-fp]'), c = e.target.closest('[data-pg]'), pf = window._pf; if (!pf) return;
+          if (b) { b.dataset.fp === 'next' ? pf.flipNext() : pf.flipPrev(); }
+          if (c) { var t = Math.max(0, Math.min(N - 1, +c.dataset.pg - 1)); load(t); pf.turnToPage(t); window._pfUpd(); document.querySelector('.book-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        });
+        document.addEventListener('keydown', function (e) { if (!window._pf || !/Arrow(Left|Right)/.test(e.key)) return; var r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return; e.key === 'ArrowRight' ? window._pf.flipNext() : window._pf.flipPrev(); });
+      }
+    }
 
     /* team */
     var tm = d.team; window._tf = window._tf || 'alle';
@@ -1253,7 +1289,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     document.querySelectorAll('.rv:not(.in)').forEach(function (el) { if (window._rvObs && !SE.edit) window._rvObs.observe(el); else el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mxx0y64x"></script>
-<script src="engine/se-core.js?v=mxx0y64x"></script>
+<script src="engine/se-config.js?v=mxx1ry89"></script>
+<script src="engine/se-core.js?v=mxx1ry89"></script>
 </body>
 </html>
