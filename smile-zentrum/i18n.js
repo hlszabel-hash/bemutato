@@ -23,7 +23,7 @@ window.SZ_I18N = {
       impText: "A cégjegyzékszám, az adószám és az illetékes kamara élesítés előtt kerül ide. A részletes adatkezelési tájékoztató (GDPR) is itt jelenik meg.",
       mapBorder: "Határ AT | HU", mapCap: "Határ → Smile Zentrum<br>az M1-es autópályán", mapTime: "≈ 30 perc",
       perNight: "éjszakánként reggelivel", single: "Egyágyas", double: "Kétágyas", toClinic: "a klinikáig",
-      openYes: "Most elérhetők vagyunk", openTill: "Ma {h} óráig · hívjon minket", openNo: "Most zárva vagyunk", openNext: "H–P 8–18 óra · szívesen visszahívjuk", openHol: "Karácsonyi szünet", openHolT: "Sürgős esetben telefonos bejelentkezéssel", whatsapp: "Írjon WhatsAppon", stayWeb: "Weboldal", stayMap: "Térkép", stayBook: "Szobát kérek önökön keresztül", stayMsg: "Kérem, foglaljanak nekem szobát: {n}. Érkezés: ",
+      openYes: "Most elérhetők vagyunk", openTill: "Ma {h} óráig · hívjon minket", openNo: "Most zárva vagyunk", openNext: "H–P 8–18 óra · szívesen visszahívjuk", openHol: "Karácsonyi szünet", openHolT: "Sürgős esetben telefonos bejelentkezéssel", whatsapp: "Írjon WhatsAppon", stayWeb: "Weboldal", stayMap: "Térkép", stayBook: "Szobafoglalás telefonon", stayMsg: "Kérem, foglaljanak nekem szobát: {n}. Érkezés: ",
       mbarCall: "Hívás", mbarOffer: "Ajánlat", guarantee: "5 év garancia",
       form: {
         title: "Az Ön kérése", legend: "Miben segíthetünk?",
@@ -132,7 +132,7 @@ window.SZ_I18N = {
     },
     stay: {
       kicker: "Szállás", title: "Szállás a klinika közelében",
-      text: "Szívesen foglalunk szobát partnerpanziónkban vagy az Ön által választott szálláson. Az árak a szállások saját árai, és változhatnak.",
+      text: "Szívesen foglalunk szobát partnerpanziónkban vagy az Ön által választott szálláson – ehhez elég felhívnia minket. Az árak a szállások saját árai, és változhatnak.",
       items: [
         { dist: "6–7 perc gyalog", text: "Közvetlenül a Rába partján, 2019-ben felújítva: 12 klimatizált szoba, bőséges reggeli, zárt ingyenes parkoló, nagy udvari terasz.", single: "60 €", double: "70 €", alt: "A Relax Panzió szobája Győrben" },
         { dist: "Belváros, Radó-sziget", text: "Csendes környezet a Radó-szigeten, részben erkélyes szobák, hangulatos étterem a házban.", single: "59 €-tól", double: "69 €-tól", alt: "Szoba a Radó-szigeti Hotel ICON-ban" },
@@ -258,7 +258,7 @@ window.SZ_I18N = {
       impText: "Company registration number, tax number and the competent chamber will be added before publication. The full privacy policy (GDPR) will also appear here.",
       mapBorder: "Border AT | HU", mapCap: "Border → Smile Zentrum<br>via the M1 motorway", mapTime: "≈ 30 min",
       perNight: "per night incl. breakfast", single: "Single room", double: "Double room", toClinic: "to the clinic",
-      openYes: "We are available now", openTill: "Today until {h}:00 · call us free", openNo: "Currently closed", openNext: "Mon–Fri 8 am–6 pm · we will call you back", openHol: "Christmas break", openHolT: "Emergencies by phone appointment", whatsapp: "Message us on WhatsApp", stayWeb: "Website", stayMap: "Map", stayBook: "Book a room through us", stayMsg: "Please book a room for me: {n}. Arrival: ",
+      openYes: "We are available now", openTill: "Today until {h}:00 · call us free", openNo: "Currently closed", openNext: "Mon–Fri 8 am–6 pm · we will call you back", openHol: "Christmas break", openHolT: "Emergencies by phone appointment", whatsapp: "Message us on WhatsApp", stayWeb: "Website", stayMap: "Map", stayBook: "Book a room by phone", stayMsg: "Please book a room for me: {n}. Arrival: ",
       mbarCall: "Free call", mbarOffer: "Quote", guarantee: "5-year guarantee",
       form: {
         title: "Your enquiry", legend: "What is it about?",
@@ -367,7 +367,7 @@ window.SZ_I18N = {
     },
     stay: {
       kicker: "Accommodation", title: "Where to stay",
-      text: "We are happy to book a room for you – in our partner guesthouse or a place of your choice. Prices are set by the accommodation and may change.",
+      text: "We are happy to book a room for you – in our partner guesthouse or a place of your choice. Just give us a call. Prices are set by the accommodation and may change.",
       items: [
         { dist: "6–7 min walk", text: "Right on the Rába river, renovated in 2019: 12 air-conditioned rooms, generous breakfast, secure free parking, large courtyard terrace.", single: "€60", double: "€70", alt: "Room at Pension Relax in Győr" },
         { dist: "City centre, Radó Island", text: "Quiet location on Radó Island, some rooms with balcony, cosy restaurant in the house.", single: "from €59", double: "from €69", alt: "Room at Hotel ICON on Radó Island" },
