@@ -52,9 +52,9 @@ window.SE_DEFAULTS = {
     quiz: { step: "Frage {n} von {t}", next: "Weiter", back: "Zurück", restart: "Neu starten", send: "Ergebnis an das Team senden", msgIntro: "Mein Implantat-Check:" }
   },
   hero: {
-    kicker: "Zahnklinik in Győr · seit 1997",
-    title: "Zahnmedizin mit Ruhe und Präzision – *30 Minuten* hinter der Grenze.",
-    text: "Implantate, Kronen und Zahnersatz von einem festen, deutschsprachigen Ärzteteam – Kronen und Prothesen aus dem eigenen Labor. Westeuropäische Materialien, ungarische Preise und 5 Jahre Garantie.",
+    kicker: "Zahnklinik in Ungarn · seit 1997",
+    title: "Ihre Zahnklinik in Ungarn – 30 Minuten nach der Grenze.",
+    text: "Qualitativ hochwertige, professionelle zahnärztliche Versorgung zu erschwinglichen Preisen – ausgerichtet auf Patienten aus dem deutschsprachigen Raum. Sorgfältige Beratung, ein Behandlungsplan nach Ihren Wünschen, Zahnersatz aus dem eigenen Labor und 5 Jahre Garantie.",
     btn: "Kostenloses Angebot",
     btn2: "Ersparnis berechnen",
     img: "assets/foto/lounge.webp",
@@ -78,10 +78,14 @@ window.SE_DEFAULTS = {
     "Gleicher Kassenzuschuss wie zu Hause",
     "Implantate von Nobel Biocare, Camlog und Cortex"
   ],
+  partners: {
+    label: "Materialien und Implantate unserer Partner",
+    items: ["Nobel Biocare", "Camlog", "Ivoclar", "Geistlich Bio-Oss", "3Shape", "KaVo", "Zirkonzahn", "Kuraray Noritake"]
+  },
   calc: {
     kicker: "Sparrechner",
-    title: "Was kostet Ihre Behandlung *bei uns* – und was zu Hause?",
-    text: "Wählen Sie Behandlungen und Anzahl. Der Rechner vergleicht unsere Preise mit den durchschnittlichen Preisen in Österreich, Deutschland und der Schweiz.",
+    title: "Wie viel sparen Sie bei einer Zahnbehandlung in Ungarn?",
+    text: "Finden Sie heraus, wie viel günstiger die Preise bei uns im Vergleich zu Österreich, Deutschland und der Schweiz sind. Wählen Sie dazu Behandlung und Anzahl.",
     note: "Richtwerte inklusive Material, Labor und Honorar. Ihr verbindliches Angebot erhalten Sie nach der kostenlosen Erstuntersuchung oder anhand Ihres Röntgenbildes.",
     btn: "Genaues Angebot anfordern",
     items: [
@@ -95,9 +99,9 @@ window.SE_DEFAULTS = {
   },
   quiz: {
     kicker: "Implantat-Check",
-    title: "Kommen Implantate *für Sie* in Frage?",
-    text: "Fünf kurze Fragen – danach meldet sich unser deutschsprachiges Team innerhalb eines Werktages mit einer ersten Einschätzung Ihrer Möglichkeiten und Kosten.",
-    done: "Danke! Mit Ihren Antworten können wir Ihre Situation schon gut einschätzen. Senden Sie sie uns – wir melden uns innerhalb eines Werktages.",
+    title: "Benötigen Sie Implantate?",
+    text: "Wenn es darum geht, fehlende Zähne zu ersetzen, bieten Implantate die modernste Lösung. Beantworten Sie fünf kurze Fragen – unser Team meldet sich mit einer ersten Einschätzung.",
+    done: "Danke! Mit Ihren Antworten können wir Ihre Situation schon gut einschätzen. Senden Sie sie uns – wir melden uns bei Ihnen.",
     items: [
       { q: "Wie viele Zähne fehlen Ihnen derzeit?", a: ["Alle Zähne", "Mehr als 6 Zähne", "3 bis 6 Zähne", "Weniger als 3 Zähne"] },
       { q: "Was hält Sie bisher von einer Implantatbehandlung ab?", a: ["Die Kosten", "Angst vor dem Eingriff", "Ich weiß nicht, ob Implantate bei mir möglich sind", "Ich hatte bisher keine Zeit"] },
@@ -108,8 +112,8 @@ window.SE_DEFAULTS = {
   },
   services: {
     kicker: "Behandlungen",
-    title: "Alles für Ihr Lächeln *unter einem Dach*",
-    text: "Von der Prophylaxe bis zur Komplettversorgung mit All-on-4 – geplant mit Panorama-Röntgen und 3D-CT, gefertigt im eigenen Labor. Tippen Sie auf eine Behandlung für alle Details.",
+    title: "Zahnbehandlungen",
+    text: "Wir bieten Ihnen ein umfassendes Behandlungsspektrum – von der Zahnsteinentfernung bis zu festen Zähnen mit All-on-4.",
     items: [
       { key: "implantate", title: "Zahnimplantate", text: "Vier erfahrene Implantologen, 3D-CT-Planung, Sofortimplantation – mit Implantaten von Nobel Biocare, Camlog und Cortex.", price: "ab 470 €", img: "assets/foto/behandlung.webp", alt: "Implantologe und Assistentin bei einer Behandlung im Smile Zentrum" },
       { key: "kronen", title: "Kronen & Brücken", text: "Metallkeramik oder Vollzirkon, präzise gefertigt in unserem eigenen Zahnlabor – Brücken oft in einer Woche fertig.", price: "ab 210 €", img: "assets/foto/labor.webp", alt: "Zahntechnikerin bearbeitet eine Krone im hauseigenen Labor" },
@@ -119,17 +123,17 @@ window.SE_DEFAULTS = {
       { key: "aligner", title: "Nuvola Aligner", text: "Unsichtbare Zahnspange aus Italien – Ihr Ergebnis sehen Sie vorab in 3D.", price: "ab 1.490 €" },
       { key: "knochen", title: "Knochenaufbau & Sinuslift", text: "Mit Geistlich Bio-Oss, meist in derselben Sitzung wie die Implantation.", price: "ab 270 €" },
       { key: "chirurgie", title: "Kieferchirurgie", text: "Kürettage, Wurzelspitzenresektion und operative Zahnentfernung – schonend und schmerzfrei.", price: "auf Anfrage" },
-      { key: "teleskop", title: "Teleskopprothese", text: "Herausnehmbar, aber fest – ohne sichtbare Klammern, in etwa 8 Arbeitstagen fertig.", price: "ab 1.230 €" },
-      { key: "geschiebe", title: "Geschiebeprothese", text: "Kombinierter Zahnersatz aus fester Brücke und klammerfreier Teilprothese.", price: "auf Anfrage" },
+      { key: "teleskop", title: "Teleskop­prothese", text: "Herausnehmbar, aber fest – ohne sichtbare Klammern, in etwa 8 Arbeitstagen fertig.", price: "ab 1.230 €" },
+      { key: "geschiebe", title: "Geschiebe­prothese", text: "Kombinierter Zahnersatz aus fester Brücke und klammerfreier Teilprothese.", price: "auf Anfrage" },
       { key: "steg", title: "Stegprothese", text: "Prothese auf vier Implantaten mit Steg – gaumenfrei und sicher im Halt.", price: "auf Anfrage" },
       { key: "verschleiss", title: "Abgenutzte Zähne", text: "Zahnlänge, Form und Biss wiederherstellen – so substanzschonend wie möglich.", price: "nach Befund" },
       { key: "fuellungen", title: "Füllungen & Inlays", text: "Zahnfarbene Komposit- und Keramik-Inlays, die Ihre eigenen Zähne erhalten.", price: "auf Anfrage" },
-      { key: "prophylaxe", title: "Zahnsteinentfernung", text: "Ultraschall, Air-Flow und Politur in 30–45 Minuten – schmerzlos.", price: "ab 40 €" }
+      { key: "prophylaxe", title: "Zahnstein­entfernung", text: "Ultraschall, Air-Flow und Politur in 30–45 Minuten – schmerzlos.", price: "ab 40 €" }
     ]
   },
   lab: {
     kicker: "Eigenes Zahnlabor",
-    title: "Ihre Krone entsteht *ein Stockwerk weiter*",
+    title: "Zahntechnisches Labor im Haus",
     text: "Seit dem Jahr 2000 fertigen unsere 11 Zahntechniker – im Durchschnitt mit über 15 Jahren Erfahrung – Kronen, Brücken und Prothesen direkt im Haus. Arzt und Techniker stimmen Farbe und Form täglich auf kurzem Weg ab. Zirkon-Gerüste entstehen per CAD/CAM, und Sie sparen sich zusätzliche Reisen.",
     img: "assets/foto/labor-2.webp", alt: "Zahntechnikerin am Arbeitsplatz im Labor des Smile Zentrums",
     img2: "assets/foto/labor-3.webp", alt2: "Zahntechniker bei der digitalen Planung im Labor",
@@ -141,7 +145,7 @@ window.SE_DEFAULTS = {
   },
   journey: {
     kicker: "Ablauf",
-    title: "In vier Schritten zu *Ihrem neuen Lächeln*",
+    title: "Neu bei uns? So läuft Ihre Behandlung ab",
     steps: [
       { title: "Angebot anfordern", text: "Schicken Sie uns Ihren Heil- und Kostenplan oder ein aktuelles Röntgenbild – Sie erhalten ein richtunggebendes Angebot." },
       { title: "Gratis Erstberatung", text: "Untersuchung, Röntgen und ein persönlicher Behandlungsplan. Auf Wunsch beginnen wir noch am selben Tag." },
@@ -156,7 +160,7 @@ window.SE_DEFAULTS = {
   },
   guarantee: {
     kicker: "Garantie",
-    title: "5 Jahre Garantie – *schriftlich*",
+    title: "5 Jahre Garantie",
     text: "Am Ende Ihrer Behandlung erhalten Sie einen Garantieschein. Er bestätigt, dass für Ihren Zahnersatz nur weltweit anerkannte Materialien verwendet wurden, und gilt 5 Jahre für alle im Labor gefertigten Zahnersätze und die bei uns eingesetzten Implantate.",
     condTitle: "Voraussetzungen",
     cond: ["Gute Mundhygiene", "Befolgung der zahnärztlichen Anweisungen", "Sachgemäße Pflege des Zahnersatzes", "Vollständige Bezahlung der Behandlung", "Einhaltung der Kontrolltermine"],
@@ -165,7 +169,20 @@ window.SE_DEFAULTS = {
   },
   travel: {
     kicker: "Anreise",
-    title: "So einfach kommen Sie *zu uns*",
+    title: "Günstige Lage, einfache Anfahrt",
+    text: "Sie können uns sowohl mit dem Auto als auch mit dem Zug oder Flugzeug ganz einfach erreichen.",
+    photo: "assets/foto/haus.webp", photoAlt: "Das zweistöckige Gebäude des Smile Zentrums mit Vorplatz und Parkplätzen",
+    photoCap: "Bálint Mihály utca 121 – kostenlose Parkplätze direkt im Hof",
+    timesTitle: "Fahrzeit bis zu uns",
+    timesNote: "Richtwerte mit dem Auto, ohne Stau.",
+    times: [
+      { from: "Grenze Nickelsdorf", km: "50 km", t: "ca. 30 Min." },
+      { from: "Bratislava", km: "85 km", t: "ca. 1 Std." },
+      { from: "Flughafen Wien", km: "100 km", t: "ca. 1 Std." },
+      { from: "Wien", km: "120 km", t: "ca. 1 Std. 15 Min." },
+      { from: "Budapest", km: "125 km", t: "ca. 1 Std. 30 Min." }
+    ],
+    gps: "GPS: 47° 40′ 43.5″ N, 17° 36′ 57.8″ E",
     tabs: [
       { label: "Mit dem Auto", title: "Ab Nickelsdorf ca. 30 Minuten", text: "Über die Autobahn M1 bis zur Abfahrt „Sopron, Csorna, Győr“, dann Richtung Győr-Centrum. Bei der dritten Ampel links in die Kossuth Lajos utca, nach dem Lidl zweimal rechts (Selyem utca, Bálint Mihály utca). Kostenlose Parkplätze im Hof.", tip: "Tipp: Die Komitats-Vignette für Győr-Moson-Sopron reicht oft aus und ist günstiger als die Landesvignette." },
       { label: "Mit der Bahn", title: "Bahnhof Győr – 5 Minuten mit dem Taxi", text: "Direkte Züge aus Wien und Budapest. Vom Bahnhof Győr bringt Sie ein Taxi in etwa 5 Minuten für ca. 8–10 € zu uns.", tip: "Als Zielbahnhof „Győr“ eingeben." },
@@ -174,7 +191,7 @@ window.SE_DEFAULTS = {
   },
   stay: {
     kicker: "Übernachten",
-    title: "Unterkunft *in Klinik-Nähe*",
+    title: "Übernachtungstipps",
     text: "Wir buchen Ihnen gern ein Zimmer – in unserer Partnerpension oder einer Unterkunft Ihrer Wahl. Die Preise sind Angaben der Unterkünfte und können sich ändern.",
     items: [
       { name: "Pension Relax", addr: "Rába utca 60, 9025 Győr", dist: "6–7 Gehminuten", text: "Direkt an der Raab, 2019 renoviert: 12 klimatisierte Zimmer, reichhaltiges Frühstück, geschlossener Gratis-Parkplatz, große Hofterrasse.", single: "60 €", double: "70 €", img: "assets/foto/hotel-relax.webp", alt: "Zimmer der Pension Relax in Győr" },
@@ -184,8 +201,8 @@ window.SE_DEFAULTS = {
   },
   team: {
     kicker: "Ärzteteam",
-    title: "Ein festes Team – *seit Jahren dieselben Gesichter*",
-    text: "Viele unserer Ärztinnen, Ärzte und Assistentinnen sind seit über zehn Jahren im Smile Zentrum. Tippen Sie auf ein Porträt, um mehr zu erfahren.",
+    title: "Wir stellen Ihnen das Team Ihrer Zahnklinik vor",
+    text: "Unsere Zahnärzte sind ein eingespieltes, hochprofessionelles und erfahrenes Team. Arzt und Patient begrüßen sich bei uns auch nach Jahren noch wie alte Bekannte.",
     filters: [
       { key: "alle", label: "Alle" },
       { key: "impl", label: "Implantologie" },
@@ -207,8 +224,8 @@ window.SE_DEFAULTS = {
     ]
   },
   story: {
-    kicker: "Seit 1997",
-    title: "Vom Familienhaus zur *Zahnklinik mit zwölf Behandlungsräumen*",
+    kicker: "Über uns",
+    title: "Seit 1997 in Győr",
     img: "assets/foto/haus-2.webp", alt: "Das Smile Zentrum in der Bálint Mihály utca 121 in Győr",
     items: [
       { year: "1997", text: "Eröffnung im Frühjahr in einem Familienhaus in Győr – mit einem Team aus acht Personen. Dr. Hella Gáspár ist von Anfang an dabei." },
@@ -218,8 +235,9 @@ window.SE_DEFAULTS = {
     ]
   },
   gallery: {
-    kicker: "Einblicke",
-    title: "Hell, ruhig, *ohne Wartezimmer-Gefühl*",
+    kicker: "Fotogalerie",
+    title: "Unser Team erwartet Sie in einer angenehmen, freundlichen Atmosphäre",
+    text: "Mit modern ausgestatteten Sprechzimmern und einem gemütlichen Aufenthaltsbereich.",
     items: [
       { img: "assets/foto/lounge-2.webp", alt: "Lounge im Erdgeschoss mit Glasboden und türkisen Sesseln" },
       { img: "assets/foto/empfang.webp", alt: "Empfangstheke des Smile Zentrums" },
@@ -234,7 +252,7 @@ window.SE_DEFAULTS = {
   },
   videos: {
     kicker: "Videos",
-    title: "Die Klinik *in Bewegung*",
+    title: "Videogalerie",
     items: [
       { id: "jN-ZE-fPX-I", title: "Flug durch unsere Behandlungsräume" },
       { id: "QW-P0sDE344", title: "Unser klinikeigenes Zahnlabor" },
@@ -251,7 +269,7 @@ window.SE_DEFAULTS = {
   },
   reviews: {
     kicker: "Patientenstimmen",
-    title: "Was unsere Patientinnen und Patienten *sagen*",
+    title: "Unsere Bewertungen sprechen für sich",
     items: [
       { text: "Super tolle nette Assistentinnen und Ärzte. Sprechen alle sehr gut Deutsch. Ich bin eine starke Angst-Patientin, aber auch diese Angst haben sie mir mit sehr viel Geduld und Fingerspitzengefühl genommen. Die Preise sind wirklich günstig, aber trotzdem tolles Material und saubere Arbeit. Vielen Dank, dass ihr mir mein Selbstbewusstsein wiedergegeben habt.", name: "Jennifer Meltzer", doc: "Patientin von Dr. Annamária Brasnyó" },
       { text: "Schon beim Erstgespräch hatte ich den Eindruck, hier in guten Händen zu sein, was sich beim Eingriff (Implantate und Sinuslift) nur noch bestätigt hat. Es verlief alles reibungslos und sehr professionell. Was die Nachbetreuung angeht, sie könnte besser nicht sein.", name: "Manuela Stegmann", doc: "Patientin von Dr. Zsuzsanna Opra" },
@@ -275,7 +293,7 @@ window.SE_DEFAULTS = {
   },
   prices: {
     kicker: "Preise",
-    title: "Transparente Preise, *inklusive Labor*",
+    title: "Preisliste",
     text: "Alle Preise inklusive Material- und Laborkosten sowie zahnärztlichem Honorar.",
     note: "Sie haben bereits einen Kostenplan aus Österreich, Deutschland oder der Schweiz? Schicken Sie ihn uns – wir erstellen Ihnen ein Vergleichsangebot.",
     groups: [
@@ -311,8 +329,8 @@ window.SE_DEFAULTS = {
     ]
   },
   gyor: {
-    kicker: "Győr entdecken",
-    title: "Behandlung *mit Kurzurlaub* verbinden",
+    kicker: "Győr",
+    title: "Győr – die Stadt der Begegnungen",
     text: "Győr liegt auf halbem Weg zwischen Wien und Budapest – mit barocker Altstadt, Thermalbad und guter Küche. Unsere Tipps für die Zeit zwischen den Terminen:",
     items: [
       { key: "stadt", title: "Győr – die Stadt der Begegnungen", text: "Geschichte, Feste und das industrielle Erbe der größten Stadt Westungarns.", img: "assets/foto/gyor-stadt.webp", alt: "Blick über die Altstadt von Győr" },
@@ -323,7 +341,7 @@ window.SE_DEFAULTS = {
   },
   blog: {
     kicker: "Ratgeber",
-    title: "Wissen, *bevor Sie entscheiden*",
+    title: "Aktuelles aus unserem Blog",
     items: [
       { key: "abformung", title: "Digitale Abformung – Dr. Kiss im Gespräch", text: "Präzise 3D-Scans statt Abdruckmasse: wann der Intraoralscanner sinnvoll ist.", img: "assets/foto/planung.webp", alt: "Zahnarzt und Zahntechniker planen am Bildschirm" },
       { key: "sofort", title: "Sofortimplantation – Dr. Kiss im Gespräch", text: "Schneller feste Zähne – und worauf es dabei wirklich ankommt.", img: "assets/foto/behandlung-3.webp", alt: "Implantologe bei der Behandlung" },
@@ -336,7 +354,7 @@ window.SE_DEFAULTS = {
   },
   faq: {
     kicker: "Häufige Fragen",
-    title: "Gut zu wissen, *bevor Sie kommen*",
+    title: "Wichtiges auf einen Blick",
     items: [
       { q: "Bezahlt meine Krankenkasse einen Zuschuss?", a: "Ja. Seit 2004 müssen die gesetzlichen Krankenkassen EU-weit Originalrechnungen akzeptieren und denselben Festzuschuss zahlen. Unsere Rechnungen werden also genauso anerkannt wie die einer österreichischen oder deutschen Praxis – Ihr Eigenanteil fällt dank unserer Preise deutlich niedriger aus." },
       { q: "Welche Garantie bekomme ich?", a: "Sie erhalten einen schriftlichen Garantieschein über 5 Jahre auf alle im Labor gefertigten Zahnersätze und die bei uns eingesetzten Implantate. Voraussetzung sind gute Mundhygiene und die Kontrolltermine." },
@@ -349,8 +367,8 @@ window.SE_DEFAULTS = {
   },
   contact: {
     kicker: "Kontakt",
-    title: "Rückruf oder *kostenloses Angebot* anfordern",
-    text: "Schreiben Sie uns kurz, worum es geht – wir melden uns werktags innerhalb eines Tages. Sie können uns auch gebührenfrei anrufen.",
+    title: "Wie können wir Ihnen helfen?",
+    text: "Wenn Sie Fragen zu Ihrer zahnärztlichen Behandlung, zu unseren Preisen oder zur Übernachtung haben, wenden Sie sich bitte an uns! Schicken Sie uns gern auch Ihr vorhandenes Angebot oder Ihr aktuelles Röntgenbild – und sehen Sie, wie viel Sie sparen können.",
     address: "Bálint Mihály utca 121, 9025 Győr, Ungarn",
     email: "info@smilezentrum.hu",
     phone: "+36 96 431 210",

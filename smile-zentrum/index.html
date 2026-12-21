@@ -24,7 +24,7 @@
 <link rel="preload" as="image" href="assets/foto/lounge.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -714,6 +714,102 @@
     .doc.off{display:none}
   }
   .card h3,.doc h3,.art h3,.pgroup .n{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+  /* ===== v2: kevésbé "sablonos" – egyenes grotesk címek, szögletes formák, valódi információ díszítés helyett ===== */
+  :root{--r:6px;--serif:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+  body{font-size:18px;line-height:1.6}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.022em;line-height:1.1}
+  h2{font-size:clamp(1.9rem,3.3vw,2.85rem);max-width:22ch}
+  h3{font-weight:600;letter-spacing:-.012em}
+  h1 em,h2 em,.hero h1 em,.calc h2 em,.contact h2 em{font-style:normal;color:inherit}
+  .kick{gap:0;font:600 .8rem/1.2 var(--sans);letter-spacing:.06em;color:var(--teal-d);margin-bottom:14px}
+  .kick::before{display:none}
+  .calc .kick,.contact .kick,.gyor-sec .kick{color:var(--gold)}
+  .s-head{border-top:1px solid var(--ink);padding-top:22px;align-items:start;margin-bottom:48px}
+  .calc .s-head,.contact .s-head,.gyor-sec .s-head{border-top-color:rgba(245,242,236,.35)}
+  .s-head > p,.s-head .lead{padding-top:30px}
+  .btn{border-radius:4px;font-weight:600;padding:16px 24px}
+  .top .btn{padding:12px 18px}
+  :focus-visible{border-radius:2px}
+  /* hero */
+  .hero h1{font-size:clamp(2.4rem,4.6vw,4.1rem);line-height:1.04;letter-spacing:-.03em;font-weight:600;max-width:16ch}
+  .hero .kick{margin-bottom:22px}
+  .hero-art{height:auto}
+  .hero-ph{margin:0;height:clamp(460px,48vw,640px);border-radius:var(--r);overflow:hidden;background:var(--mist)}
+  .hero-ph img{width:100%;height:100%;object-fit:cover;animation:none}
+  .stats b{font:600 clamp(1.5rem,2.2vw,2rem)/1 var(--serif);letter-spacing:-.02em}
+  /* partnerek a futószalag helyett */
+  .partners{margin-top:clamp(50px,7vw,90px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+  .partners .wrap{display:flex;align-items:center;gap:14px 36px;flex-wrap:wrap}
+  .pa-l{font-size:.86rem;color:var(--ink3);flex:0 0 auto;max-width:15em;line-height:1.35}
+  .pa{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 30px;flex:1}
+  .pa li{font:600 1.02rem/1.2 var(--serif);letter-spacing:-.01em;color:var(--ink2);white-space:nowrap}
+  /* sötét panelek: teljes szélesség, nem lekerekített "kártya" */
+  .calc{border-radius:0;margin-left:0;margin-right:0}
+  .res{border-radius:var(--r);background:rgba(42,154,154,.1)}
+  .card,.rev,.stay,.pgroup,.art,.qz,form.f,.docs-box,dialog{border-radius:var(--r)}
+  .card{box-shadow:0 0 0 1px var(--line)}
+  .card .no{display:none}
+  .card.ph{border-radius:var(--r)}
+  .doc .pic{border-radius:4px;aspect-ratio:4/5}
+  .st-img,.lab-art figure,.gal figure{border-radius:4px}
+  .chips button,.tabs button{border-radius:4px}
+  .g-big{font:700 clamp(8rem,15vw,12rem)/.8 var(--serif);letter-spacing:-.06em}
+  .g-big small{font:600 1.05rem/1.2 var(--sans);letter-spacing:.02em}
+  .tl b,.pgroup .n,.price b{font-family:var(--serif)}
+  .qz .opt i,.qz em{font-style:normal}
+  /* anreise: valódi fotó + menetidő-tábla + három út */
+  .tr-top{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:stretch}
+  .tr-ph{margin:0;position:relative;border-radius:var(--r);overflow:hidden;min-height:380px;background:var(--mist)}
+  .tr-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tr-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 18px;color:#fff;font-size:.95rem;background:linear-gradient(transparent,rgba(12,43,46,.78))}
+  .times{display:flex;flex-direction:column}
+  .times h3{font-size:1.3rem;margin-bottom:10px}
+  .times table{width:100%;border-collapse:collapse;margin-bottom:16px}
+  .times th,.times td{padding:14px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:baseline}
+  .times tr:first-child th,.times tr:first-child td{border-top:1px solid var(--ink)}
+  .times td{text-align:right;font:600 1.05rem/1.3 var(--serif);white-space:nowrap;padding-left:16px;font-variant-numeric:tabular-nums}
+  .times tr:first-child td{color:var(--teal-d)}
+  .t-note{font-size:.88rem;color:var(--ink3);margin-bottom:22px;line-height:1.5}
+  .t-note span{display:block}
+  .times .btn{align-self:flex-start;margin-top:auto}
+  .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
+  .way{border-top:1px solid var(--line);padding-top:20px}
+  .w-l{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-d);margin-bottom:10px}
+  .way h3{font-size:1.25rem;margin-bottom:10px}
+  .way p:not(.w-l){color:var(--ink2);font-size:.98rem}
+  .way .tip{margin-top:14px;font-size:.9rem;padding:12px 14px;border-left:2px solid var(--gold);background:var(--paper);border-radius:0}
+  .res .big{font-weight:600;letter-spacing:-.035em;font-variant-numeric:normal;font-size:clamp(3rem,6vw,4.8rem)}
+  .calc{margin-top:0}
+  .bento .card:not(.ph) h3{font-size:clamp(1.12rem,1.45vw,1.32rem);line-height:1.2}
+  .card.ph h3{font-size:clamp(1.6rem,2.4vw,2.2rem)}
+  .times td{font-variant-numeric:normal;letter-spacing:0}
+  .blk.bio p+p{margin-top:12px}
+  .docs-box li,.docs-box span,.chips button{border-radius:4px}
+  h2{max-width:24ch}
+  .stay .pp b{white-space:nowrap;font-size:clamp(1.05rem,1.6vw,1.3rem)}
+  .f .topics span,.f .topics label,.rev-nav button,.revs-nav button{border-radius:4px}
+  .free b{white-space:nowrap;font-weight:600;font-size:1.3rem;letter-spacing:-.01em}
+  @media (max-width:400px){.free b{font-size:1.05rem}}
+  .card.ph .pr,.card .pr{border-radius:3px}
+  .steps li::before{font-style:normal;font-family:var(--serif);font-weight:600;border-radius:4px}
+  .lab-art .yr,.tl li:last-child b,.qz .opts b,.g-big small{font-style:normal}
+  .qz .opts b{font-family:var(--serif);font-weight:600;border-radius:4px}
+  @media (max-width:960px){
+    .tr-top,.ways{grid-template-columns:1fr}
+    .tr-ph{min-height:0;aspect-ratio:3/2}
+    .hero-ph{height:auto;aspect-ratio:4/3}
+    .s-head > p,.s-head .lead{padding-top:0}
+  }
+  @media (max-width:640px){
+    body{font-size:17px}
+    .hero h1{font-size:clamp(2.05rem,9vw,2.6rem)}
+    h2{font-size:clamp(1.65rem,7.4vw,2.1rem)}
+    .partners .wrap{display:block}
+    .pa-l{margin-bottom:10px;max-width:none}
+    .pa{gap:8px 20px}
+    .pa li{font-size:.92rem}
+    .g-big{font-size:7rem}
+  }
 </style>
 </head>
 <body>
@@ -735,7 +831,7 @@
       <div class="hero-art" id="heroArt"></div>
     </div>
   </div>
-  <div class="marq"><div class="marq-in" id="marq"></div></div>
+  <div class="partners"><div class="wrap" id="marq"></div></div>
   </section>
 
   <section class="calc pad" id="sparrechner" aria-labelledby="calcT"><div class="wrap" id="calc"></div></section>
@@ -753,7 +849,7 @@
 
   <section class="guar pad" id="garantie"><div class="wrap" id="guar"></div></section>
 
-  <section class="pad" id="anreise"><div class="wrap tr-grid" id="travel"></div></section>
+  <section class="pad" id="anreise"><div class="wrap" id="travel"></div></section>
 
   <section class="pad" id="unterkunft" style="padding-top:0"><div class="wrap" id="stay"></div></section>
 
@@ -790,11 +886,11 @@
 <dialog class="vbox" id="vbox" aria-label="Video"></dialog>
 <nav class="mbar" id="mbar" aria-label="Schnellkontakt"></nav>
 
-<script src="content.js?v=mxvt5ipp"></script>
-<script src="i18n.js?v=mxvt5ipp"></script>
-<script src="details.js?v=mxvt5ipp"></script>
-<script src="details-hu.js?v=mxvt5ipp"></script>
-<script src="details-en.js?v=mxvt5ipp"></script>
+<script src="content.js?v=mxwxhnwh"></script>
+<script src="i18n.js?v=mxwxhnwh"></script>
+<script src="details.js?v=mxwxhnwh"></script>
+<script src="details-hu.js?v=mxwxhnwh"></script>
+<script src="details-en.js?v=mxwxhnwh"></script>
 <script>
 (function () {
   /* nyelv: ?lang= > elmentett > német */
@@ -884,13 +980,9 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       T('p', 'hero.text', h.text, 'lead', 0, 'data-ml') +
       '<div class="cta"><a class="btn btn-p" href="#kontakt">' + T('span', 'hero.btn', h.btn) + arrow + '</a><a class="btn btn-g" href="#sparrechner">' + T('span', 'hero.btn2', h.btn2) + '</a></div>' +
       '<div class="stats">' + h.stats.map(function (s, i) { var p = 'hero.stats.' + i; return '<div' + SE.LI('hero.stats', i) + '>' + T('b', p + '.n', s.n) + T('span', p + '.l', s.l) + '</div>'; }).join('') + '</div>';
-    $('#heroArt').innerHTML = '<figure class="arch">' + SE.IMG('hero.img', h.img, h.alt, 'fetchpriority="high" width="720" height="1080"') + '</figure>' +
-      '<figure class="haus">' + SE.IMG('hero.img2', h.img2, h.alt2, 'width="1800" height="1200"') + '</figure>' +
-      '<div class="route-card">' + T('small', 'hero.route', h.route) + '<div class="rline" aria-hidden="true"><span class="pin"></span><i></i><span class="pin e"></span></div>' + T('b', 'hero.routeTime', h.routeTime) + '</div>' +
-      '<div class="g-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>' + esc(U.guarantee) + '</div>';
-    var mq = d.usp.map(function (u, i) { return '<span' + SE.LI('usp', i) + ' data-p="usp.' + i + '">' + esc(u) + '</span>'; }).join('');
-    $('#marq').innerHTML = mq + mq.replace(/ data-p="[^"]*"| data-li="[^"]*" data-i="[^"]*"/g, '').replace(/<span/g, '<span aria-hidden="true"');
-    $('#marq').parentNode.setAttribute('aria-label', d.usp.join(', '));
+    $('#heroArt').innerHTML = '<figure class="hero-ph">' + SE.IMG('hero.img', h.img, h.alt, 'fetchpriority="high" width="720" height="1080"') + '</figure>';
+    var pa = d.partners || { items: [] };
+    $('#marq').innerHTML = '<p class="pa-l" data-p="partners.label">' + esc(pa.label) + '</p><ul class="pa">' + pa.items.map(function (x, i) { return '<li' + SE.LI('partners.items', i) + ' data-p="partners.items.' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul>';
 
     /* sparrechner */
     var k = d.calc;
@@ -1002,26 +1094,13 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       T('h3', 'guarantee.ctrlTitle', g.ctrlTitle) + '<ul>' + g.ctrl.map(function (x, i) { return '<li' + SE.LI('guarantee.ctrl', i) + ' data-p="guarantee.ctrl.' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul></div></div>';
 
     /* anreise */
-    var tr = d.travel; window._tt = Math.min(window._tt || 0, tr.tabs.length - 1);
-    $('#travel').innerHTML = '<div><p class="kick" data-p="travel.kicker">' + esc(tr.kicker) + '</p>' + T('h2', 'travel.title', tr.title, '', 1) +
-      '<div class="tabs" role="tablist">' + tr.tabs.map(function (x, i) { return '<button type="button" role="tab" id="tt' + i + '" aria-controls="tp' + i + '" aria-selected="' + (i === window._tt) + '" tabindex="' + (i === window._tt ? 0 : -1) + '" data-t="' + i + '"' + SE.LI('travel.tabs', i) + ' data-p="travel.tabs.' + i + '.label">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
-      tr.tabs.map(function (x, i) { var p = 'travel.tabs.' + i; return '<div class="tpanel" role="tabpanel" id="tp' + i + '" aria-labelledby="tt' + i + '"' + (i === window._tt ? '' : ' hidden') + '>' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + T('p', p + '.tip', x.tip, 'tip') + '</div>'; }).join('') + '</div>' +
-      '<div class="map-art rv" aria-hidden="true"><svg viewBox="0 0 520 300">' +
-        '<path d="M300 0 C 300 80, 320 120, 300 300" stroke="rgba(245,242,236,.25)" stroke-width="1.5" stroke-dasharray="4 7" fill="none"/>' +
-        '<text x="308" y="22">' + esc(U.mapBorder) + '</text>' +
-        '<path class="rt" d="M40 70 C 140 60, 220 110, 300 130 S 420 200, 470 240"/>' +
-        '<circle cx="40" cy="70" r="7" fill="#F5F2EC"/><text class="big" x="30" y="50">' + (LG === 'hu' ? 'Bécs' : LG === 'en' ? 'Vienna' : 'Wien') + '</text>' +
-        '<circle cx="300" cy="130" r="5" fill="#F5F2EC"/><text x="182" y="160">' + (LG === 'hu' ? 'Hegyeshalom' : 'Nickelsdorf') + '</text>' +
-        '<circle cx="470" cy="240" r="16" fill="rgba(201,164,94,.25)"/><circle cx="470" cy="240" r="8" fill="#C9A45E"/><text class="big" x="420" y="282">Győr</text>' +
-        '<circle cx="150" cy="250" r="5" fill="rgba(245,242,236,.6)"/><text x="100" y="278">' + (LG === 'hu' ? 'Pozsony' : 'Bratislava') + '</text>' +
-      '</svg><div class="cap"><span>' + U.mapCap + '</span><b>' + esc(U.mapTime) + '</b></div></div>';
-    var tEl = $('#travel');
-    if (!tEl._b) { tEl._b = 1;
-      var sel = function (i, focus) { window._tt = i; tEl.querySelectorAll('[role="tab"]').forEach(function (b, n) { b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1; if (n === i && focus) b.focus(); }); tEl.querySelectorAll('[role="tabpanel"]').forEach(function (p, n) { p.hidden = n !== i; }); };
-      tEl.addEventListener('click', function (e) { var b = e.target.closest('[role="tab"]'); if (b && !SE.edit) sel(+b.dataset.t); });
-      tEl.addEventListener('keydown', function (e) { var b = e.target.closest('[role="tab"]'); if (!b) return; var n = tEl.querySelectorAll('[role="tab"]').length, i = +b.dataset.t;
-        if (e.key === 'ArrowRight') { e.preventDefault(); sel((i + 1) % n, 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); sel((i - 1 + n) % n, 1); } });
-    }
+    var tr = d.travel, maps = 'https://www.google.com/maps/dir/?api=1&destination=47.6787500,17.6160556';
+    $('#travel').innerHTML = '<div class="s-head"><div><p class="kick" data-p="travel.kicker">' + esc(tr.kicker) + '</p>' + T('h2', 'travel.title', tr.title, '', 1) + '</div>' + T('p', 'travel.text', tr.text || '', '', 0, 'data-ml') + '</div>' +
+      '<div class="tr-top"><figure class="tr-ph rv">' + SE.IMG('travel.photo', tr.photo, tr.photoAlt, 'loading="lazy" width="1800" height="1200"') + '<figcaption data-p="travel.photoCap">' + esc(tr.photoCap) + '</figcaption></figure>' +
+      '<div class="times rv">' + T('h3', 'travel.timesTitle', tr.timesTitle) + '<table><tbody>' + (tr.times || []).map(function (x, i) { var p = 'travel.times.' + i; return '<tr' + SE.LI('travel.times', i) + '><th scope="row" data-p="' + p + '.from">' + esc(x.from) + '</th><td data-p="' + p + '.t">' + esc(x.t) + '</td></tr>'; }).join('') + '</tbody></table>' +
+        '<p class="t-note"><span data-p="travel.timesNote">' + esc(tr.timesNote) + '</span> <span data-p="travel.gps">' + esc(tr.gps) + '</span></p>' +
+        '<a class="btn btn-p" href="' + maps + '" target="_blank" rel="noopener">' + esc(U.route) + arrow + '</a></div></div>' +
+      '<div class="ways">' + tr.tabs.map(function (x, i) { var p = 'travel.tabs.' + i; return '<div class="way rv"' + SE.LI('travel.tabs', i) + '><p class="w-l" data-p="' + p + '.label">' + esc(x.label) + '</p>' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + T('p', p + '.tip', x.tip, 'tip') + '</div>'; }).join('') + '</div>';
 
     /* unterkunft */
     var sy = d.stay;
@@ -1050,7 +1129,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
 
     /* galerie */
     var ga = d.gallery;
-    $('#galHead').innerHTML = '<div><p class="kick" data-p="gallery.kicker">' + esc(ga.kicker) + '</p>' + T('h2', 'gallery.title', ga.title, '', 1) + '</div>';
+    $('#galHead').innerHTML = '<div><p class="kick" data-p="gallery.kicker">' + esc(ga.kicker) + '</p>' + T('h2', 'gallery.title', ga.title, '', 1) + '</div>' + T('p', 'gallery.text', ga.text || '', '', 0, 'data-ml');
     $('#gal').innerHTML = ga.items.map(function (x, i) { return '<figure class="rv"' + SE.LI('gallery.items', i) + '>' + SE.IMG('gallery.items.' + i + '.img', x.img, x.alt) + '</figure>'; }).join('');
 
     /* videos */
@@ -1136,7 +1215,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
         dr.dataset.subject = t.title;
       } else if (kind === 'd') {
         var dc = dd.team.items.filter(function (x) { return x.key === key; })[0], b = dt.d[key] || window.SZ_DETAIL.de.d[key]; if (!dc || !b) return;
-        html = '<div class="dh por"><img src="' + esc(dc.img) + '" alt="' + esc(u.portrait + ' ' + dc.name) + '"></div><div class="db"><p class="kick">' + esc(dd.team.kicker) + '</p><h2 id="drT">' + esc(dc.name) + '</h2><p class="ld">' + esc(dc.role) + '</p>' + (b.since ? '<span class="since">' + esc(u.since.replace('{y}', b.since)) + '</span>' : '') + '<div class="blk"><p>' + esc(b.text) + '</p></div>' + cta + '</div>';
+        html = '<div class="dh por"><img src="' + esc(dc.img) + '" alt="' + esc(u.portrait + ' ' + dc.name) + '"></div><div class="db"><p class="kick">' + esc(dd.team.kicker) + '</p><h2 id="drT">' + esc(dc.name) + '</h2><p class="ld">' + esc(dc.role) + '</p>' + (b.since ? '<span class="since">' + esc(u.since.replace('{y}', b.since)) + '</span>' : '') + '<div class="blk bio">' + String(b.text).split(/\n+/).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' + cta + '</div>';
         dr.dataset.subject = dc.name;
       } else {
         var all = dd.blog.items.concat(dd.gyor.items), ar = all.filter(function (x) { return x.key === key; })[0], a = dt.a[key] || window.SZ_DETAIL.de.a[key]; if (!ar || !a) return;
@@ -1182,10 +1261,10 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     if (!window._rvObs && 'IntersectionObserver' in window) {
       window._rvObs = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); window._rvObs.unobserve(e.target); } }); }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
     }
-    document.querySelectorAll('.rv:not(.in),.map-art:not(.in)').forEach(function (el) { if (window._rvObs && !SE.edit) window._rvObs.observe(el); else el.classList.add('in'); });
+    document.querySelectorAll('.rv:not(.in)').forEach(function (el) { if (window._rvObs && !SE.edit) window._rvObs.observe(el); else el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mxvt5ipp"></script>
-<script src="engine/se-core.js?v=mxvt5ipp"></script>
+<script src="engine/se-config.js?v=mxwxhnwh"></script>
+<script src="engine/se-core.js?v=mxwxhnwh"></script>
 </body>
 </html>
