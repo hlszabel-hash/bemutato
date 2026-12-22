@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lady Cake – Vásárosnamény</title>
+<meta name="description" content="Kézműves sütemények, Lady Boxok és egyedi torták Vásárosnaményben.">
+<meta name="theme-color" content="#6e8b74">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Della+Respira&family=Lexend:wght@300;400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Lady Cake Kézműves cukrászda és tortaműhely","telephone":"+36208080947","logo":"assets/logo.jpg",
+ "address":{"@type":"PostalAddress","streetAddress":"Dózsa György utca 18/a","postalCode":"4800","addressLocality":"Vásárosnamény","addressCountry":"HU"}}
+</script>
+<style>
+  :root{
+    --acc:var(--t-accent,#6e8b74); --bg:var(--t-bg,#faf6ef); --dark:var(--t-dark,#3b2d2a);
+    --rose:#b0656f; --cream:#f2eadc; --ink:#3b2d2a; --mute:#7d6f68; --line:#e6dccb;
+    --serif:"Della Respira",Georgia,serif; --sans:"Lexend",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:300 1.04rem/1.7 var(--sans);overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .wrap{width:min(1180px,100% - 40px);margin:0 auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0 0 .45em}
+  h1 em,h2 em{font-style:normal;color:var(--rose)}
+  h2{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+  .k{font:400 .76rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin:0 0 1rem;display:flex;align-items:center;gap:.7rem}
+  .k::before{content:"";width:26px;height:1px;background:currentColor}
+  .lead{color:var(--mute);max-width:56ch}
+  .btn{display:inline-flex;align-items:center;font:400 .95rem/1 var(--sans);padding:1rem 1.5rem;border-radius:999px;text-decoration:none;border:1.5px solid var(--dark);color:var(--dark);background:transparent;cursor:pointer;transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+  section{padding:clamp(4rem,8vw,6.5rem) 0}
+  /* csipke-szegély a szekciók között */
+  .lace{height:18px;background:radial-gradient(circle at 9px 0,transparent 8px,var(--cream) 9px) 0 0/18px 18px repeat-x}
+  .lace.up{transform:scaleY(-1)}
+
+  .top{position:sticky;top:0;z-index:30;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:1.4rem;height:80px}
+  .brand{margin-right:auto;display:flex;align-items:center;gap:.8rem;text-decoration:none}
+  .brand img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+  .brand b{font:400 1.35rem/1 var(--serif)}
+  .nav{display:flex;gap:1.3rem}
+  .nav a{text-decoration:none;font-size:.9rem}
+  .nav a:hover{color:var(--rose)}
+  .mtoggle{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer}
+
+  /* hero: háromszintes tortaállvány a saját tortáikból */
+  .hero{padding:clamp(2.5rem,5vw,4.5rem) 0 clamp(3rem,6vw,5rem)}
+  .hero .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .hero h1{font-size:clamp(2.6rem,5.8vw,4.6rem)}
+  .hero .t{color:var(--mute);font-size:1.1rem;margin:0 0 1.8rem;max-width:44ch}
+  .btns{display:flex;flex-wrap:wrap;gap:.8rem}
+  .stand{display:flex;flex-direction:column;align-items:center;gap:0}
+  .tier{display:flex;justify-content:center;gap:10px;padding:0 0 10px;position:relative}
+  .tier::after{content:"";position:absolute;left:-14px;right:-14px;bottom:0;height:10px;border-radius:0 0 50% 50%/0 0 100% 100%;background:var(--acc);box-shadow:0 6px 12px rgba(59,45,42,.18)}
+  .tier+.tier{margin-top:12px}
+  .tier figure{margin:0;overflow:hidden;border-radius:12px 12px 4px 4px}
+  .tier img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .tier figure:hover img{transform:scale(1.07)}
+  .tier.t1 figure{width:clamp(120px,15vw,170px);aspect-ratio:1}
+  .tier.t2 figure{width:clamp(110px,14vw,160px);aspect-ratio:1}
+  .tier.t3 figure{width:clamp(95px,12vw,140px);aspect-ratio:1}
+  .foot-stem{width:16px;height:46px;background:linear-gradient(90deg,#5a7460,var(--acc),#5a7460)}
+  .foot-base{width:140px;height:12px;border-radius:50%;background:var(--acc)}
+
+  /* Lady Box választó */
+  .boxes{background:var(--cream)}
+  .bx{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2.2rem 0 1.6rem}
+  .bx button{position:relative;font:inherit;text-align:center;padding:2.2rem 1rem 1.3rem;border:1.5px solid var(--line);background:#fff;cursor:pointer;border-radius:6px;transition:border-color .2s,transform .2s}
+  .bx button::before{content:"";position:absolute;left:50%;top:0;height:30px;width:14px;transform:translateX(-50%);background:var(--rose);opacity:.18}
+  .bx button::after{content:"";position:absolute;left:0;right:0;top:8px;height:14px;background:var(--rose);opacity:.18}
+  .bx button span{position:relative;z-index:1;display:block}
+  .bx .bn{font:400 1.45rem/1.1 var(--serif)}
+  .bx .bp{font-weight:600;color:var(--acc);font-size:1.3rem;margin-top:.4rem}
+  .bx .bc{font-size:.84rem;color:var(--mute)}
+  .bx button[aria-pressed="true"]{border-color:var(--rose);transform:translateY(-4px);box-shadow:0 14px 26px rgba(176,101,111,.18)}
+  .bx button[aria-pressed="true"]::before,.bx button[aria-pressed="true"]::after{opacity:.55}
+  .bdet{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;background:#fff;border:1px dashed var(--rose);padding:clamp(1.3rem,3vw,2rem);border-radius:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 0;padding:0;list-style:none}
+  .chips li{font-size:.88rem;padding:.35rem .8rem;border-radius:999px;background:var(--cream)}
+  .qty{display:flex;align-items:center;gap:1rem;margin:.6rem 0 1.2rem}
+  .qty button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--acc);background:#fff;font-size:1.2rem;cursor:pointer;color:var(--acc)}
+  .qty b{font:400 2rem var(--serif);min-width:2ch;text-align:center}
+  .tot{font:400 2.2rem/1 var(--serif);color:var(--rose);margin:0 0 1rem}
+  .bnote{font-size:.9rem;color:var(--mute);margin-top:1rem}
+
+  /* sütemény-árlap */
+  .menu{columns:2;column-gap:3.5rem;margin-top:2rem;padding:clamp(1.5rem,3vw,2.5rem);border:1px solid var(--line);border-radius:6px;background:#fff;position:relative}
+  .menu::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:3px;pointer-events:none}
+  .menu div{display:flex;align-items:baseline;gap:.5rem;break-inside:avoid;padding:.45rem 0}
+  .menu .n{flex:0 1 auto}
+  .menu .d{flex:1;border-bottom:2px dotted #d8cbb6;transform:translateY(-4px);min-width:20px}
+  .menu .pr{font-weight:600;color:var(--acc);white-space:nowrap}
+
+  /* tortarendelés lépések */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin:2.4rem 0;counter-reset:s;position:relative}
+  .steps::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:1px;background:var(--line)}
+  .steps div{position:relative;counter-increment:s}
+  .steps div::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--bg);border:1.5px solid var(--rose);color:var(--rose);font:400 1.4rem var(--serif);margin-bottom:1rem;position:relative}
+  .steps h3{font-size:1.3rem}
+  .steps p{margin:0;color:var(--mute);font-size:.95rem}
+  .cg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1rem}
+  .cg figure{margin:0}
+  .cg img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:120px 120px 6px 6px}
+  .cg figcaption{font-size:.86rem;color:var(--mute);margin-top:.5rem;text-align:center}
+
+  .ws{background:var(--dark);color:#eadfd6}
+  .ws h2{color:#fff}
+  .ws .k{color:#b9cdb9}
+  .ws .grid{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .ws .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+  .ws figure{margin:0}
+  .ws figure:nth-child(2){transform:translateY(28px)}
+  .ws img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;border:6px solid #fff}
+  .ws figcaption{font-size:.84rem;margin-top:.4rem;color:#cbbfb6}
+
+  .ctc .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem)}
+  .hrs{margin:1.2rem 0;border-top:1px solid var(--line)}
+  .hrs div{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem;margin:1.4rem 0}
+  dt{font-weight:600}
+  dd{margin:0}
+  form{background:#fff;border:1px solid var(--line);padding:clamp(1.4rem,3vw,2.2rem);border-radius:6px}
+  label{display:block;font-weight:400;font-size:.9rem;margin:0 0 1rem}
+  form input,form textarea{display:block;width:100%;margin-top:.4rem;padding:.85rem .9rem;border:1px solid var(--line);background:var(--bg);font:300 1rem var(--sans);border-radius:4px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .hp{position:absolute;left:-9999px}
+  footer{background:var(--cream);padding:3rem 0 5rem}
+  footer .wrap{display:grid;grid-template-columns:auto 1fr 1fr;gap:2rem;align-items:start}
+  footer .lg{width:110px;border-radius:50%}
+  footer iframe{width:100%;height:240px;border:0;border-radius:6px}
+  .callbar{display:none}
+
+  @media (max-width:900px){
+    .nav{display:none;position:absolute;top:80px;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem 20px;border-bottom:1px solid var(--line)}
+    .top.open .nav{display:flex}
+    .mtoggle{display:block}
+    .hero .grid,.bdet,.ws .grid,.ctc .grid,footer .wrap{grid-template-columns:1fr}
+    .bx{grid-template-columns:1fr}
+    .menu{columns:1}
+    .steps{grid-template-columns:1fr 1fr}
+    .steps::before{display:none}
+    .cg{grid-template-columns:1fr 1fr}
+    .cg figure:first-child{grid-column:1/-1}
+    .cg figure:first-child img{aspect-ratio:1}
+    .row2{grid-template-columns:1fr}
+    .callbar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--acc);color:#fff;text-align:center;padding:1rem;font-weight:600;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Lady Cake</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="assets/logo.jpg" alt="Lady Cake logó"><b>Lady Cake</b></a>
+  <nav class="nav" id="nav" aria-label="Fő menü"></nav>
+  <button class="mtoggle" id="mtoggle" aria-label="Menü" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+  <section class="hero" id="top"><div class="wrap grid">
+    <div id="heroTxt"></div>
+    <div class="stand" id="stand" aria-label="Tortáink"></div>
+  </div></section>
+
+  <div class="lace"></div>
+  <section class="boxes" id="boxok"><div class="wrap">
+    <div id="bTxt"></div>
+    <div class="bx" id="bx" role="group" aria-label="Lady Box méret"></div>
+    <div class="bdet">
+      <div><h3 id="bName"></h3><ul class="chips" id="bList"></ul></div>
+      <div>
+        <span>Hány doboz?</span>
+        <div class="qty"><button type="button" id="qm" aria-label="Kevesebb">−</button><b id="qn">1</b><button type="button" id="qp" aria-label="Több">+</button></div>
+        <p class="tot" id="tot"></p>
+        <a class="btn p" href="#rendeles" id="bGo">Ezt kérem</a>
+      </div>
+    </div>
+    <p class="bnote" id="bNote"></p>
+  </div></section>
+  <div class="lace up"></div>
+
+  <section id="sutik"><div class="wrap">
+    <div id="sTxt"></div>
+    <div class="menu" id="menu"></div>
+  </div></section>
+
+  <section id="torta" style="padding-top:0"><div class="wrap">
+    <div id="cTxt"></div>
+    <div class="steps" id="steps"></div>
+    <div class="cg" id="cg"></div>
+  </div></section>
+
+  <section class="ws" id="workshop"><div class="wrap grid">
+    <div id="wTxt"></div>
+    <div class="ph" id="wph"></div>
+  </div></section>
+
+  <section class="ctc" id="rendeles"><div class="wrap grid">
+    <div id="ctTxt"></div>
+    <form data-se-form aria-label="Rendelés a Lady Cake cukrászdától">
+      <div class="row2">
+        <label>Név<input name="name" autocomplete="name" required></label>
+        <label>Telefon<input name="contact" autocomplete="tel" required></label>
+      </div>
+      <label>Mit, mennyit, mikorra?<textarea id="fMsg" name="message" rows="6" required placeholder="pl. 1 Közepes Lady Box december 23-ra, vagy születésnapi torta 16 szeletes, csokis"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn p">Elküldöm</button>
+      <p class="se-form-status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#rendeles">Rendelés</a>
+
+<script src="content.js?v=mxyip2kw"></script>
+<script>
+var BI = 1, BQ = 1;
+window.SE_SITE = { id: "lady-cake-vasarosnameny", name: "Lady Cake", logo: "assets/logo.jpg", accent: "#6e8b74", demoBadge: true,
+  zoom: ".tier img, .cg img, .ws img",
+  themeFields: [
+    { key: "accent", label: "Zsálya (kiemelés)", def: "#6e8b74" },
+    { key: "bg", label: "Háttér", def: "#faf6ef" },
+    { key: "dark", label: "Sötét", def: "#3b2d2a" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, LI = SE.LI, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    var ft = function (n) { return n.toLocaleString('hu-HU') + ' Ft'; };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
+    var c = d.contact, h = d.hero;
+
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), top = document.querySelector('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var op = top.classList.toggle('open'); tg.setAttribute('aria-expanded', op); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    if (c.phone) { $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone; }
+
+    $('heroTxt').innerHTML = T('p', 'hero.kicker', h.kicker, 'k') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 't', 0, 'data-ml') +
+      '<div class="btns"><a class="btn p" href="#boxok">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn" href="#torta">' + T('span', 'hero.btn2', h.btn2) + '</a></div>';
+    var fig = function (i) { var y = h.tiers[i]; if (!y) return ''; var q = 'hero.tiers.' + i; return '<figure' + LI('hero.tiers', i) + '>' + SE.IMG(q + '.src', y.src, y.t, i < 3 ? 'fetchpriority="high"' : '') + '</figure>'; };
+    $('stand').setAttribute('data-gallery', 'hero.tiers');
+    $('stand').innerHTML = '<div class="tier t1">' + fig(0) + '</div><div class="tier t2">' + fig(1) + fig(2) + '</div><div class="tier t3">' + fig(3) + fig(4) + fig(5) + '</div><div class="foot-stem"></div><div class="foot-base"></div>';
+
+    var b = d.boxes;
+    $('bTxt').innerHTML = T('p', 'boxes.kicker', b.kicker, 'k') + T('h2', 'boxes.title', b.title, '', 1) + T('p', 'boxes.text', b.text, 'lead', 0, 'data-ml');
+    $('bx').innerHTML = b.items.map(function (y, i) { var q = 'boxes.items.' + i; return '<button type="button" data-i="' + i + '"><span class="bn">' + esc(y.n) + '</span><span class="bp">' + ft(y.p) + '</span><span class="bc">' + y.pcs + ' db sütemény</span></button>'; }).join('');
+    $('bNote').innerHTML = T('span', 'boxes.note', b.note);
+    function draw() {
+      var y = b.items[BI] || b.items[0];
+      $('bName').textContent = y.n + ' – ' + y.pcs + ' db';
+      $('bList').innerHTML = String(y.list).split('·').map(function (s) { return '<li>' + esc(s.trim()) + '</li>'; }).join('');
+      $('qn').textContent = BQ; $('tot').textContent = ft(y.p * BQ);
+      [].forEach.call($('bx').children, function (x, i) { x.setAttribute('aria-pressed', i === BI); });
+    }
+    $('bx').onclick = function (e) { var x = e.target.closest('button'); if (!x) return; BI = +x.dataset.i; draw(); };
+    $('qm').onclick = function () { if (BQ > 1) BQ--; draw(); };
+    $('qp').onclick = function () { if (BQ < 20) BQ++; draw(); };
+    $('bGo').onclick = function () { var y = b.items[BI]; $('fMsg').value = BQ + ' db ' + y.n + ' (' + ft(y.p * BQ) + ') – átvétel napja: ...'; };
+    draw();
+
+    var s = d.sweets;
+    $('sTxt').innerHTML = T('p', 'sweets.kicker', s.kicker, 'k') + T('h2', 'sweets.title', s.title, '', 1) + T('p', 'sweets.text', s.text, 'lead', 0, 'data-ml');
+    $('menu').setAttribute('data-gallery', 'sweets.items');
+    $('menu').innerHTML = s.items.map(function (y, i) { var q = 'sweets.items.' + i; return '<div' + LI('sweets.items', i) + '>' + T('span', q + '.n', y.n, 'n') + '<span class="d"></span>' + T('span', q + '.p', y.p, 'pr') + '</div>'; }).join('');
+
+    var k = d.cake;
+    $('cTxt').innerHTML = T('p', 'cake.kicker', k.kicker, 'k') + T('h2', 'cake.title', k.title, '', 1);
+    $('steps').setAttribute('data-gallery', 'cake.steps');
+    $('steps').innerHTML = k.steps.map(function (y, i) { var q = 'cake.steps.' + i; return '<div' + LI('cake.steps', i) + '>' + T('h3', q + '.t', y.t) + T('p', q + '.d', y.d, '', 0, 'data-ml') + '</div>'; }).join('');
+    $('cg').setAttribute('data-gallery', 'cake.items');
+    $('cg').innerHTML = k.items.map(function (y, i) { var q = 'cake.items.' + i; return '<figure' + LI('cake.items', i) + '>' + SE.IMG(q + '.src', y.src, y.t) + T('figcaption', q + '.t', y.t) + '</figure>'; }).join('');
+
+    var w = d.workshop;
+    $('wTxt').innerHTML = T('p', 'workshop.kicker', w.kicker, 'k') + T('h2', 'workshop.title', w.title, '', 1) + T('p', 'workshop.text', w.text, 'lead', 0, 'data-ml');
+    $('wph').setAttribute('data-gallery', 'workshop.items');
+    $('wph').innerHTML = w.items.map(function (y, i) { var q = 'workshop.items.' + i; return '<figure' + LI('workshop.items', i) + '>' + SE.IMG(q + '.src', y.src, y.t) + T('figcaption', q + '.t', y.t) + '</figure>'; }).join('');
+
+    $('ctTxt').innerHTML = T('p', 'contact.kicker', c.kicker, 'k') + T('h2', 'contact.title', c.title, '', 1) +
+      '<div class="hrs" data-gallery="contact.hours">' + c.hours.map(function (y, i) { var q = 'contact.hours.' + i; return '<div' + LI('contact.hours', i) + '>' + T('span', q + '.d', y.d) + T('b', q + '.h', y.h) + '</div>'; }).join('') + '</div>' +
+      '<dl><dt>Cím</dt><dd>' + T('span', 'contact.address', c.address) + '</dd>' +
+      '<dt>Telefon</dt><dd><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a></dd></dl>' +
+      '<a class="btn" href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Írjatok Messengeren</a>';
+
+    var src = 'https://www.google.com/maps?q=' + encodeURIComponent(c.mapq) + '&output=embed';
+    $('foot').innerHTML = '<img class="lg" src="assets/logo.jpg" alt="Lady Cake">' +
+      '<div><p>' + T('span', 'footer.text', d.footer.text) + '</p><p>' + esc(c.address) + '<br>' + esc(c.phone) + '</p>' +
+      '<p><a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.mapq) + '" target="_blank" rel="noopener">Útvonalterv →</a> · <a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Facebook</a></p>' +
+      '<p style="font-size:.85rem">© ' + new Date().getFullYear() + ' Lady Cake · <a href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></p></div>' +
+      '<div><iframe title="Térkép: Lady Cake" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
+  } };
+</script>
+<script src="engine/se-config.js?v=mxyip2kw"></script>
+<script src="engine/se-core.js?v=mxyip2kw"></script>
+</body>
+</html>
