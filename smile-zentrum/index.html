@@ -1108,11 +1108,11 @@
 <dialog class="vbox" id="vbox" aria-label="Video"></dialog>
 <nav class="mbar" id="mbar" aria-label="Schnellkontakt"></nav>
 
-<script src="content.js?v=mxyfffv4"></script>
-<script src="i18n.js?v=mxyfffv4"></script>
-<script src="details.js?v=mxyfffv4"></script>
-<script src="details-hu.js?v=mxyfffv4"></script>
-<script src="details-en.js?v=mxyfffv4"></script>
+<script src="content.js?v=mxyg3jyv"></script>
+<script src="i18n.js?v=mxyg3jyv"></script>
+<script src="details.js?v=mxyg3jyv"></script>
+<script src="details-hu.js?v=mxyg3jyv"></script>
+<script src="details-en.js?v=mxyg3jyv"></script>
 <script>
 (function () {
   /* nyelv: ?lang= > elmentett > német */
@@ -1185,14 +1185,16 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
         var GG = window._G, hdr = document.getElementById('top'), sb = document.getElementById('subbar'), sn = document.getElementById('subnav'), nav = document.getElementById('nav');
         var y = hdr.getBoundingClientRect().height + 46 + 90, gi = -1;
         GG.forEach(function (g, i) { var el = document.getElementById(g[0]); if (el && el.getBoundingClientRect().top <= y) gi = i; });
+        var GL = window._glInd; if (GL) gi = GL.g;
         nav.querySelectorAll('a[data-g]').forEach(function (a) { a.classList.toggle('on', +a.dataset.g === gi); });
         var act = nav.querySelector('a.on'), ind = nav.querySelector('.ind');
-        if (ind) { if (act) { ind.style.width = act.offsetWidth + 'px'; ind.style.transform = 'translateX(' + act.offsetLeft + 'px)'; ind.style.opacity = 1; } else ind.style.opacity = 0; }
+        if (ind && !GL) { if (act) { ind.style.width = act.offsetWidth + 'px'; ind.style.transform = 'translateX(' + act.offsetLeft + 'px)'; ind.style.opacity = 1; } else ind.style.opacity = 0; }
         var subs = gi > -1 ? GG[gi][1] : [];
         if (window._subG !== gi) { window._subG = gi; window._subOn = ''; var NS = window._d.ui.navSub || {};
           sn.innerHTML = subs.map(function (id) { return '<a href="#' + id + '" data-s="' + id + '">' + esc(NS[id] || id) + '</a>'; }).join('') + '<span class="ind2" aria-hidden="true"></span>'; }
         sb.classList.toggle('show', subs.length > 0);
         var si = subs[0] || ''; subs.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) si = id; });
+        if (GL) si = GL.s || subs[0] || '';
         sn.querySelectorAll('a').forEach(function (a) { a.classList.toggle('on', a.dataset.s === si); });
         var sa = sn.querySelector('a.on'), i2 = sn.querySelector('.ind2');
         if (sa && i2) { i2.style.width = sa.offsetWidth + 'px'; i2.style.transform = 'translateX(' + sa.offsetLeft + 'px)'; if (window._subOn !== si) { window._subOn = si; if (sn.scrollWidth > sn.clientWidth + 2) sn.scrollTo({ left: Math.max(0, sa.offsetLeft - 24), behavior: 'smooth' }); } }
@@ -1203,7 +1205,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     }
     if (window._spy) setTimeout(window._spy, 0);
     if (!window._glideB) { window._glideB = 1;
-      var glideRaf = 0, glideStop = function () { cancelAnimationFrame(glideRaf); glideRaf = 0; };
+      var glideRaf = 0, glideStop = function () { cancelAnimationFrame(glideRaf); glideRaf = 0; if (window._glInd) { window._glInd = null; var i0 = document.querySelector('#nav .ind'); if (i0) i0.style.transition = ''; if (window._spy) window._spy(); } };
       window._glideTo = function (el) {
         var hdr = document.getElementById('top'), off = (hdr ? hdr.offsetHeight : 80) + (el.closest && el.closest('.grp') ? 52 : 6);
         var y0 = window.scrollY, y1 = Math.max(0, Math.min(el.getBoundingClientRect().top + y0 - off, document.documentElement.scrollHeight - innerHeight)), dist = y1 - y0;
@@ -1211,7 +1213,18 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
         var dur = Math.min(1500, 520 + Math.sqrt(Math.abs(dist)) * 9), t0 = performance.now(), de = document.documentElement, prev = de.style.scrollBehavior; de.style.scrollBehavior = 'auto';
         var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
         var maxY = function () { return document.documentElement.scrollHeight - innerHeight; };
-        (function step(t) { var p = Math.min(1, (t - t0) / dur), yT = Math.max(0, Math.min(el.getBoundingClientRect().top + window.scrollY - off, maxY())); window.scrollTo(0, y0 + (yT - y0) * ease(p)); if (p < 1) glideRaf = requestAnimationFrame(step); else { glideRaf = 0; de.style.scrollBehavior = prev; } })(t0);
+        /* menü-csúszka: a görgetéssel együtt, egy mozdulattal csússzon a célhoz */
+        var GG = window._G || [], gEl = (el.closest && el.closest('.grp')) || el, tg = -1; GG.forEach(function (g, i) { if (g[0] === gEl.id) tg = i; });
+        var ind = document.querySelector('#nav .ind'), a1 = document.querySelector('#nav a[data-g="' + tg + '"]'), mv = null;
+        if (tg > -1 && ind && a1 && ind.offsetParent) {
+          var x1 = a1.offsetLeft, w1 = a1.offsetWidth, m0 = /translateX\((-?[\d.]+)px\)/.exec(ind.style.transform || ''), vis = ind.style.opacity !== '0' && m0;
+          mv = { x0: vis ? +m0[1] : x1, w0: vis ? (parseFloat(ind.style.width) || w1) : w1, x1: x1, w1: w1, ind: ind };
+          ind.style.transition = 'opacity .35s'; ind.style.opacity = 1;
+        }
+        window._glInd = tg > -1 ? { g: tg, s: GG[tg][1].indexOf(el.id) > -1 ? el.id : '' } : null; if (window._spy) window._spy();
+        (function step(t) { var p = Math.min(1, (t - t0) / dur), e = ease(p), yT = Math.max(0, Math.min(el.getBoundingClientRect().top + window.scrollY - off, maxY())); window.scrollTo(0, y0 + (yT - y0) * e);
+          if (mv) { mv.ind.style.transform = 'translateX(' + (mv.x0 + (mv.x1 - mv.x0) * e).toFixed(1) + 'px)'; mv.ind.style.width = (mv.w0 + (mv.w1 - mv.w0) * e).toFixed(1) + 'px'; }
+          if (p < 1) glideRaf = requestAnimationFrame(step); else { glideRaf = 0; de.style.scrollBehavior = prev; if (mv) mv.ind.style.transition = ''; window._glInd = null; if (window._spy) window._spy(); } })(t0);
       };
       ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { if (glideRaf) { glideStop(); document.documentElement.style.scrollBehavior = ''; } }, { passive: true }); });
       document.addEventListener('click', function (e) {
@@ -1572,7 +1585,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     document.querySelectorAll('.rv:not(.in)').forEach(function (el) { if (window._rvObs && !SE.edit) window._rvObs.observe(el); else el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mxyfffv4"></script>
-<script src="engine/se-core.js?v=mxyfffv4"></script>
+<script src="engine/se-config.js?v=mxyg3jyv"></script>
+<script src="engine/se-core.js?v=mxyg3jyv"></script>
 </body>
 </html>
