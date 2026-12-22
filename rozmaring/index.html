@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Rozmaring Cukrászda – Mezőkövesd</title>
+<meta name="description" content="Egyedi torták, sütemények és kávé Mezőkövesden.">
+<meta name="theme-color" content="#b8326b">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Rozmaring Cukrászda","telephone":"+36305600571","logo":"assets/logo.jpg",
+ "address":{"@type":"PostalAddress","streetAddress":"Kisjankó Bori u. 14.","postalCode":"3400","addressLocality":"Mezőkövesd","addressCountry":"HU"}}
+</script>
+<style>
+  :root{
+    --acc:var(--t-accent,#b8326b); --bg:var(--t-bg,#fffaf5); --dark:var(--t-dark,#1f1a3a);
+    --m1:#d7263d; --m2:#2b59c3; --m3:#2e9e5b; --m4:#f2b705; --ink:#1f1a3a; --mute:#6d6880; --line:#efe3dc;
+    --serif:"Yeseva One",Georgia,serif; --sans:"Red Hat Text",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--sans);overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .wrap{width:min(1180px,100% - 40px);margin:0 auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0 0 .45em}
+  h1 em,h2 em{font-style:normal;color:var(--acc)}
+  h2{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+  .k{font:700 .76rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--m2);margin:0 0 1rem}
+  .lead{color:var(--mute);max-width:56ch}
+  .btn{display:inline-flex;align-items:center;font:700 .95rem/1 var(--sans);padding:1rem 1.5rem;border-radius:999px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+  .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+  section{padding:clamp(4rem,8vw,6.5rem) 0}
+  /* matyó „öltéssor” elválasztó */
+  .stitch{height:14px;background:
+    radial-gradient(circle at 7px 7px,var(--m1) 4px,transparent 5px) 0 0/56px 14px,
+    radial-gradient(circle at 7px 7px,var(--m2) 4px,transparent 5px) 14px 0/56px 14px,
+    radial-gradient(circle at 7px 7px,var(--m3) 4px,transparent 5px) 28px 0/56px 14px,
+    radial-gradient(circle at 7px 7px,var(--m4) 4px,transparent 5px) 42px 0/56px 14px;background-repeat:repeat-x}
+
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,250,245,.95);backdrop-filter:blur(8px)}
+  .top .wrap{display:flex;align-items:center;gap:1.4rem;height:76px}
+  .brand{margin-right:auto;display:flex;align-items:center;gap:.7rem;text-decoration:none}
+  .brand img{width:52px;height:52px;object-fit:cover;border-radius:50%}
+  .brand b{font:400 1.35rem/1 var(--serif)}
+  .nav{display:flex;gap:1.4rem}
+  .nav a{text-decoration:none;font-weight:500}
+  .nav a:hover{color:var(--acc)}
+  .mtoggle{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer}
+
+  /* hero: hímzett körkeret a matyó tortával + két „gombos” kis kép */
+  .hero{padding:clamp(2.5rem,5vw,4rem) 0 clamp(3.5rem,6vw,5rem)}
+  .hero .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .hero h1{font-size:clamp(2.8rem,6vw,5rem)}
+  .hero .t{color:var(--mute);font-size:1.12rem;max-width:44ch;margin:0 0 1.8rem}
+  .btns{display:flex;flex-wrap:wrap;gap:.8rem}
+  .hoop{position:relative;aspect-ratio:1;max-width:520px;margin:0 auto;width:100%}
+  .hoop .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--m1) 0 12.5%,var(--m2) 0 25%,var(--m3) 0 37.5%,var(--m4) 0 50%,var(--m1) 0 62.5%,var(--m2) 0 75%,var(--m3) 0 87.5%,var(--m4) 0);
+    -webkit-mask:repeating-conic-gradient(#000 0 3deg,transparent 0 6deg);mask:repeating-conic-gradient(#000 0 3deg,transparent 0 6deg);animation:spin 80s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.hoop .ring{animation:none}}
+  .hoop .main{position:absolute;inset:22px;border-radius:50%;overflow:hidden;border:8px solid var(--bg)}
+  .hoop .main img{width:100%;height:100%;object-fit:cover}
+  .hoop .bt{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 12px 28px rgba(31,26,58,.2)}
+  .hoop .bt img{width:100%;height:100%;object-fit:cover}
+  .hoop .bt.a{left:-6%;bottom:4%}
+  .hoop .bt.b{right:-4%;top:2%}
+
+  /* torták – szív alakú lyukak helyett tulipánív */
+  .cakes{background:#fff}
+  .tul{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:2.2rem}
+  .tul figure{margin:0}
+  .tul img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:50% 50% 12px 12px/38% 38% 12px 12px;transition:transform .3s}
+  .tul figure:nth-child(even){margin-top:2.2rem}
+  .tul figure:hover img{transform:translateY(-6px)}
+  .tul figcaption{text-align:center;font-weight:500;margin-top:.6rem;font-size:.95rem}
+
+  /* tortatervező */
+  .pl{background:var(--dark);color:#e6e2f3}
+  .pl h2{color:#fff}
+  .pl .k{color:var(--m4)}
+  .pl .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  .grp{margin:0 0 1.4rem}
+  .grp>span{display:block;font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#b9b3d6;margin-bottom:.6rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+  .chips button{font:500 .95rem var(--sans);padding:.55rem 1rem;border-radius:999px;border:1.5px solid #4a4370;background:transparent;color:#fff;cursor:pointer}
+  .chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc)}
+  .pl input{width:100%;padding:.8rem .9rem;border-radius:10px;border:1.5px solid #4a4370;background:#2a2450;color:#fff;font:400 1rem var(--sans)}
+  .card{background:var(--bg);color:var(--ink);border-radius:18px;padding:1.8rem;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,var(--m1) 0 25%,var(--m2) 0 50%,var(--m3) 0 75%,var(--m4) 0)}
+  .card h3{font-size:1.6rem;margin-top:.6rem}
+  .card ul{list-style:none;padding:0;margin:0 0 1.2rem}
+  .card li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:.5rem 0;gap:1rem}
+  .card li b{text-align:right}
+  .card .nt{font-size:.88rem;color:var(--mute)}
+
+  .ctr .mos{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:10px;margin-top:2.2rem}
+  .ctr figure{margin:0;position:relative;overflow:hidden;border-radius:12px}
+  .ctr figure:first-child{grid-row:span 2}
+  .ctr img{width:100%;height:100%;object-fit:cover}
+  .ctr figcaption{position:absolute;left:10px;bottom:10px;background:#fff;padding:.25rem .7rem;border-radius:999px;font-size:.85rem;font-weight:500}
+
+  .ctc .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem)}
+  .ctc figure{margin:1.4rem 0 0}
+  .ctc figure img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem;margin:1.4rem 0}
+  dt{font-weight:700}
+  dd{margin:0}
+  form{background:#fff;border:1px solid var(--line);padding:clamp(1.4rem,3vw,2.2rem);border-radius:18px}
+  label{display:block;font-weight:700;font-size:.9rem;margin:0 0 1rem}
+  form input,form textarea{display:block;width:100%;margin-top:.4rem;padding:.85rem .9rem;border:1px solid var(--line);background:var(--bg);font:400 1rem var(--sans);border-radius:10px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .hp{position:absolute;left:-9999px}
+  footer{background:var(--dark);color:#b9b3d6;padding:3rem 0 5rem}
+  footer .wrap{display:grid;grid-template-columns:auto 1fr 1.2fr;gap:2rem;align-items:start}
+  footer .lg{width:100px;border-radius:50%}
+  footer iframe{width:100%;height:240px;border:0;border-radius:12px}
+  .callbar{display:none}
+
+  @media (max-width:900px){
+    .nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem 20px;border-bottom:1px solid var(--line)}
+    .top.open .nav{display:flex}
+    .mtoggle{display:block}
+    .hero .grid,.pl .grid,.ctc .grid,footer .wrap{grid-template-columns:1fr}
+    .tul{grid-template-columns:1fr 1fr}
+    .tul figure:nth-child(even){margin-top:1.2rem}
+    .tul figure:nth-child(5){display:none}
+    .ctr .mos{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px 160px}
+    .ctr figure:first-child{grid-row:span 1;grid-column:span 2}
+    .ctr figure:last-child{grid-column:span 2}
+    .row2{grid-template-columns:1fr}
+    .callbar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--acc);color:#fff;text-align:center;padding:1rem;font-weight:700;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Rozmaring Cukr&#225;szda</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="assets/logo.jpg" alt="Rozmaring Cukrászda logó"><b>Rozmaring</b></a>
+  <nav class="nav" id="nav" aria-label="Fő menü"></nav>
+  <button class="mtoggle" id="mtoggle" aria-label="Menü" aria-expanded="false">☰</button>
+</div><div class="stitch"></div></header>
+
+<main>
+  <section class="hero" id="top"><div class="wrap grid">
+    <div id="heroTxt"></div>
+    <div class="hoop" id="hoop"></div>
+  </div></section>
+
+  <section class="cakes" id="tortak"><div class="wrap">
+    <div id="cTxt"></div>
+    <div class="tul" id="tul"></div>
+  </div></section>
+
+  <div class="stitch"></div>
+  <section class="pl" id="tervezo"><div class="wrap grid">
+    <div>
+      <div id="pTxt"></div>
+      <div class="grp"><span>Alkalom</span><div class="chips" id="pOcc"></div></div>
+      <div class="grp"><span>Méret</span><div class="chips" id="pSize"></div></div>
+      <div class="grp"><span>Díszítés (több is lehet)</span><div class="chips" id="pDec"></div></div>
+      <div class="grp"><span>Felirat</span><input id="pTxtIn" maxlength="40" placeholder="pl. Boldog születésnapot, Panni!"></div>
+    </div>
+    <div class="card" id="pCard" aria-live="polite"></div>
+  </div></section>
+  <div class="stitch"></div>
+
+  <section class="ctr" id="pult"><div class="wrap">
+    <div id="kTxt"></div>
+    <div class="mos" id="mos"></div>
+  </div></section>
+
+  <section class="ctc" id="kapcsolat"><div class="wrap grid">
+    <div id="ctTxt"></div>
+    <form data-se-form aria-label="Tortarendelés a Rozmaring Cukrászdától">
+      <div class="row2">
+        <label>Név<input name="name" autocomplete="name" required></label>
+        <label>Telefon vagy e-mail<input name="contact" required></label>
+      </div>
+      <label>A torta / rendelés<textarea id="fMsg" name="message" rows="6" required placeholder="pl. 16 szeletes születésnapi torta matyó mintával, szombatra"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn p">Elküldöm</button>
+      <p class="se-form-status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#kapcsolat">Rendelés</a>
+
+<script src="content.js?v=mxyl77rr"></script>
+<script>
+var PO = 0, PS = 2, PD = { 0: 1 }, PT = '';
+window.SE_SITE = { id: "rozmaring-cukraszda-mezokovesd", name: "Rozmaring Cukrászda", logo: "assets/logo.jpg", accent: "#b8326b", demoBadge: true,
+  zoom: ".tul img, .ctr img, .ctc figure img",
+  themeFields: [
+    { key: "accent", label: "Málna (kiemelés)", def: "#b8326b" },
+    { key: "bg", label: "Háttér", def: "#fffaf5" },
+    { key: "dark", label: "Sötét", def: "#1f1a3a" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, LI = SE.LI, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
+    var c = d.contact, h = d.hero;
+
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), top = document.querySelector('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var op = top.classList.toggle('open'); tg.setAttribute('aria-expanded', op); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    if (c.phone) { $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone; }
+
+    $('heroTxt').innerHTML = T('p', 'hero.kicker', h.kicker, 'k') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 't', 0, 'data-ml') +
+      '<div class="btns"><a class="btn p" href="#tervezo">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn" href="#pult">' + T('span', 'hero.btn2', h.btn2) + '</a></div>';
+    $('hoop').innerHTML = '<div class="ring"></div><div class="main">' + SE.IMG('hero.img', h.img, 'Matyó mintás torta', 'fetchpriority="high"') + '</div>' +
+      h.side.map(function (y, i) { return '<div class="bt ' + (i ? 'b' : 'a') + '">' + SE.IMG('hero.side.' + i + '.src', y.src, y.t) + '</div>'; }).join('');
+
+    function gal(id, key, o) { $(id).setAttribute('data-gallery', key + '.items'); $(id).innerHTML = o.items.map(function (y, i) { var q = key + '.items.' + i; return '<figure' + LI(key + '.items', i) + '>' + SE.IMG(q + '.src', y.src, y.t) + T('figcaption', q + '.t', y.t) + '</figure>'; }).join(''); }
+    var k = d.cakes; $('cTxt').innerHTML = T('p', 'cakes.kicker', k.kicker, 'k') + T('h2', 'cakes.title', k.title, '', 1) + T('p', 'cakes.text', k.text, 'lead', 0, 'data-ml'); gal('tul', 'cakes', k);
+
+    var p = d.planner;
+    $('pTxt').innerHTML = T('p', 'planner.kicker', p.kicker, 'k') + T('h2', 'planner.title', p.title, '', 1);
+    var chips = function (arr, sel) { return arr.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + sel(i) + '">' + esc(x) + '</button>'; }).join(''); };
+    function draw() {
+      $('pOcc').innerHTML = chips(p.occasions, function (i) { return i === PO; });
+      $('pSize').innerHTML = chips(p.sizes, function (i) { return i === PS; });
+      $('pDec').innerHTML = chips(p.decors, function (i) { return !!PD[i]; });
+      var dec = p.decors.filter(function (x, i) { return PD[i]; }).join(', ') || '–';
+      $('pCard').innerHTML = '<h3>A ti tortátok</h3><ul><li><span>Alkalom</span><b>' + esc(p.occasions[PO]) + '</b></li><li><span>Méret</span><b>' + esc(p.sizes[PS]) + '</b></li><li><span>Díszítés</span><b>' + esc(dec) + '</b></li><li><span>Felirat</span><b>' + esc(PT || '–') + '</b></li></ul>' +
+        '<a class="btn p" href="#kapcsolat" id="pGo">Ezt kérem</a>' + T('p', 'planner.note', p.note, 'nt', 0, 'data-ml');
+      $('pGo').onclick = function () { $('fMsg').value = p.occasions[PO] + 'i torta, ' + p.sizes[PS] + ', díszítés: ' + dec + (PT ? ', felirat: „' + PT + '”' : '') + '. Átvétel napja: ...'; };
+    }
+    $('pOcc').onclick = function (e) { var x = e.target.closest('button'); if (!x) return; PO = +x.dataset.i; draw(); };
+    $('pSize').onclick = function (e) { var x = e.target.closest('button'); if (!x) return; PS = +x.dataset.i; draw(); };
+    $('pDec').onclick = function (e) { var x = e.target.closest('button'); if (!x) return; var i = +x.dataset.i; PD[i] = !PD[i]; draw(); };
+    $('pTxtIn').value = PT; $('pTxtIn').oninput = function () { PT = this.value; var b = document.querySelectorAll('#pCard li b')[3]; if (b) b.textContent = PT || '–'; };
+    draw();
+
+    var r = d.counter; $('kTxt').innerHTML = T('p', 'counter.kicker', r.kicker, 'k') + T('h2', 'counter.title', r.title, '', 1) + T('p', 'counter.text', r.text, 'lead', 0, 'data-ml'); gal('mos', 'counter', r);
+
+    $('ctTxt').innerHTML = T('p', 'contact.kicker', c.kicker, 'k') + T('h2', 'contact.title', c.title, '', 1) +
+      '<dl><dt>Cím</dt><dd>' + T('span', 'contact.address', c.address) + '</dd>' +
+      '<dt>Telefon</dt><dd><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a></dd>' +
+      '<dt>E-mail</dt><dd><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></dd></dl>' +
+      '<figure>' + SE.IMG('contact.img', c.img, 'A Rozmaring Cukrászda este') + '</figure>';
+
+    var src = 'https://www.google.com/maps?q=' + encodeURIComponent(c.mapq) + '&output=embed';
+    $('foot').innerHTML = '<img class="lg" src="assets/logo.jpg" alt="Rozmaring Cukrászda">' +
+      '<div><p>' + T('span', 'footer.text', d.footer.text) + '</p><p>' + esc(c.address) + '<br>' + esc(c.phone) + '</p>' +
+      '<p><a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.mapq) + '" target="_blank" rel="noopener">Útvonalterv →</a> · <a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Facebook</a></p>' +
+      '<p style="font-size:.85rem">© ' + new Date().getFullYear() + ' Rozmaring Cukrászda · <a href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></p></div>' +
+      '<div><iframe title="Térkép: Rozmaring Cukrászda" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
+  } };
+</script>
+<script src="engine/se-config.js?v=mxyl77rr"></script>
+<script src="engine/se-core.js?v=mxyl77rr"></script>
+</body>
+</html>
