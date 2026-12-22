@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Krajcsovics Fagylaltozó – Celldömölk</title>
+<meta name="description" content="Kézműves fagylalt és csavaros Celldömölkön, 1982 óta.">
+<meta name="theme-color" content="#3a9bd5">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"IceCreamShop","name":"Krajcsovics Fagylaltozó","telephone":"+36303946929","logo":"assets/logo.jpg","email":"krajcso1@gmail.com","foundingDate":"1982",
+ "address":{"@type":"PostalAddress","streetAddress":"Széchenyi u. 4.","postalCode":"9500","addressLocality":"Celldömölk","addressCountry":"HU"}}
+</script>
+<style>
+  :root{
+    --acc:var(--t-accent,#3a9bd5); --bg:var(--t-bg,#f4fbff); --dark:var(--t-dark,#16324a);
+    --cone:#e2a961; --ink:#16324a; --mute:#5b7185; --line:#d9e9f3;
+    --serif:"Fredoka",system-ui,sans-serif; --sans:"DM Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--sans);overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .wrap{width:min(1160px,100% - 40px);margin:0 auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.02;margin:0 0 .45em}
+  h1 em,h2 em{font-style:normal;color:var(--acc)}
+  h2{font-size:clamp(2.2rem,4.8vw,3.6rem)}
+  .k{font:700 .78rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 1rem}
+  .lead{color:var(--mute);max-width:56ch}
+  .btn{display:inline-flex;align-items:center;font:700 .98rem/1 var(--sans);padding:1rem 1.5rem;border-radius:999px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:#fff;cursor:pointer;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px) rotate(-1deg)}
+  .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+  section{padding:clamp(4rem,8vw,6.5rem) 0}
+  /* olvadó fagyi-szél a szekciók tetején */
+  .drip{height:34px;background:radial-gradient(18px 22px at 18px 0,var(--c,#fff) 98%,transparent) 0 0/36px 34px repeat-x}
+
+  .top{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:1.4rem;height:76px}
+  .brand{margin-right:auto;display:flex;align-items:center;gap:.7rem;text-decoration:none}
+  .brand img{width:58px;height:58px;object-fit:cover;border-radius:50%}
+  .brand b{font:700 1.3rem/1 var(--serif)}
+  .nav{display:flex;gap:1.4rem}
+  .nav a{text-decoration:none;font-weight:500}
+  .nav a:hover{color:var(--acc)}
+  .mtoggle{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer}
+
+  /* hero: ferdén álló, „tölcsér-kártya” fotók + állapot-csík */
+  .hero{background:#fff;padding:clamp(2.5rem,5vw,4rem) 0 0}
+  .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .hero h1{font-size:clamp(3rem,7vw,5.6rem)}
+  .hero .t{color:var(--mute);font-size:1.1rem;max-width:46ch;margin:0 0 1.4rem}
+  .status{display:inline-flex;align-items:center;gap:.6rem;background:#fff4e2;border:2px dashed var(--cone);padding:.55rem 1rem;border-radius:999px;font-weight:700;margin:0 0 1.6rem}
+  .status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cone);animation:bl 1.6s infinite}
+  @keyframes bl{50%{opacity:.25}}
+  .btns{display:flex;flex-wrap:wrap;gap:.8rem}
+  .cards{position:relative;height:500px}
+  .cards figure{position:absolute;margin:0;border-radius:28px;overflow:hidden;border:8px solid #fff;box-shadow:0 20px 40px rgba(22,50,74,.18)}
+  .cards img{width:100%;height:100%;object-fit:cover}
+  .cards .a{width:62%;height:86%;left:6%;top:2%;transform:rotate(-6deg)}
+  .cards .b{width:52%;height:60%;right:0;bottom:4%;transform:rotate(5deg)}
+  .cards .yr{position:absolute;right:6%;top:4%;width:110px;height:110px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;text-align:center;font:700 1rem/1.05 var(--serif);transform:rotate(10deg)}
+  .cards .yr b{display:block;font-size:2rem}
+
+  /* csavaros-keverő */
+  .sw{background:var(--dark);color:#d8e7f2;position:relative}
+  .sw h2{color:#fff}
+  .sw .lead{color:#a9c1d4}
+  .sw .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .fl{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.4rem}
+  .fl button{font:700 .95rem var(--sans);padding:.8rem .6rem;border-radius:16px;border:2px solid #2d5170;background:#1d3e5b;color:#fff;cursor:pointer;display:flex;align-items:center;gap:.5rem}
+  .fl button i{width:20px;height:20px;border-radius:50%;flex:none;border:2px solid #fff}
+  .fl button[aria-pressed="true"]{border-color:#fff;background:#2a577e}
+  .fl button .n{margin-left:auto;font-size:.75rem;background:#fff;color:var(--dark);border-radius:999px;padding:.1rem .45rem}
+  .conewrap{display:grid;place-items:center}
+  .ice{width:180px;height:230px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;position:relative;overflow:hidden;box-shadow:inset -14px -10px 0 rgba(0,0,0,.08)}
+  .ice .sp{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,var(--f1) 0 30deg,var(--f2) 30deg 60deg);animation:tw 9s linear infinite}
+  @keyframes tw{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.ice .sp,.status::before{animation:none}}
+  .ice::after{content:"";position:absolute;left:50%;top:-12px;width:36px;height:46px;transform:translateX(-50%);border-radius:50% 50% 40% 40%;background:var(--f1);box-shadow:inset 10px 0 0 var(--f2)}
+  .cone{width:0;height:0;border-left:78px solid transparent;border-right:78px solid transparent;border-top:200px solid var(--cone);margin-top:-30px;position:relative}
+  .cone::after{content:"";position:absolute;left:-78px;top:-200px;width:156px;height:200px;background:repeating-linear-gradient(45deg,transparent 0 16px,rgba(120,70,20,.25) 16px 18px),repeating-linear-gradient(-45deg,transparent 0 16px,rgba(120,70,20,.25) 16px 18px);clip-path:polygon(0 0,100% 0,50% 100%)}
+  .mix{font:700 1.4rem var(--serif);margin-top:1.4rem;text-align:center;color:#fff}
+
+  .pt .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:2.2rem}
+  .pt figure{margin:0;position:relative;border-radius:22px;overflow:hidden}
+  .pt figure:nth-child(1),.pt figure:nth-child(4){grid-column:span 2}
+  .pt img{width:100%;aspect-ratio:1;object-fit:cover}
+  .pt figure:nth-child(1) img,.pt figure:nth-child(4) img{aspect-ratio:2/1}
+  .pt figcaption{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.85rem}
+
+  .st{background:#fff}
+  .st .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .st figure{margin:0}
+  .st figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px}
+  .tl{list-style:none;padding:0;margin:1.6rem 0 0;border-left:3px dotted var(--acc)}
+  .tl li{position:relative;padding:0 0 1.2rem 1.6rem}
+  .tl li::before{content:"";position:absolute;left:-10px;top:.35rem;width:17px;height:17px;border-radius:50%;background:var(--cone);border:3px solid #fff;box-shadow:0 0 0 2px var(--cone)}
+  .tl b{font:700 1.4rem var(--serif);color:var(--acc);display:block}
+
+  .ctc .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem)}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem;margin:1.4rem 0}
+  dt{font-weight:700}
+  dd{margin:0}
+  form{background:#fff;border:2px solid var(--line);padding:clamp(1.4rem,3vw,2.2rem);border-radius:28px}
+  label{display:block;font-weight:700;font-size:.9rem;margin:0 0 1rem}
+  form input,form textarea{display:block;width:100%;margin-top:.4rem;padding:.85rem .9rem;border:2px solid var(--line);background:var(--bg);font:400 1rem var(--sans);border-radius:14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .hp{position:absolute;left:-9999px}
+  footer{background:var(--dark);color:#a9c1d4;padding:3rem 0 5rem}
+  footer .wrap{display:grid;grid-template-columns:auto 1fr 1.2fr;gap:2rem;align-items:start}
+  footer .lg{width:110px;border-radius:50%}
+  footer iframe{width:100%;height:240px;border:0;border-radius:18px}
+  .callbar{display:none}
+
+  @media (max-width:900px){
+    .nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;padding:1rem 20px;box-shadow:0 1px 0 var(--line)}
+    .top.open .nav{display:flex}
+    .mtoggle{display:block}
+    .hero .grid,.sw .grid,.st .grid,.ctc .grid,footer .wrap{grid-template-columns:1fr}
+    .cards{height:400px}
+    .fl{grid-template-columns:1fr 1fr}
+    .pt .grid{grid-template-columns:1fr 1fr}
+    .row2{grid-template-columns:1fr}
+    .callbar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--acc);color:#fff;text-align:center;padding:1rem;font-weight:700;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Krajcsovics Fagylaltoz&#243;</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="assets/logo.jpg" alt="Krajcsovics Fagylaltozó logó"><b>Krajcsovics</b></a>
+  <nav class="nav" id="nav" aria-label="Fő menü"></nav>
+  <button class="mtoggle" id="mtoggle" aria-label="Menü" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap grid">
+      <div id="heroTxt" style="padding-bottom:3rem"></div>
+      <div class="cards" id="cards"></div>
+    </div>
+    <div class="drip" style="--c:#fff;background-color:var(--dark)"></div>
+  </section>
+
+  <section class="sw" id="csavaros" style="padding-top:2rem"><div class="wrap grid">
+    <div>
+      <div id="wTxt"></div>
+      <div class="fl" id="fl" role="group" aria-label="Ízek (kettő)"></div>
+    </div>
+    <div class="conewrap"><div class="ice" id="ice"><div class="sp"></div></div><div class="cone"></div><p class="mix" id="mix" aria-live="polite"></p></div>
+  </div></section>
+  <div class="drip" style="--c:var(--dark)"></div>
+
+  <section class="pt" id="pult" style="padding-top:2rem"><div class="wrap">
+    <div id="pTxt"></div>
+    <div class="grid" id="pgrid"></div>
+  </div></section>
+
+  <section class="st" id="tortenet"><div class="wrap grid">
+    <div id="sTxt"></div>
+    <figure id="sImg"></figure>
+  </div></section>
+
+  <section class="ctc" id="kapcsolat"><div class="wrap grid">
+    <div id="ctTxt"></div>
+    <form data-se-form aria-label="Üzenet a Krajcsovics Fagylaltozónak">
+      <div class="row2">
+        <label>Név<input name="name" autocomplete="name" required></label>
+        <label>Telefon vagy e-mail<input name="contact" required></label>
+      </div>
+      <label>Üzenet<textarea id="fMsg" name="message" rows="5" required placeholder="pl. Szóljatok, ha nyitottatok! / Rendezvényre kérnénk 5 liter fagyit júniusra"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn p">Elküldöm</button>
+      <p class="se-form-status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#kapcsolat">Kapcsolat</a>
+
+<script src="content.js?v=mxylgsx9"></script>
+<script>
+var F = [0, 2];
+window.SE_SITE = { id: "krajcsovics-fagylaltozo-celldomolk", name: "Krajcsovics Fagylaltozó", logo: "assets/logo.jpg", accent: "#3a9bd5", demoBadge: true,
+  zoom: ".pt img, .st figure img, .cards img",
+  themeFields: [
+    { key: "accent", label: "Égkék (kiemelés)", def: "#3a9bd5" },
+    { key: "bg", label: "Háttér", def: "#f4fbff" },
+    { key: "dark", label: "Sötét", def: "#16324a" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, LI = SE.LI, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
+    var c = d.contact, h = d.hero;
+
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), top = document.querySelector('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var op = top.classList.toggle('open'); tg.setAttribute('aria-expanded', op); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    if (c.phone) { $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone; }
+
+    $('heroTxt').innerHTML = T('p', 'hero.kicker', h.kicker, 'k') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 't', 0, 'data-ml') +
+      T('p', 'hero.status', h.status, 'status') +
+      '<div class="btns"><a class="btn p" href="#csavaros">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn" href="#kapcsolat" id="hNotify">' + T('span', 'hero.btn2', h.btn2) + '</a></div>';
+    $('cards').innerHTML = '<figure class="a">' + SE.IMG('hero.img', h.img, 'Csavaros fagyi tölcsérben', 'fetchpriority="high"') + '</figure><figure class="b">' + SE.IMG('hero.img2', h.img2, 'Gyümölcsös pohárdesszert') + '</figure><div class="yr">Anno<b>1982</b></div>';
+    $('hNotify').onclick = function () { $('fMsg').value = 'Kérem, szóljatok, amikor tavasszal újra nyit a fagylaltozó!'; };
+
+    var s = d.swirl;
+    $('wTxt').innerHTML = T('p', 'swirl.kicker', s.kicker, 'k') + T('h2', 'swirl.title', s.title, '', 1) + T('p', 'swirl.text', s.text, 'lead', 0, 'data-ml');
+    function mix() {
+      $('fl').innerHTML = s.flavors.map(function (f, i) { var k = F.indexOf(i); return '<button type="button" data-i="' + i + '" aria-pressed="' + (k >= 0) + '"><i style="background:' + esc(f.c) + '"></i>' + esc(f.n) + (k >= 0 ? '<span class="n">' + (k + 1) + '</span>' : '') + '</button>'; }).join('');
+      var a = s.flavors[F[0]], b = s.flavors[F[1]] || a;
+      $('ice').style.setProperty('--f1', a.c); $('ice').style.setProperty('--f2', b.c);
+      $('mix').textContent = a.n + ' + ' + b.n;
+    }
+    $('fl').onclick = function (e) { var x = e.target.closest('button'); if (!x) return; var i = +x.dataset.i; if (F.indexOf(i) >= 0) return; F = [F[1], i]; mix(); };
+    mix();
+
+    $('pTxt').innerHTML = T('p', 'counter.kicker', d.counter.kicker, 'k') + T('h2', 'counter.title', d.counter.title, '', 1);
+    $('pgrid').setAttribute('data-gallery', 'counter.items');
+    $('pgrid').innerHTML = d.counter.items.map(function (y, i) { var q = 'counter.items.' + i; return '<figure' + LI('counter.items', i) + '>' + SE.IMG(q + '.src', y.src, y.t) + T('figcaption', q + '.t', y.t) + '</figure>'; }).join('');
+
+    var st = d.story;
+    $('sTxt').innerHTML = T('p', 'story.kicker', st.kicker, 'k') + T('h2', 'story.title', st.title, '', 1) + T('p', 'story.text', st.text, 'lead', 0, 'data-ml') +
+      '<ul class="tl" data-gallery="story.steps">' + st.steps.map(function (y, i) { var q = 'story.steps.' + i; return '<li' + LI('story.steps', i) + '>' + T('b', q + '.y', y.y) + T('span', q + '.t', y.t) + '</li>'; }).join('') + '</ul>';
+    $('sImg').innerHTML = SE.IMG('story.img', st.img, 'A Krajcsovics Fagylaltozó a Széchenyi utcában');
+
+    $('ctTxt').innerHTML = T('p', 'contact.kicker', c.kicker, 'k') + T('h2', 'contact.title', c.title, '', 1) + T('p', 'contact.text', c.text, 'lead', 0, 'data-ml') +
+      '<dl><dt>Cím</dt><dd>' + T('span', 'contact.address', c.address) + '</dd>' +
+      '<dt>Telefon</dt><dd><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a></dd>' +
+      '<dt>E-mail</dt><dd><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></dd></dl>';
+
+    var src = 'https://www.google.com/maps?q=' + encodeURIComponent(c.mapq) + '&output=embed';
+    $('foot').innerHTML = '<img class="lg" src="assets/logo.jpg" alt="Krajcsovics Fagylaltozó">' +
+      '<div><p>' + T('span', 'footer.text', d.footer.text) + '</p><p>' + esc(c.address) + '<br>' + esc(c.phone) + '</p>' +
+      '<p><a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.mapq) + '" target="_blank" rel="noopener">Útvonalterv →</a> · <a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Facebook</a></p>' +
+      '<p style="font-size:.85rem">© ' + new Date().getFullYear() + ' Krajcsovics Fagylaltozó · <a href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></p></div>' +
+      '<div><iframe title="Térkép: Krajcsovics Fagylaltozó" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
+  } };
+</script>
+<script src="engine/se-config.js?v=mxylgsx9"></script>
+<script src="engine/se-core.js?v=mxylgsx9"></script>
+</body>
+</html>
