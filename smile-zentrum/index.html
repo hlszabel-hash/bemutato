@@ -64,7 +64,7 @@
     --serif:"Instrument Serif",Georgia,serif; --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth;scroll-padding-top:150px;-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
   img{max-width:100%;display:block}
   a{color:inherit}
@@ -464,8 +464,7 @@
     .mbar svg{width:18px;height:18px}
   }
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    .rv{opacity:1;transform:none}
+    .rv{opacity:1;transform:none;transition:none}
     .marq-in{animation:none}
   }
 </style>
@@ -819,6 +818,191 @@
   .mag-hint{text-align:center;font-size:.85rem;color:var(--ink3);margin-top:14px}
   .mag-pdf{font-size:.9rem;color:var(--teal-d);margin-left:10px;text-decoration:none;font-weight:500}
   @media (max-width:640px){.mag-chips{justify-content:flex-start}.mag-chips .l{width:100%}.bk-b{width:46px;height:46px}}
+  /* ===== v4: csoportos menü csúszó jelzővel, alcím-sáv, simább mozgás ===== */
+  :root{--ease2:cubic-bezier(.22,.9,.24,1);interpolate-size:allow-keywords}
+  .pt0{padding-top:0!important}
+  .noscroll,.noscroll body{overflow:hidden}
+  /* menü + jelző */
+  #nav{position:relative;isolation:isolate}
+  #nav a{position:relative;z-index:1;transition:color .35s var(--ease2)}
+  #nav a:hover{background:transparent;color:var(--ink)}
+  #nav a.on{color:var(--ink)}
+  #nav .ind{position:absolute;left:0;top:50%;height:38px;margin-top:-19px;border-radius:999px;background:rgba(12,43,46,.075);box-shadow:inset 0 0 0 1px rgba(12,43,46,.06);opacity:0;z-index:0;transition:transform .55s var(--ease2),width .55s var(--ease2),opacity .35s;pointer-events:none}
+  .top{position:sticky}
+  .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--gold));transform-origin:0 50%;transform:scaleX(0);z-index:3;pointer-events:none}
+  .subbar{position:absolute;left:0;right:0;top:100%;height:46px;background:rgba(245,242,236,.9);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--line),0 1px 0 var(--line) inset;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .4s var(--ease2),transform .4s var(--ease2)}
+  .subbar.show{opacity:1;transform:none;pointer-events:auto}
+  .subbar .wrap{height:100%;display:flex;align-items:center}
+  .sub-in{position:relative;display:flex;gap:4px;height:100%;align-items:center;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .sub-in::-webkit-scrollbar{display:none}
+  .sub-in a{position:relative;white-space:nowrap;text-decoration:none;font-size:.86rem;color:var(--ink3);padding:0 12px;height:100%;display:flex;align-items:center;transition:color .3s}
+  .sub-in a:hover,.sub-in a.on{color:var(--ink)}
+  .sub-in .ind2{position:absolute;left:0;bottom:0;height:2px;border-radius:2px;background:var(--teal-d);transition:transform .5s var(--ease2),width .5s var(--ease2)}
+  /* nyelvváltó csúszó jelölővel */
+  .langs{position:relative;isolation:isolate}
+  .langs .lp{position:absolute;left:4px;top:4px;bottom:4px;width:34px;border-radius:999px;background:var(--ink);z-index:0;transition:transform .5s var(--ease2),width .5s var(--ease2)}
+  .langs button{position:relative;z-index:1;transition:color .4s var(--ease2)}
+  .langs button[aria-pressed="true"]{background:transparent;color:var(--bg)}
+  /* gombok */
+  .btn{transition:transform .5s var(--ease2),box-shadow .5s var(--ease2),background .35s,color .35s}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 16px 32px -16px rgba(12,43,46,.55)}
+  .btn:active{transform:translateY(-1px) scale(.98);transition-duration:.15s}
+  .top .btn{box-shadow:0 8px 22px -14px rgba(12,43,46,.6)}
+  .top .btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 36px -16px rgba(12,43,46,.6)}
+  .btn svg{transition:transform .45s var(--ease2)}
+  .btn:hover svg{transform:translateX(3px)}
+  /* kalkulátor: tömör, álló oszlopok */
+  .calc.pad{padding:clamp(56px,7vw,92px) 0}
+  .calc .s-head{margin-bottom:0}
+  .calc-grid2{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:stretch}
+  .c-rows2{border-top:1px solid var(--line-l);align-self:start}
+  .c-rows2 .c-row{padding:12px 0}
+  .res2{background:linear-gradient(160deg,rgba(42,154,154,.2),rgba(42,154,154,.04) 60%);border-radius:24px;padding:clamp(22px,2.6vw,32px);box-shadow:inset 0 0 0 1px var(--line-l);display:flex;flex-direction:column}
+  .res2 .r-top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+  .res2 .lbl{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,242,236,.6)}
+  .res2 .big{font:400 clamp(2.8rem,5vw,4.2rem)/1 var(--serif);color:var(--gold);margin:8px 0 4px}
+  .res2 .pct{color:rgba(245,242,236,.72);font-size:.92rem}
+  .res2 .btn{background:var(--bg);color:var(--ink);padding:14px 20px;font-size:.92rem}
+  .res2 .btn:hover{background:var(--gold)}
+  .vchart{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2vw,22px);margin-top:26px;flex:1;min-height:230px;align-items:end}
+  .vc{display:flex;flex-direction:column;align-items:center;height:100%;min-width:0}
+  .vv{font-weight:600;font-size:.95rem;color:var(--bg);margin-bottom:8px;white-space:nowrap}
+  .vb{flex:1;width:100%;max-width:74px;display:flex;align-items:flex-end;border-radius:14px 14px 6px 6px;background:rgba(245,242,236,.05);min-height:120px}
+  .vb i{display:block;width:100%;height:3%;border-radius:12px 12px 6px 6px;background:rgba(245,242,236,.42);transition:height 1s var(--ease2)}
+  .vc.us .vb i{background:linear-gradient(180deg,#6CD0CB,var(--teal))}
+  .vc.us .vv{color:#8FE0DB}
+  .vl{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:.82rem;color:rgba(245,242,236,.8);text-align:center;line-height:1.2}
+  .vl svg{width:18px;height:12px;border-radius:2px;flex:none}
+  .vs{margin-top:6px;font-size:.78rem;font-weight:600;color:var(--gold);min-height:1em}
+  .res2 .note{font-size:.8rem;color:rgba(245,242,236,.5);margin-top:16px}
+  /* kezelések: lista + kép */
+  .tx{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,70px);align-items:start}
+  .tx-pic{position:sticky;top:160px;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--mist);box-shadow:0 40px 80px -50px rgba(12,43,46,.55)}
+  .tx-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s var(--ease2),transform 1.4s var(--ease2)}
+  .tx-pic img.on{opacity:1;transform:none}
+  .tx-cap{position:absolute;left:16px;bottom:16px;padding:10px 16px;border-radius:999px;background:rgba(251,250,247,.88);backdrop-filter:blur(10px);font:400 1.15rem/1 var(--serif)}
+  .tx-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .tx-row{display:grid;grid-template-columns:1fr auto 36px;gap:18px;align-items:center;padding:18px 14px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:16px;transition:background .45s var(--ease2),transform .45s var(--ease2),padding .45s var(--ease2)}
+  .tx-row h3{font-size:1.45rem;line-height:1.1;margin-bottom:4px}
+  .tx-row p{font-size:.9rem;color:var(--ink2);line-height:1.45;max-width:52ch}
+  .tx-p{font-size:.84rem;font-weight:500;color:var(--teal-d);white-space:nowrap;padding:6px 12px;border-radius:999px;background:var(--mist)}
+  .tx-go{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);transition:background .4s var(--ease2),color .4s,transform .45s var(--ease2)}
+  .tx-go svg{width:16px;height:16px}
+  .tx-row:hover,.tx-row.hot{background:var(--paper)}
+  .tx-row:hover{transform:translateX(6px)}
+  .tx-row:hover .tx-go,.tx-row.hot .tx-go{background:var(--ink);color:var(--bg)}
+  .tx-row:hover .tx-go{transform:rotate(-35deg)}
+  /* kezelés menete: hover */
+  .steps li{transition:transform .55s var(--ease2)}
+  .steps li::before{transition:background .45s var(--ease2),color .45s,transform .55s var(--ease2),box-shadow .45s}
+  .steps li:hover{transform:translateY(-8px)}
+  .steps li::before{font-style:normal}
+  .steps li:hover::before{transform:scale(1.14);box-shadow:0 16px 30px -14px rgba(12,43,46,.55)}
+  /* szállás: hover */
+  .stay{transition:transform .6s var(--ease2),box-shadow .6s var(--ease2)}
+  .stay:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--line),0 40px 70px -40px rgba(12,43,46,.5)}
+  .stay figure{overflow:hidden}
+  .stay figure img{transition:transform 1.4s var(--ease2)}
+  .stay:hover figure img{transform:scale(1.07)}
+  .stay-links a{transition:background .35s var(--ease2),transform .45s var(--ease2),box-shadow .45s}
+  .stay-links a:hover{transform:translateY(-2px)}
+  /* team: tömör sor */
+  .team-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+  .team-bar .chips{margin:0}
+  .docs-row{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 5*16px)/6);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px}
+  .docs-row::-webkit-scrollbar{display:none}
+  .docs-row .doc{scroll-snap-align:start;transition:transform .55s var(--ease2),opacity .4s}
+  .docs-row .doc.off{display:none}
+  .docs-row .doc .pic{aspect-ratio:1/1.1;border-radius:22px;margin-bottom:12px;transition:box-shadow .55s var(--ease2)}
+  .docs-row .doc:hover{transform:translateY(-6px)}
+  .docs-row .doc:hover .pic{box-shadow:0 26px 50px -28px rgba(12,43,46,.6)}
+  .docs-row .doc h3{font-size:1.18rem;margin-bottom:4px}
+  .docs-row .doc p{font-size:.8rem}
+  #team .s-head{margin-bottom:28px}
+  /* vélemények: sima csúszás */
+  .revs{scroll-behavior:smooth}
+  .rev{transition:transform .55s var(--ease2),box-shadow .55s var(--ease2)}
+  .rev:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(12,43,46,.45)}
+  .rv-nav button{transition:background .35s var(--ease2),color .35s,transform .45s var(--ease2)}
+  .rv-nav button:hover{transform:scale(1.08)}
+  /* győr + blog kártyák */
+  .art{transition:transform .6s var(--ease2),box-shadow .6s var(--ease2)}
+  .art img{transition:transform 1.3s var(--ease2)}
+  .blog-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .blog-list .art{flex-direction:row;align-items:stretch;min-height:132px}
+  .blog-list .art figure{aspect-ratio:auto;width:170px;flex:none}
+  .blog-list .art .in{padding:16px 20px}
+  .blog-list .art h3{font-size:1.28rem;margin-bottom:6px}
+  .blog-list .art p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.86rem}
+  .blog-list .art .go{padding-top:8px}
+  /* magazin */
+  .mag-chips{gap:2px 4px;margin-top:22px}
+  .mag-chips button{background:none;box-shadow:none;padding:6px 10px;border-radius:999px;transition:background .3s,color .3s}
+  .mag-chips button:hover{background:rgba(12,43,46,.07);color:var(--ink)}
+  .mag-chips button b{font-size:.95rem}
+  .bk-full{display:inline-flex;align-items:center;gap:8px;margin-left:6px;height:52px;padding:0 20px;border-radius:999px;border:0;cursor:pointer;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:.9rem;transition:background .35s var(--ease2),color .35s,transform .45s var(--ease2)}
+  .bk-full:hover{background:var(--ink);color:var(--bg);transform:translateY(-2px)}
+  .bk-full svg{width:18px;height:18px}
+  .bk-b{transition:transform .45s var(--ease2),background .3s}
+  .book-wrap.full{position:fixed;inset:0;z-index:95;margin:0;max-width:none;background:radial-gradient(ellipse at 50% 30%,#163f43,#0a2326 70%);display:flex;flex-direction:column;justify-content:center;padding:16px;animation:fullIn .5s var(--ease2)}
+  .book-wrap.full .book-stage{max-width:min(100%,calc((100vh - 130px) * 1.414));width:100%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+  .book-wrap.full .bk-c{color:rgba(245,242,236,.8)}
+  .book-wrap.full .bk-b{background:var(--bg);color:var(--ink)}
+  .book-wrap.full .bk-full{background:rgba(245,242,236,.12);color:var(--bg);box-shadow:none}
+  @keyframes fullIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+  /* gyik: sima lenyílás */
+  .faq details::details-content{block-size:0;overflow:hidden;transition:block-size .5s var(--ease2),content-visibility .5s allow-discrete}
+  .faq details[open]::details-content{block-size:auto}
+  .faq details[open] .ans{animation:ansIn .6s var(--ease2)}
+  @keyframes ansIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .faq summary{transition:color .3s}
+  .faq summary:hover{color:var(--teal-d)}
+  /* részletes ablak: középen, kinagyuló animációval */
+  dialog.drawer{inset:0;margin:auto;width:min(1000px,calc(100% - 32px));height:auto;max-height:min(88vh,860px);border-radius:28px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.55)}
+  dialog.drawer[open]{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);animation:none}
+  dialog.drawer.zin{animation:zIn .62s var(--ease2) both}
+  dialog.drawer.zout{animation:zOut .26s ease-in both}
+  @keyframes zIn{from{opacity:0;transform:scale(.4)}60%{opacity:1}to{opacity:1;transform:none}}
+  @keyframes zOut{to{opacity:0;transform:scale(.94)}}
+  dialog.drawer::backdrop{background:rgba(12,43,46,.5);backdrop-filter:blur(6px);animation:bdIn .5s ease both}
+  @keyframes bdIn{from{opacity:0}to{opacity:1}}
+  .drawer .dh{aspect-ratio:auto;height:100%;min-height:100%}
+  .drawer .dh.por{height:100%}
+  .drawer .db{overflow:auto;max-height:min(88vh,860px);overscroll-behavior:contain}
+  .drawer .x{position:absolute;top:14px;right:14px;margin:0;float:none;transition:transform .45s var(--ease2),background .3s}
+  .drawer .x:hover{transform:rotate(90deg)}
+  @media (max-width:1100px){.docs-row{grid-auto-columns:calc((100% - 3*16px)/4)}}
+  @media (max-width:960px){
+    #nav .ind{display:none}
+    .sub-in{margin-left:0}
+    .calc-grid2,.tx{grid-template-columns:1fr}
+    .tx-pic{display:none}
+    .blog-list{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    dialog.drawer[open]{display:block;overflow:auto;width:calc(100% - 20px);max-height:calc(100% - 20px);border-radius:22px}
+    .drawer .dh,.drawer .dh.por{height:250px;min-height:0}
+    .drawer .db{max-height:none;overflow:visible}
+    .drawer .x{position:sticky;float:right;top:12px;margin:12px 12px -58px 0}
+  }
+  @media (max-width:640px){
+    .subbar{height:42px}
+    .sub-in a{font-size:.82rem;padding:0 10px}
+    .docs-row{grid-auto-columns:42%}
+    .team-bar{flex-wrap:wrap}
+    .team-bar .rv-nav{display:none}
+    .tx-row{grid-template-columns:1fr auto;padding:14px 4px;gap:10px}
+    .tx-row .tx-go{display:none}
+    .tx-row h3{font-size:1.2rem}
+    .tx-row p{font-size:.84rem}
+    .vchart{min-height:200px}
+    .vl span{display:none}
+    .res2 .r-top{flex-direction:column;align-items:stretch}
+    .blog-list .art figure{width:110px}
+    .blog-list .art h3{font-size:1.1rem}
+    .bk-full span{display:none}
+    .bk-full{width:46px;height:46px;padding:0;justify-content:center;margin-left:0}
+  }
 </style>
 </head>
 <body>
@@ -831,7 +1015,7 @@
   <div class="top-cta" id="topCta"></div>
   <div class="langs" id="langs" role="group" aria-label="Sprache"></div>
   <button class="mtoggle" id="mtoggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span></button>
-</div></header>
+</div><div class="subbar" id="subbar"><div class="wrap"><div class="sub-in" id="subnav"></div></div></div><i class="prog" id="prog" aria-hidden="true"></i></header>
 
 <main id="main">
   <section class="hero"><div class="wrap">
@@ -843,48 +1027,49 @@
   <div class="partners"><div class="wrap" id="marq"></div></div>
   </section>
 
-  <section class="calc pad" id="sparrechner" aria-labelledby="calcT"><div class="wrap" id="calc"></div></section>
-
-  <section class="pad" id="behandlungen"><div class="wrap">
-    <div class="s-head" id="svcHead"></div>
-    <div class="bento" id="svc"></div>
-  </div></section>
-
-  <section class="pad" style="padding-top:0"><div class="wrap lab-grid" id="lab"></div></section>
-
-  <section class="journey pad" id="ablauf"><div class="wrap" id="journey"></div></section>
-
-  <section class="guar pad" id="garantie"><div class="wrap" id="guar"></div></section>
-
-  <section class="pad" id="anreise"><div class="wrap" id="travel"></div></section>
-
-  <section class="pad" id="unterkunft" style="padding-top:0"><div class="wrap" id="stay"></div></section>
-
-  <section class="pad" id="team" style="padding-top:0"><div class="wrap" id="teamW"></div></section>
-
+  <div class="grp" id="ueber-uns">
   <section class="story pad" id="geschichte"><div class="wrap st-grid" id="story"></div></section>
-
-  <section class="pad" id="galerie"><div class="wrap">
+  <section class="pad" id="labor"><div class="wrap lab-grid" id="lab"></div></section>
+  <section class="pad pt0" id="galerie"><div class="wrap">
     <div class="s-head" id="galHead"></div>
     <div class="gal" id="gal"></div>
   </div></section>
+  <section class="pad pt0" id="videos"><div class="wrap" id="vidW"></div></section>
+  </div>
 
-  <section class="pad" id="videos" style="padding-top:0"><div class="wrap" id="vidW"></div></section>
+  <div class="grp" id="leistungen">
+  <section class="pad" id="behandlungen"><div class="wrap">
+    <div class="s-head" id="svcHead"></div>
+    <div class="tx" id="svc"></div>
+  </div></section>
+  <section class="journey pad" id="ablauf"><div class="wrap" id="journey"></div></section>
+  <section class="guar pad" id="garantie"><div class="wrap" id="guar"></div></section>
+  </div>
 
-  <section class="pad" id="stimmen" style="padding-top:0"><div class="wrap rev-wrap" id="revW"></div></section>
+  <div class="grp" id="kosten">
+  <section class="calc pad" id="sparrechner" aria-labelledby="calcT"><div class="wrap" id="calc"></div></section>
+  <section class="pad" id="preise"><div class="wrap" id="prices"></div></section>
+  </div>
 
-  <section class="pad" id="preise" style="padding-top:0"><div class="wrap" id="prices"></div></section>
+  <div class="grp" id="aerzte">
+  <section class="pad" id="team"><div class="wrap" id="teamW"></div></section>
+  <section class="pad pt0" id="stimmen"><div class="wrap rev-wrap" id="revW"></div></section>
+  </div>
 
+  <div class="grp" id="aufenthalt">
+  <section class="pad" id="anreise"><div class="wrap" id="travel"></div></section>
+  <section class="pad pt0" id="unterkunft"><div class="wrap" id="stay"></div></section>
   <section class="gyor-sec pad" id="gyor"><div class="wrap" id="gyorW"></div></section>
+  </div>
 
-  <section class="pad" id="ratgeber"><div class="wrap" id="blogW"></div></section>
-
+  <div class="grp" id="wissen">
   <section class="mag pad" id="magazin"><div class="wrap"><div id="magW"></div>
     <div class="book-wrap"><div class="book-stage"><div id="flip" class="flip" aria-label="Smile Zentrum Magazin"></div></div>
-      <div class="book-nav"><button type="button" class="bk-b" data-fp="prev" aria-label="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="bk-c" id="bkC" aria-live="polite"></span><button type="button" class="bk-b" data-fp="next" aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      <div class="book-nav"><button type="button" class="bk-b" data-fp="prev" aria-label="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="bk-c" id="bkC" aria-live="polite"></span><button type="button" class="bk-b" data-fp="next" aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="bk-full" data-fp="full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Vollbild</span></button></div>
     </div><div id="magChips"></div></div></section>
-
-  <section class="pad" id="faq" style="padding-top:0"><div class="wrap" id="faqW"></div></section>
+  <section class="pad pt0" id="ratgeber"><div class="wrap" id="blogW"></div></section>
+  <section class="pad pt0" id="faq"><div class="wrap" id="faqW"></div></section>
+  </div>
 
   <section class="contact pad" id="kontakt"><div class="wrap ct-grid">
     <div class="ct-info" id="conInfo"></div>
@@ -898,11 +1083,11 @@
 <dialog class="vbox" id="vbox" aria-label="Video"></dialog>
 <nav class="mbar" id="mbar" aria-label="Schnellkontakt"></nav>
 
-<script src="content.js?v=mxx1ry89"></script>
-<script src="i18n.js?v=mxx1ry89"></script>
-<script src="details.js?v=mxx1ry89"></script>
-<script src="details-hu.js?v=mxx1ry89"></script>
-<script src="details-en.js?v=mxx1ry89"></script>
+<script src="content.js?v=mxyf0uw0"></script>
+<script src="i18n.js?v=mxyf0uw0"></script>
+<script src="details.js?v=mxyf0uw0"></script>
+<script src="details-hu.js?v=mxyf0uw0"></script>
+<script src="details-en.js?v=mxyf0uw0"></script>
 <script>
 (function () {
   /* nyelv: ?lang= > elmentett > német */
@@ -967,11 +1152,37 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     nt.querySelector('button').onclick = function () { nt.hidden = true; try { sessionStorage.setItem('sz-notice', '1'); } catch (e) { } };
 
     /* fejléc + nyelvváltó */
-    $('#nav').innerHTML = d.menu.map(function (m, i) { return '<a href="' + esc(m.href) + '"' + SE.LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var G = window._G = [['ueber-uns', ['geschichte', 'labor', 'galerie', 'videos']], ['leistungen', ['behandlungen', 'ablauf', 'garantie']], ['kosten', ['sparrechner', 'preise']], ['aerzte', ['team', 'stimmen']], ['aufenthalt', ['anreise', 'unterkunft', 'gyor']], ['wissen', ['magazin', 'ratgeber', 'faq']], ['kontakt', []]];
+    $('#nav').innerHTML = d.menu.slice(0, G.length).map(function (m, i) { return '<a href="#' + G[i][0] + '" data-g="' + i + '"' + SE.LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('') + '<span class="ind" aria-hidden="true"></span>';
+    window._subG = -2;
+    if (!window._spyB) { window._spyB = 1;
+      var spy = window._spy = function () {
+        var GG = window._G, hdr = document.getElementById('top'), sb = document.getElementById('subbar'), sn = document.getElementById('subnav'), nav = document.getElementById('nav');
+        var y = hdr.getBoundingClientRect().height + 46 + 90, gi = -1;
+        GG.forEach(function (g, i) { var el = document.getElementById(g[0]); if (el && el.getBoundingClientRect().top <= y) gi = i; });
+        nav.querySelectorAll('a[data-g]').forEach(function (a) { a.classList.toggle('on', +a.dataset.g === gi); });
+        var act = nav.querySelector('a.on'), ind = nav.querySelector('.ind');
+        if (ind) { if (act) { ind.style.width = act.offsetWidth + 'px'; ind.style.transform = 'translateX(' + act.offsetLeft + 'px)'; ind.style.opacity = 1; } else ind.style.opacity = 0; }
+        var subs = gi > -1 ? GG[gi][1] : [];
+        if (window._subG !== gi) { window._subG = gi; window._subOn = ''; var NS = window._d.ui.navSub || {};
+          sn.innerHTML = subs.map(function (id) { return '<a href="#' + id + '" data-s="' + id + '">' + esc(NS[id] || id) + '</a>'; }).join('') + '<span class="ind2" aria-hidden="true"></span>'; }
+        sb.classList.toggle('show', subs.length > 0);
+        var si = subs[0] || ''; subs.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) si = id; });
+        sn.querySelectorAll('a').forEach(function (a) { a.classList.toggle('on', a.dataset.s === si); });
+        var sa = sn.querySelector('a.on'), i2 = sn.querySelector('.ind2');
+        if (sa && i2) { i2.style.width = sa.offsetWidth + 'px'; i2.style.transform = 'translateX(' + sa.offsetLeft + 'px)'; if (window._subOn !== si) { window._subOn = si; if (sn.scrollWidth > sn.clientWidth + 2) sn.scrollTo({ left: Math.max(0, sa.offsetLeft - 24), behavior: 'smooth' }); } }
+        var de = document.documentElement; document.getElementById('prog').style.transform = 'scaleX(' + Math.min(1, de.scrollTop / Math.max(1, de.scrollHeight - innerHeight)) + ')';
+      };
+      var tk = 0; window.addEventListener('scroll', function () { if (!tk) { tk = 1; requestAnimationFrame(function () { tk = 0; spy(); }); } }, { passive: true });
+      window.addEventListener('resize', function () { spy(); }); setTimeout(spy, 60); setTimeout(spy, 900);
+    }
+    if (window._spy) setTimeout(window._spy, 0);
     var at = c.free[0], hot = LG === 'hu' ? { tel: SE.tel(c.phone).slice(4), nr: c.phone } : at;
     $('#topCta').innerHTML = '<a class="hot" href="tel:' + esc(hot.tel) + '"><small>' + esc(U.hotSmall) + '</small><b>' + esc(hot.nr) + '</b></a><a class="btn btn-p" href="#kontakt">' + esc(U.topCta) + '</a>';
     var lb = $('#langs'); lb.setAttribute('aria-label', U.lang);
-    lb.innerHTML = [['de', 'DE', 'Deutsch'], ['hu', 'HU', 'Magyar'], ['en', 'EN', 'English']].map(function (x) { return '<button type="button" lang="' + x[0] + '" data-lang="' + x[0] + '" aria-pressed="' + (x[0] === LG) + '" title="' + x[2] + '">' + x[1] + '</button>'; }).join('');
+    if (!lb.querySelector('button')) lb.innerHTML = '<span class="lp" aria-hidden="true"></span>' + [['de', 'DE', 'Deutsch'], ['hu', 'HU', 'Magyar'], ['en', 'EN', 'English']].map(function (x) { return '<button type="button" lang="' + x[0] + '" data-lang="' + x[0] + '" title="' + x[2] + '">' + x[1] + '</button>'; }).join('');
+    window._lpMove = function (code) { var l = document.getElementById('langs'), a = l.querySelector('button[data-lang="' + code + '"]'), p = l.querySelector('.lp'); l.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === a); }); if (a && p) { var first = !p._init && a.offsetWidth > 0; if (first) p.style.transition = 'none'; p.style.width = a.offsetWidth + 'px'; p.style.transform = 'translateX(' + (a.offsetLeft - 4) + 'px)'; if (first) { void p.offsetWidth; p.style.transition = ''; p._init = 1; } } };
+    window._lpMove(LG); setTimeout(function () { window._lpMove(window._lang || 'de'); }, 300);
     var top = $('#top'), tg = $('#mtoggle');
     tg.setAttribute('aria-label', top.classList.contains('open') ? U.menuClose : U.menuOpen);
     if (!tg._b) { tg._b = 1;
@@ -980,10 +1191,10 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       var onS = function () { top.classList.toggle('sc', window.scrollY > 10); }; window.addEventListener('scroll', onS, { passive: true }); onS();
       lb.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-lang]'); if (!b || SE.edit) return;
-        window._lang = b.dataset.lang; try { localStorage.setItem('sz-lang', window._lang); } catch (er) { }
+        window._lang = b.dataset.lang; window._lpMove(window._lang); try { localStorage.setItem('sz-lang', window._lang); } catch (er) { }
         var u = new URL(location.href); if (window._lang === 'de') u.searchParams.delete('lang'); else u.searchParams.set('lang', window._lang);
         history.replaceState(null, '', u.pathname + u.search + u.hash);
-        SE.render(SE.data);
+        setTimeout(function () { SE.render(SE.data); }, 180);
       });
     }
 
@@ -1011,25 +1222,24 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       ch: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#D52B1E"/><rect x="10.3" y="3.5" width="3.4" height="9" fill="#fff"/><rect x="7.5" y="6.3" width="9" height="3.4" fill="#fff"/></svg>'
     };
     $('#calc').innerHTML = '<div class="s-head" style="margin-bottom:0"><div><p class="kick" data-p="calc.kicker">' + esc(k.kicker) + '</p>' + T('h2', 'calc.title', k.title, '', 1, 'id="calcT"') + '</div>' + T('p', 'calc.text', k.text, 'lead', 0, 'data-ml') + '</div>' +
-      '<div class="calc-grid"><div>' +
-      '<div class="c-rows">' + k.items.map(function (x, i) { var p = 'calc.items.' + i;
+      '<div class="calc-grid2"><div class="c-rows2">' + k.items.map(function (x, i) { var p = 'calc.items.' + i;
         return '<div class="c-row"' + SE.LI('calc.items', i) + '><div class="nm">' + T('span', p + '.name', x.name) + '<small>' + esc(U.atUs) + ' ' + fmt(x.hu) + '</small></div>' +
-          '<div class="step"><button type="button" data-d="-1" data-k="' + i + '" aria-label="' + esc(x.name) + ' – ' + esc(U.less) + '">−</button><output data-o="' + i + '" aria-live="polite">' + window._cq[i] + '</output><button type="button" data-d="1" data-k="' + i + '" aria-label="' + esc(x.name) + ' – ' + esc(U.plus) + '">+</button></div></div>'; }).join('') +
-      '</div></div>' +
-      '<div class="res" aria-live="polite"><div class="lbl">' + esc(U.ourPrice) + '</div><div class="big" id="cBig">0</div><div class="pct" id="cPct"></div>' +
-      '<div class="chart" role="img" id="cChart">' + ['hu', 'at', 'de', 'ch'].map(function (l) {
-        return '<div class="cr' + (l === 'hu' ? ' us' : '') + '" data-c="' + l + '"><div class="cl"><span class="fl">' + FLAG[l] + '</span><span class="cn">' + esc(l === 'hu' ? U.us : lands[l]) + '</span><b class="cv"></b></div><div class="cb"><i></i></div>' + (l === 'hu' ? '' : '<span class="cs"></span>') + '</div>'; }).join('') + '</div>' +
-      '<a class="btn" href="#kontakt" id="cGo">' + T('span', 'calc.btn', k.btn) + arrow + '</a>' + T('p', 'calc.note', k.note, 'note', 0, 'data-ml') + '</div></div>';
+          '<div class="step"><button type="button" data-d="-1" data-k="' + i + '" aria-label="' + esc(x.name) + ' – ' + esc(U.less) + '">−</button><output data-o="' + i + '" aria-live="polite">' + window._cq[i] + '</output><button type="button" data-d="1" data-k="' + i + '" aria-label="' + esc(x.name) + ' – ' + esc(U.plus) + '">+</button></div></div>'; }).join('') + '</div>' +
+      '<div class="res2" aria-live="polite"><div class="r-top"><div><div class="lbl">' + esc(U.ourPrice) + '</div><div class="big" id="cBig">0</div><div class="pct" id="cPct"></div></div>' +
+      '<a class="btn" href="#kontakt" id="cGo">' + T('span', 'calc.btn', k.btn) + arrow + '</a></div>' +
+      '<div class="vchart" role="img" id="cChart">' + ['hu', 'at', 'de', 'ch'].map(function (l) {
+        return '<div class="vc' + (l === 'hu' ? ' us' : '') + '" data-c="' + l + '"><b class="vv"></b><div class="vb"><i></i></div><span class="vl">' + FLAG[l] + '<span>' + esc(l === 'hu' ? U.us : lands[l]) + '</span></span><span class="vs"></span></div>'; }).join('') + '</div>' +
+      T('p', 'calc.note', k.note, 'note', 0, 'data-ml') + '</div></div>';
     var shown = window._cShown || 0, raf;
     function calcUpd() {
       var tot = { hu: 0, at: 0, de: 0, ch: 0 };
       k.items.forEach(function (x, i) { for (var c in tot) tot[c] += (+x[c] || 0) * window._cq[i]; });
       var max = Math.max(tot.at, tot.de, tot.ch, tot.hu) || 1, us = tot.hu, any = us > 0;
-      document.querySelectorAll('#cChart .cr').forEach(function (row) {
+      document.querySelectorAll('#cChart .vc').forEach(function (row) {
         var c = row.dataset.c, v = tot[c];
-        row.querySelector('.cv').textContent = fmt(v);
-        row.querySelector('.cb i').style.width = any ? (v / max * 100) + '%' : '0';
-        var s = row.querySelector('.cs'); if (s) s.textContent = any ? U.saveChip.replace('{s}', fmt(v - us)).replace('{p}', Math.round((v - us) / v * 100)) : '';
+        row.querySelector('.vv').textContent = fmt(v);
+        row.querySelector('.vb i').style.height = any ? Math.max(3, v / max * 100) + '%' : '3%';
+        var s = row.querySelector('.vs'); s.textContent = c !== 'hu' && any ? '−' + Math.round((v - us) / v * 100) + ' %' : '';
       });
       $('#cChart').setAttribute('aria-label', ['hu', 'at', 'de', 'ch'].map(function (c) { return (c === 'hu' ? U.us : lands[c]) + ': ' + fmt(tot[c]); }).join(', '));
       $('#cPct').textContent = any ? U.upTo.replace('{s}', fmt(tot.ch - us)) : U.choose;
@@ -1054,11 +1264,16 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     /* behandlungen */
     var s = d.services;
     $('#svcHead').innerHTML = '<div><p class="kick" data-p="services.kicker">' + esc(s.kicker) + '</p>' + T('h2', 'services.title', s.title, '', 1) + '</div>' + T('p', 'services.text', s.text, '', 0, 'data-ml');
-    $('#svc').innerHTML = s.items.map(function (x, i) { var p = 'services.items.' + i, no = '<span class="no">' + (i < 9 ? '0' : '') + (i + 1) + '</span>';
-      var body = T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + '<div class="row">' + T('span', p + '.price', x.price, 'pr') + '<span class="go">' + esc(U.more) + arrow + '</span></div>';
-      var open = ' data-open="t:' + esc(x.key) + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + esc(x.title + ' – ' + U.more) + '"';
-      if (x.img) return '<article class="card ph rv b' + i + '"' + open + SE.LI('services.items', i) + '>' + SE.IMG(p + '.img', x.img, x.alt) + no + '<div class="in">' + body + '</div></article>';
-      return '<article class="card rv"' + open + SE.LI('services.items', i) + '>' + no + body + '</article>'; }).join('');
+    var TXI = { implantate: 'behandlung', kronen: 'labor', allon4: 'behandlung-5', veneers: 'behandlung-8', bleaching: 'behandlung-2', aligner: 'behandlung-7', knochen: 'ct', chirurgie: 'behandlung-3', teleskop: 'labor-3', geschiebe: 'labor-2', steg: 'raum', verschleiss: 'beratung', fuellungen: 'behandlung-4', prophylaxe: 'raum-2' };
+    $('#svc').innerHTML = '<div class="tx-pic" aria-hidden="true">' + s.items.map(function (x, i) { return '<img src="' + esc(x.img || 'assets/foto/' + (TXI[x.key] || 'behandlung') + '.webp') + '" alt="" loading="lazy" data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + '>'; }).join('') + '<span class="tx-cap" id="txCap">' + esc(s.items[0].title) + '</span></div>' +
+      '<ul class="tx-list">' + s.items.map(function (x, i) { var p = 'services.items.' + i;
+        return '<li class="tx-row rv" data-i="' + i + '" data-open="t:' + esc(x.key) + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + esc(x.title + ' – ' + U.more) + '"' + SE.LI('services.items', i) + '><div class="tx-t">' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + '</div>' + T('span', p + '.price', x.price, 'tx-p') + '<span class="tx-go">' + arrow + '</span></li>'; }).join('') + '</ul>';
+    var svEl = $('#svc');
+    if (!svEl._b) { svEl._b = 1;
+      var txOn = function (row) { if (!row) return; var i = row.dataset.i; svEl.querySelectorAll('.tx-pic img').forEach(function (im) { im.classList.toggle('on', im.dataset.i === i); }); svEl.querySelectorAll('.tx-row').forEach(function (r) { r.classList.toggle('hot', r === row); }); var cp = document.getElementById('txCap'), h = row.querySelector('h3'); if (cp && h) cp.textContent = h.textContent; };
+      svEl.addEventListener('mouseover', function (e) { txOn(e.target.closest('.tx-row')); });
+      svEl.addEventListener('focusin', function (e) { txOn(e.target.closest('.tx-row')); });
+    }
 
     /* labor */
     var lab = d.lab;
@@ -1088,7 +1303,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       '<div class="times rv">' + T('h3', 'travel.timesTitle', tr.timesTitle) + '<table><tbody>' + (tr.times || []).map(function (x, i) { var p = 'travel.times.' + i; return '<tr' + SE.LI('travel.times', i) + '><th scope="row" data-p="' + p + '.from">' + esc(x.from) + '</th><td data-p="' + p + '.t">' + esc(x.t) + '</td></tr>'; }).join('') + '</tbody></table>' +
         '<p class="t-note"><span data-p="travel.timesNote">' + esc(tr.timesNote) + '</span> <span data-p="travel.gps">' + esc(tr.gps) + '</span></p>' +
         '<a class="btn btn-p" href="' + maps + '" target="_blank" rel="noopener">' + esc(U.route) + arrow + '</a></div></div>' +
-      '<div class="ways">' + tr.tabs.map(function (x, i) { var p = 'travel.tabs.' + i; return '<div class="way rv"' + SE.LI('travel.tabs', i) + '><p class="w-l">' + WICO[i % 3] + '<span data-p="' + p + '.label">' + esc(x.label) + '</span></p>' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + T('p', p + '.tip', x.tip, 'tip') + '</div>'; }).join('') + '</div>';
+      '<div class="ways">' + tr.tabs.map(function (x, i) { var p = 'travel.tabs.' + i; return '<div class="way rv"' + SE.LI('travel.tabs', i) + '><p class="w-l">' + WICO[i % 3] + '<span data-p="' + p + '.label">' + esc(x.label) + '</span></p>' + T('h3', p + '.title', x.title) + T('p', p + '.text', x.text, '', 0, 'data-ml') + '</div>'; }).join('') + '</div>';
 
     /* unterkunft */
     var sy = d.stay;
@@ -1105,6 +1320,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
         '<a class="mag-pdf" href="' + esc(mg.pdf) + '" target="_blank" rel="noopener">' + esc(mg.dl) + ' ↗</a></div>';
       var bkPrev = document.querySelector('[data-fp="prev"]'), bkNext = document.querySelector('[data-fp="next"]');
       bkPrev.setAttribute('aria-label', mg.prev); bkNext.setAttribute('aria-label', mg.next);
+      var bkF = document.querySelector('[data-fp="full"] span'); if (bkF) bkF.textContent = document.querySelector('.book-wrap').classList.contains('full') ? mg.exitFull : mg.full;
       if (window._pfUpd) window._pfUpd();
       if (!window._magInit) { window._magInit = 1;
         var N = mg.count || 104, box = document.getElementById('flip');
@@ -1127,22 +1343,29 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
         if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); boot(); } }, { rootMargin: '600px' }); io.observe(box); } else boot();
         document.getElementById('magazin').addEventListener('click', function (e) {
           var b = e.target.closest('[data-fp]'), c = e.target.closest('[data-pg]'), pf = window._pf; if (!pf) return;
+          if (b && b.dataset.fp === 'full') { window._bookFull(); return; }
           if (b) { b.dataset.fp === 'next' ? pf.flipNext() : pf.flipPrev(); }
-          if (c) { var t = Math.max(0, Math.min(N - 1, +c.dataset.pg - 1)); load(t); pf.turnToPage(t); window._pfUpd(); document.querySelector('.book-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          if (c) { var t = Math.max(0, Math.min(N - 1, +c.dataset.pg - 1)); load(t); pf.turnToPage(t); window._pfUpd(); if (!document.querySelector('.book-wrap.full')) document.querySelector('.book-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
         });
-        document.addEventListener('keydown', function (e) { if (!window._pf || !/Arrow(Left|Right)/.test(e.key)) return; var r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return; e.key === 'ArrowRight' ? window._pf.flipNext() : window._pf.flipPrev(); });
+        window._bookFull = function (on) { var w = document.querySelector('.book-wrap'), m = window._d.magazin; if (on === undefined) on = !w.classList.contains('full');
+          w.classList.toggle('full', on); document.documentElement.classList.toggle('noscroll', on);
+          var fb = w.querySelector('[data-fp="full"] span'); if (fb) fb.textContent = on ? m.exitFull : m.full;
+          [40, 260, 600].forEach(function (t) { setTimeout(function () { if (window._pf) { window._pf.update(); window._pfUpd(); } }, t); }); };
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.querySelector('.book-wrap.full')) { window._bookFull(false); return; } if (!window._pf || !/Arrow(Left|Right)/.test(e.key)) return; var r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return; e.key === 'ArrowRight' ? window._pf.flipNext() : window._pf.flipPrev(); });
       }
     }
 
     /* team */
     var tm = d.team; window._tf = window._tf || 'alle';
     $('#teamW').innerHTML = '<div class="s-head"><div><p class="kick" data-p="team.kicker">' + esc(tm.kicker) + '</p>' + T('h2', 'team.title', tm.title, '', 1) + '</div>' + T('p', 'team.text', tm.text, '', 0, 'data-ml') + '</div>' +
-      '<div class="chips" role="group" aria-label="' + esc(U.filterGroup) + '">' + tm.filters.map(function (x, i) { return '<button type="button" data-f="' + esc(x.key) + '" aria-pressed="' + (x.key === window._tf) + '"' + SE.LI('team.filters', i) + ' data-p="team.filters.' + i + '.label">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
-      '<div class="docs">' + tm.items.map(function (x, i) { var p = 'team.items.' + i, on = window._tf === 'alle' || (' ' + x.tags + ' ').indexOf(' ' + window._tf + ' ') > -1;
+      '<div class="team-bar"><div class="chips" role="group" aria-label="' + esc(U.filterGroup) + '">' + tm.filters.map(function (x, i) { return '<button type="button" data-f="' + esc(x.key) + '" aria-pressed="' + (x.key === window._tf) + '"' + SE.LI('team.filters', i) + ' data-p="team.filters.' + i + '.label">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
+      '<div class="rv-nav"><button type="button" data-ts="-1" aria-label="‹"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-ts="1" aria-label="›">' + arrow + '</button></div></div>' +
+      '<div class="docs docs-row" id="docsRow">' + tm.items.map(function (x, i) { var p = 'team.items.' + i, on = window._tf === 'alle' || (' ' + x.tags + ' ').indexOf(' ' + window._tf + ' ') > -1;
         return '<article class="doc' + (on ? '' : ' off') + '" data-tags="' + esc(x.tags) + '" data-open="d:' + esc(x.key) + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + esc(x.name + ' – ' + U.more) + '"' + SE.LI('team.items', i) + '><div class="pic">' + SE.IMG(p + '.img', x.img, U.portrait + ' ' + x.name, 'loading="lazy" width="512" height="512"') + '</div>' + T('h3', p + '.name', x.name) + T('p', p + '.role', x.role) + '</article>'; }).join('') + '</div>';
     var tw = $('#teamW');
     if (!tw._b) { tw._b = 1;
-      tw.addEventListener('click', function (e) { var b = e.target.closest('button[data-f]'); if (!b || SE.edit) return; window._tf = b.dataset.f;
+      tw.addEventListener('click', function (e) { var ts = e.target.closest('button[data-ts]'); if (ts) { var dr0 = document.getElementById('docsRow'), c1 = dr0.querySelector('.doc:not(.off)'); dr0.scrollBy({ left: (+ts.dataset.ts) * (c1 ? c1.offsetWidth + 16 : 220) * 3, behavior: 'smooth' }); return; }
+        var b = e.target.closest('button[data-f]'); if (!b || SE.edit) return; window._tf = b.dataset.f; document.getElementById('docsRow').scrollTo({ left: 0, behavior: 'smooth' });
         tw.querySelectorAll('button[data-f]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
         tw.querySelectorAll('.doc').forEach(function (el) { var on = window._tf === 'alle' || (' ' + el.dataset.tags + ' ').indexOf(' ' + window._tf + ' ') > -1; el.classList.toggle('off', !on); }); });
     }
@@ -1171,7 +1394,15 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       '<div class="revs" id="revs" tabindex="0" aria-label="' + esc(r.kicker) + '">' + r.items.map(function (x, i) { var p = 'reviews.items.' + i;
         return '<blockquote class="rev"' + SE.LI('reviews.items', i) + ' style="margin:0"' + (LG === 'de' ? '' : ' lang="de"') + '>' + T('p', p + '.text', x.text, '', 0, 'data-ml') + '<div class="who">' + T('b', p + '.name', x.name) + T('span', p + '.doc', x.doc, '', 0, 'lang="' + LG + '"') + '</div></blockquote>'; }).join('') + '</div>';
     var rw = $('#revW');
-    if (!rw._b) { rw._b = 1; rw.addEventListener('click', function (e) { var b = e.target.closest('button[data-s]'); if (!b) return; var rs = $('#revs'), c0 = rs.querySelector('.rev'); rs.scrollBy({ left: (+b.dataset.s) * (c0 ? c0.offsetWidth + 16 : 300), behavior: 'smooth' }); }); }
+    if (!rw._b) { rw._b = 1;
+      var revStep = function (dir) { var rs = document.getElementById('revs'), c0 = rs && rs.querySelector('.rev'); if (!rs) return; if (dir > 0 && rs.scrollLeft + rs.clientWidth >= rs.scrollWidth - 8) rs.scrollTo({ left: 0, behavior: 'smooth' }); else rs.scrollBy({ left: dir * (c0 ? c0.offsetWidth + 16 : 300), behavior: 'smooth' }); };
+      rw.addEventListener('click', function (e) { var b = e.target.closest('button[data-s]'); if (!b) return; revStep(+b.dataset.s); window._revT = Date.now(); });
+      var revHold = false, revVis = false;
+      rw.addEventListener('mouseenter', function () { revHold = true; }); rw.addEventListener('mouseleave', function () { revHold = false; });
+      rw.addEventListener('touchstart', function () { window._revT = Date.now(); }, { passive: true }); rw.addEventListener('focusin', function () { revHold = true; }); rw.addEventListener('focusout', function () { revHold = false; });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { revVis = es[0].isIntersecting; }).observe(rw);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (revVis && !revHold && !document.hidden && !SE.edit && Date.now() - (window._revT || 0) > 9000) revStep(1); }, 5200);
+    }
 
     /* preise */
     var pr = d.prices;
@@ -1188,7 +1419,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       '<div class="arts">' + gy.items.map(function (x, i) { return artCard('gyor', x, i); }).join('') + '</div>';
     var bl = d.blog;
     $('#blogW').innerHTML = '<div class="s-head"><div><p class="kick" data-p="blog.kicker">' + esc(bl.kicker) + '</p>' + T('h2', 'blog.title', bl.title, '', 1) + '</div></div>' +
-      '<div class="blog-grid">' + bl.items.map(function (x, i) { return artCard('blog', x, i); }).join('') + '</div>';
+      '<div class="blog-list">' + bl.items.map(function (x, i) { return artCard('blog', x, i); }).join('') + '</div>';
 
     /* faq + FAQPage */
     var fq = d.faq;
@@ -1218,7 +1449,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
 
     /* lábléc + impresszum */
     $('#foot').innerHTML = '<div class="ft"><div><img src="assets/smilezentrum-logo.webp" alt="Smile Zentrum Zahnklinik" width="284" height="126" loading="lazy">' + T('p', 'footer.text', d.footer.text, '', 0, 'data-ml') + '</div>' +
-      '<div><h4>' + esc(U.clinic) + '</h4><ul>' + d.menu.map(function (m) { return '<li><a href="' + esc(m.href) + '">' + esc(m.label) + '</a></li>'; }).join('') + '<li><a href="#gyor">' + esc(d.gyor.kicker) + '</a></li><li><a href="#magazin">' + esc(d.magazin.kicker) + '</a></li><li><a href="#videos">' + esc(d.videos.kicker) + '</a></li></ul></div>' +
+      '<div><h4>' + esc(U.clinic) + '</h4><ul>' + d.menu.slice(0, G.length).map(function (m, i) { return '<li><a href="#' + G[i][0] + '">' + esc(m.label) + '</a></li>'; }).join('') + '</ul></div>' +
       '<div><h4>' + esc(U.contactH) + '</h4><ul><li><a href="' + SE.tel(c.phone) + '">' + esc(c.phone) + '</a></li><li><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></li><li><span style="font-size:.92rem;color:var(--ink2)">' + esc(c.address) + '</span></li></ul></div>' +
       '<div><h4>' + esc(U.legal) + '</h4><ul><li><button type="button" data-imp>' + esc(U.imprint) + '</button></li><li><button type="button" data-imp>' + esc(U.privacy) + '</button></li><li><a href="https://www.facebook.com/smilezentrum" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@smilezentrumzahnkliniktv9635" target="_blank" rel="noopener">YouTube</a></li></ul></div></div>' +
       '<div class="fb"><span>© ' + new Date().getFullYear() + ' Smile Zentrum Zahnklinik, Győr</span><span><a href="?lang=de" data-l="de">Deutsch</a> · <a href="?lang=hu" data-l="hu">Magyar</a> · <a href="?lang=en" data-l="en">English</a> · <a class="flogin" href="' + SE.dir('admin/') + '" rel="nofollow">' + esc(U.login) + '</a></span></div>';
@@ -1250,15 +1481,18 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       }
       dr.innerHTML = '<button type="button" class="x" data-dx aria-label="' + esc(u.close) + '">×</button>' + html;
       dr.dataset.k = kind + '/' + key;
-      if (!dr.open) { window._dScroll = window.scrollY; dr.showModal(); }
-      dr.scrollTop = 0;
+      if (!dr.open) { window._dScroll = window.scrollY; dr.classList.remove('zout'); dr.showModal();
+        var r0 = dr.getBoundingClientRect(), lc = window._lastClick || { x: innerWidth / 2, y: innerHeight / 2 };
+        dr.style.transformOrigin = Math.round(lc.x - r0.left) + 'px ' + Math.round(lc.y - r0.top) + 'px';
+        dr.classList.remove('zin'); void dr.offsetWidth; dr.classList.add('zin'); window._lastClick = null; }
+      dr.scrollTop = 0; var dbx = dr.querySelector('.db'); if (dbx) dbx.scrollTop = 0;
       if (!noHash) history.replaceState(null, '', location.pathname + location.search + '#' + kind + '/' + key);
     };
     if (!window._dBound) { window._dBound = 1;
       document.addEventListener('click', function (e) {
         if (SE.edit) return;
         var o = e.target.closest('[data-open]');
-        if (o && !o.closest('dialog')) { e.preventDefault(); var pp = o.dataset.open.split(':'); window._openDetail(pp[0], pp[1]); return; }
+        if (o && !o.closest('dialog')) { e.preventDefault(); window._lastClick = { x: e.clientX, y: e.clientY }; var pp = o.dataset.open.split(':'); window._openDetail(pp[0], pp[1]); return; }
         var v = e.target.closest('[data-vid]');
         if (v) { var vb = document.getElementById('vbox'); vb.innerHTML = '<button type="button" class="x" data-vx aria-label="' + esc(window._d.ui.close) + '">×</button><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.dataset.vid) + '?autoplay=1&rel=0" title="' + esc(v.getAttribute('aria-label')) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'; vb.showModal(); return; }
         if (e.target.closest('[data-vx]')) { var vb2 = document.getElementById('vbox'); vb2.close(); return; }
@@ -1272,7 +1506,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       });
       document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-open]') && !SE.edit) { e.preventDefault(); var pp = e.target.dataset.open.split(':'); window._openDetail(pp[0], pp[1]); } });
       window._clearHash = function () { if (/^#[tda]\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); };
-      window._closeDr = function () { var d0 = document.getElementById('drawer'); if (d0.open) d0.close(); window._clearHash(); };
+      window._closeDr = function () { var d0 = document.getElementById('drawer'); window._clearHash(); if (!d0.open || d0.classList.contains('zout')) return; d0.classList.add('zout'); setTimeout(function () { d0.classList.remove('zout', 'zin'); if (d0.open) d0.close(); }, 260); };
       document.getElementById('drawer').addEventListener('cancel', function () { window._clearHash(); });
       document.getElementById('drawer').addEventListener('close', function () { if (/^#[tda]\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
       document.getElementById('vbox').addEventListener('close', function () { this.innerHTML = ''; });
@@ -1289,7 +1523,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     document.querySelectorAll('.rv:not(.in)').forEach(function (el) { if (window._rvObs && !SE.edit) window._rvObs.observe(el); else el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mxx1ry89"></script>
-<script src="engine/se-core.js?v=mxx1ry89"></script>
+<script src="engine/se-config.js?v=mxyf0uw0"></script>
+<script src="engine/se-core.js?v=mxyf0uw0"></script>
 </body>
 </html>

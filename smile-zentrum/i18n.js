@@ -5,7 +5,7 @@ window.SZ_I18N = {
     partners: { label: "Partnereink anyagai és implantátumai" },
     meta: { title: "Fogászat Győrben – Smile Zentrum | Implantátum és fogpótlás", description: "Fogászati klinika Győrben, 1997 óta: implantátum 470 €-tól, korona 210 €-tól, saját fogtechnikai labor, 5 év garancia. Ingyenes első konzultáció." },
     notice: { text: "Karácsonyi nyitvatartás: 2026.12.19. és 2027.01.03. között zárva – sürgős esetben telefonos bejelentkezéssel december 21–23. és 28–30. között 8–17 óráig fogadunk." },
-    menu: [{ label: "Kezelések" }, { label: "Árak" }, { label: "Csapat" }, { label: "Utazás és szállás" }, { label: "Tudástár" }, { label: "Magazin" }, { label: "Kapcsolat" }],
+    menu: [{ label: "Rólunk" }, { label: "Kezelések" }, { label: "Árak" }, { label: "Csapat" }, { label: "Utazás és szállás" }, { label: "Magazin" }, { label: "Kapcsolat" }],
     ui: {
       skip: "Ugrás a tartalomra", menuOpen: "Menü megnyitása", menuClose: "Menü bezárása", noticeClose: "Értesítés bezárása", lang: "Nyelv",
       hotSmall: "Telefon", topCta: "Időpontot kérek", more: "Részletek", read: "Tovább olvasom", close: "Bezárás",
@@ -23,7 +23,7 @@ window.SZ_I18N = {
       impText: "A cégjegyzékszám, az adószám és az illetékes kamara élesítés előtt kerül ide. A részletes adatkezelési tájékoztató (GDPR) is itt jelenik meg.",
       mapBorder: "Határ AT | HU", mapCap: "Határ → Smile Zentrum<br>az M1-es autópályán", mapTime: "≈ 30 perc",
       perNight: "éjszakánként reggelivel", single: "Egyágyas", double: "Kétágyas", toClinic: "a klinikáig",
-      openYes: "Most elérhetők vagyunk", openTill: "Ma {h} óráig · hívjon minket", openNo: "Most zárva vagyunk", openNext: "H–P 8–18 óra · szívesen visszahívjuk", openHol: "Karácsonyi szünet", openHolT: "Sürgős esetben telefonos bejelentkezéssel", whatsapp: "Írjon WhatsAppon", stayWeb: "Weboldal", stayMap: "Térkép", stayBook: "Szobafoglalás telefonon", stayMsg: "Kérem, foglaljanak nekem szobát: {n}. Érkezés: ",
+      navSub: { geschichte: "Történetünk", labor: "Fogtechnikai labor", galerie: "Fotók", videos: "Videók", behandlungen: "Kezelések", ablauf: "A kezelés menete", garantie: "Garancia", sparrechner: "Árkalkulátor", preise: "Árlista", team: "Orvosaink", stimmen: "Vélemények", anreise: "Megközelítés", unterkunft: "Szállás", gyor: "Győr", magazin: "Magazin", ratgeber: "Blog", faq: "Gyakori kérdések" }, openYes: "Most elérhetők vagyunk", openTill: "Ma {h} óráig · hívjon minket", openNo: "Most zárva vagyunk", openNext: "H–P 8–18 óra · szívesen visszahívjuk", openHol: "Karácsonyi szünet", openHolT: "Sürgős esetben telefonos bejelentkezéssel", whatsapp: "Írjon WhatsAppon", stayWeb: "Weboldal", stayMap: "Térkép", stayBook: "Szobafoglalás telefonon", stayMsg: "Kérem, foglaljanak nekem szobát: {n}. Érkezés: ",
       mbarCall: "Hívás", mbarOffer: "Ajánlat", guarantee: "5 év garancia",
       form: {
         title: "Az Ön kérése", legend: "Miben segíthetünk?",
@@ -119,9 +119,7 @@ window.SZ_I18N = {
       times: [
         { from: "Hegyeshalom, határ", t: "kb. 30 perc" },
         { from: "Pozsony", t: "kb. 1 óra" },
-        { from: "Bécsi repülőtér", t: "kb. 1 óra" },
-        { from: "Bécs", t: "kb. 1 óra 15 perc" },
-        { from: "Budapest", t: "kb. 1 óra 30 perc" }
+        { from: "Bécs", t: "kb. 1 óra 15 perc" }
       ],
       gps: "GPS: 47° 40′ 43.5″ É, 17° 36′ 57.8″ K",
       tabs: [
@@ -217,7 +215,7 @@ window.SZ_I18N = {
       kicker: "Magazin", title: "A Smile Zentrum magazinja",
       text: "Több mint 100 oldal a klinikáról, az orvoscsapatról és a fogtechnikai laborról – mellé győri útikalauz várostérképpel, bennfentes tippekkel és szállásajánlóval, pácienstörténetek, sőt egy gulyásrecept is.",
       lang: "A magazin német nyelvű.",
-      read: "Magazin online", dl: "Letöltés PDF-ben (13 MB)", jump: "Ugrás ide", hint: "Lapozáshoz kattintson az oldalra, húzza el, vagy használja a nyílbillentyűket.", page: "Oldal", prev: "Előző oldal", next: "Következő oldal",
+      read: "Magazin online", dl: "Letöltés PDF-ben (13 MB)", jump: "Ugrás ide", full: "Teljes képernyő", exitFull: "Bezárás", hint: "Lapozáshoz kattintson az oldalra, húzza el, vagy használja a nyílbillentyűket.", page: "Oldal", prev: "Előző oldal", next: "Következő oldal",
       chapters: [{ t: "A Smile Zentrum fogászati klinika" }, { t: "Képgaléria" }, { t: "A rendelőből" }, { t: "Üdvözöljük Győrben" }, { t: "Útikalauz" }, { t: "Pácienseink mesélik" }, { t: "Kikapcsolódás" }]
     },
     faq: {
@@ -247,7 +245,7 @@ window.SZ_I18N = {
     partners: { label: "Materials and implants from our partners" },
     meta: { title: "Dental Clinic Hungary – Smile Zentrum Győr | Implants & Crowns", description: "Dental clinic in Győr, 30 minutes from the Austrian border: implants from €470, crowns from €210, own dental lab, 5-year guarantee, German-speaking team since 1997. Free first consultation." },
     notice: { text: "Christmas opening hours: closed from 19 Dec 2026 to 3 Jan 2027 – emergencies by phone appointment on 21–23 and 28–30 December, 8 am–5 pm." },
-    menu: [{ label: "Treatments" }, { label: "Prices" }, { label: "Team" }, { label: "Your stay" }, { label: "Guide" }, { label: "Magazine" }, { label: "Contact" }],
+    menu: [{ label: "About us" }, { label: "Treatments" }, { label: "Prices" }, { label: "Team" }, { label: "Your stay" }, { label: "Magazine" }, { label: "Contact" }],
     ui: {
       skip: "Skip to content", menuOpen: "Open menu", menuClose: "Close menu", noticeClose: "Close notice", lang: "Language",
       hotSmall: "Free call from Austria", topCta: "Book a consultation", more: "Learn more", read: "Read more", close: "Close",
@@ -265,7 +263,7 @@ window.SZ_I18N = {
       impText: "Company registration number, tax number and the competent chamber will be added before publication. The full privacy policy (GDPR) will also appear here.",
       mapBorder: "Border AT | HU", mapCap: "Border → Smile Zentrum<br>via the M1 motorway", mapTime: "≈ 30 min",
       perNight: "per night incl. breakfast", single: "Single room", double: "Double room", toClinic: "to the clinic",
-      openYes: "We are available now", openTill: "Today until {h}:00 · call us free", openNo: "Currently closed", openNext: "Mon–Fri 8 am–6 pm · we will call you back", openHol: "Christmas break", openHolT: "Emergencies by phone appointment", whatsapp: "Message us on WhatsApp", stayWeb: "Website", stayMap: "Map", stayBook: "Book a room by phone", stayMsg: "Please book a room for me: {n}. Arrival: ",
+      navSub: { geschichte: "Our story", labor: "Dental lab", galerie: "Photos", videos: "Videos", behandlungen: "Treatments", ablauf: "How it works", garantie: "Guarantee", sparrechner: "Calculator", preise: "Price list", team: "Our dentists", stimmen: "Reviews", anreise: "Getting here", unterkunft: "Accommodation", gyor: "Győr", magazin: "Magazine", ratgeber: "Blog", faq: "FAQ" }, openYes: "We are available now", openTill: "Today until {h}:00 · call us free", openNo: "Currently closed", openNext: "Mon–Fri 8 am–6 pm · we will call you back", openHol: "Christmas break", openHolT: "Emergencies by phone appointment", whatsapp: "Message us on WhatsApp", stayWeb: "Website", stayMap: "Map", stayBook: "Book a room by phone", stayMsg: "Please book a room for me: {n}. Arrival: ",
       mbarCall: "Free call", mbarOffer: "Quote", guarantee: "5-year guarantee",
       form: {
         title: "Your enquiry", legend: "What is it about?",
@@ -361,9 +359,7 @@ window.SZ_I18N = {
       times: [
         { from: "Nickelsdorf border", t: "approx. 30 min" },
         { from: "Bratislava", t: "approx. 1 h" },
-        { from: "Vienna Airport", t: "approx. 1 h" },
-        { from: "Vienna", t: "approx. 1 h 15 min" },
-        { from: "Budapest", t: "approx. 1 h 30 min" }
+        { from: "Vienna", t: "approx. 1 h 15 min" }
       ],
       gps: "GPS: 47° 40′ 43.5″ N, 17° 36′ 57.8″ E",
       tabs: [
@@ -459,7 +455,7 @@ window.SZ_I18N = {
       kicker: "Magazine", title: "The Smile Zentrum magazine",
       text: "Over 100 pages about our clinic, the dental team and the lab – plus a Győr travel guide with city map, insider tips and places to stay, patient stories and even a goulash recipe.",
       lang: "The magazine is in German.",
-      read: "Read the magazine online", dl: "Download PDF (13 MB)", jump: "Jump to", hint: "Click a page, swipe or use the arrow keys to turn pages.", page: "Page", prev: "Previous page", next: "Next page",
+      read: "Read the magazine online", dl: "Download PDF (13 MB)", jump: "Jump to", full: "Full screen", exitFull: "Exit full screen", hint: "Click a page, swipe or use the arrow keys to turn pages.", page: "Page", prev: "Previous page", next: "Next page",
       chapters: [{ t: "The Smile Zentrum dental clinic" }, { t: "Photo gallery" }, { t: "From the surgery" }, { t: "Welcome to Győr" }, { t: "Travel guide" }, { t: "Patient stories" }, { t: "Time to relax" }]
     },
     faq: {

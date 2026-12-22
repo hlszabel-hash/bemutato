@@ -11,12 +11,12 @@ window.SE_DEFAULTS = {
     text: "Weihnachtsöffnungszeiten: geschlossen vom 19.12.2026 bis 3.1.2027 – Notfälle nach telefonischer Anmeldung am 21.–23. und 28.–30. Dezember, 8–17 Uhr."
   },
   menu: [
-    { label: "Behandlungen", href: "#behandlungen" },
-    { label: "Preise", href: "#preise" },
-    { label: "Team", href: "#team" },
-    { label: "Ihr Aufenthalt", href: "#anreise" },
-    { label: "Ratgeber", href: "#ratgeber" },
-    { label: "Magazin", href: "#magazin" },
+    { label: "Über uns", href: "#ueber-uns" },
+    { label: "Behandlungen", href: "#leistungen" },
+    { label: "Preise", href: "#kosten" },
+    { label: "Team", href: "#aerzte" },
+    { label: "Ihr Aufenthalt", href: "#aufenthalt" },
+    { label: "Magazin", href: "#wissen" },
     { label: "Kontakt", href: "#kontakt" }
   ],
   ui: {
@@ -36,6 +36,7 @@ window.SE_DEFAULTS = {
     impText: "Firmenbuchnummer, Steuernummer und die zuständige Kammer werden vor der Veröffentlichung ergänzt. Die ausführliche Datenschutzerklärung (DSGVO) erscheint ebenfalls hier.",
     mapBorder: "Grenze AT | HU", mapCap: "Grenze → Smile Zentrum<br>über die Autobahn M1", mapTime: "≈ 30 Min.",
     perNight: "pro Nacht inkl. Frühstück", single: "Einzelzimmer", double: "Doppelzimmer", toClinic: "zur Klinik",
+    navSub: { geschichte: "Geschichte", labor: "Zahnlabor", galerie: "Fotogalerie", videos: "Videos", behandlungen: "Behandlungen", ablauf: "Ablauf", garantie: "Garantie", sparrechner: "Sparrechner", preise: "Preisliste", team: "Ärzteteam", stimmen: "Bewertungen", anreise: "Anreise", unterkunft: "Unterkunft", gyor: "Győr", magazin: "Magazin", ratgeber: "Blog", faq: "Häufige Fragen" },
     openYes: "Jetzt erreichbar", openTill: "Heute bis {h} Uhr · gebührenfrei anrufen", openNo: "Gerade geschlossen", openNext: "Mo–Fr 8–18 Uhr · gern rufen wir Sie zurück", openHol: "Weihnachtspause", openHolT: "Notfälle bitte telefonisch anmelden", whatsapp: "WhatsApp schreiben", stayWeb: "Website", stayMap: "Karte", stayBook: "Zimmer telefonisch anfragen", stayMsg: "Bitte reservieren Sie mir ein Zimmer: {n}. Anreise am: ",
     mbarCall: "Gratis anrufen", mbarOffer: "Angebot", guarantee: "5 Jahre Garantie",
     form: {
@@ -180,9 +181,7 @@ window.SE_DEFAULTS = {
     times: [
       { from: "Grenze Nickelsdorf", km: "50 km", t: "ca. 30 Min." },
       { from: "Bratislava", km: "85 km", t: "ca. 1 Std." },
-      { from: "Flughafen Wien", km: "100 km", t: "ca. 1 Std." },
-      { from: "Wien", km: "120 km", t: "ca. 1 Std. 15 Min." },
-      { from: "Budapest", km: "125 km", t: "ca. 1 Std. 30 Min." }
+      { from: "Wien", km: "120 km", t: "ca. 1 Std. 15 Min." }
     ],
     gps: "GPS: 47° 40′ 43.5″ N, 17° 36′ 57.8″ E",
     tabs: [
@@ -361,7 +360,7 @@ window.SE_DEFAULTS = {
     lang: "",
     pdf: "https://smilezentrum.hu/wp-content/uploads/2025/03/Smile_Zentrum_Magazin_2025_0226_v2.pdf",
     cover: "assets/foto/magazin-cover.webp", coverAlt: "Titelseite des Smile Zentrum Magazins",
-    read: "Magazin online lesen", dl: "Als PDF herunterladen (13 MB)", jump: "Direkt zu", hint: "Zum Blättern auf die Seite klicken, wischen oder die Pfeiltasten nutzen.", page: "Seite", prev: "Vorherige Seite", next: "Nächste Seite", count: 104,
+    read: "Magazin online lesen", dl: "Als PDF herunterladen (13 MB)", jump: "Direkt zu", full: "Vollbild", exitFull: "Vollbild schließen", hint: "Zum Blättern auf die Seite klicken, wischen oder die Pfeiltasten nutzen.", page: "Seite", prev: "Vorherige Seite", next: "Nächste Seite", count: 104,
     chapters: [
       { t: "Die Smile Zentrum Zahnklinik", p: "6" },
       { t: "Bildergalerie – Impressionen", p: "8" },
