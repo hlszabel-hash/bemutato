@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mester Étterem & Cukrászda – Marcali</title>
+<meta name="description" content="Heti menü, à la carte és cukrászda Marcaliban.">
+<meta name="theme-color" content="#1d6f8a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,700;1,400&family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Mester Étterem & Cukrászda","telephone":"+36302126004","servesCuisine":"Magyar",
+ "address":{"@type":"PostalAddress","streetAddress":"Rákóczi u. 2–4.","postalCode":"8700","addressLocality":"Marcali","addressCountry":"HU"}}
+</script>
+<style>
+  :root{
+    --acc:var(--t-accent,#1d6f8a); --bg:var(--t-bg,#f7f5f0); --dark:var(--t-dark,#13262d);
+    --warm:#d98e3b; --ink:#13262d; --mute:#5f6c70; --line:#dfdbd1;
+    --serif:"Petrona",Georgia,serif; --sans:"Inter Tight",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:68px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--sans);overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .wrap{width:min(1200px,100% - 40px);margin:0 auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.05;margin:0 0 .45em}
+  h1 em,h2 em{font-style:italic;font-weight:400;color:var(--warm)}
+  h2{font-size:clamp(2.2rem,4.8vw,3.6rem)}
+  .k{font:700 .74rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 1rem}
+  .lead{color:var(--mute);max-width:56ch}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font:700 .95rem/1 var(--sans);padding:1rem 1.5rem;border-radius:8px;text-decoration:none;border:2px solid var(--acc);color:var(--acc);background:transparent;cursor:pointer}
+  .btn.p{background:var(--acc);color:#fff}
+  section{padding:clamp(4rem,8vw,6.5rem) 0}
+
+  .top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:1.4rem;height:68px}
+  .brand{margin-right:auto;text-decoration:none;font:700 1.45rem/1 var(--serif)}
+  .brand small{font:500 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-left:.5rem}
+  .nav{display:flex;gap:1.4rem}
+  .nav a{text-decoration:none;font-weight:500;font-size:.95rem}
+  .nav a:hover{color:var(--acc)}
+  .mtoggle{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+
+  /* hero: kétajtós – Étterem | Cukrászda, rámutatva kinyílik */
+  .hero{padding:0;position:relative}
+  .doors{display:flex;height:min(640px,82vh)}
+  .door{flex:1;position:relative;overflow:hidden;text-decoration:none;color:#fff;transition:flex .6s cubic-bezier(.2,.8,.2,1)}
+  .door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+  .door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,38,45,.05),rgba(19,38,45,.75))}
+  .door .lab{position:absolute;left:2rem;bottom:2rem;z-index:2}
+  .door .lab b{display:block;font:700 clamp(2rem,4vw,3.2rem)/1 var(--serif)}
+  .door .lab span{font-weight:500;letter-spacing:.08em}
+  .door:hover{flex:1.6}
+  .door:hover img{transform:scale(1.05)}
+  .door+.door{border-left:4px solid var(--bg)}
+  .plate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:var(--bg);padding:2rem 2.4rem;width:min(520px,90%);text-align:center;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+  .plate h1{font-size:clamp(2rem,4.2vw,3.2rem)}
+  .plate p{color:var(--mute);margin:0 0 1.2rem}
+
+  /* heti menü – napválasztó */
+  .wk .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  .days{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.4rem}
+  .days button{font:700 .95rem var(--sans);padding:.7rem 1.1rem;border:2px solid var(--line);background:#fff;border-radius:999px;cursor:pointer}
+  .days button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc);color:#fff}
+  .days button .td{font-size:.7rem;margin-left:.3rem;color:var(--warm)}
+  .ticket{background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(1.5rem,3vw,2.4rem);position:relative}
+  .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--line);transform:translateY(-50%)}
+  .ticket::before{left:-14px}.ticket::after{right:-14px}
+  .ticket .lbl{font:700 .72rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+  .ticket .soup{font:400 1.6rem/1.2 var(--serif);margin:.3rem 0 1.2rem}
+  .ticket .main{font:700 2rem/1.15 var(--serif);margin:.3rem 0 1.4rem}
+  .ticket .pr{display:flex;justify-content:space-between;align-items:center;border-top:2px dashed var(--line);padding-top:1.2rem;gap:1rem;flex-wrap:wrap}
+  .ticket .pr b{font:700 2.2rem var(--serif);color:var(--acc)}
+  .wk .nt{font-size:.92rem;color:var(--mute);margin-top:1.2rem}
+
+  .kit{background:var(--dark);color:#d9e3e6}
+  .kit h2{color:#fff}
+  .kit .k{color:#7fc2d6}
+  .kit .lead{color:#a9bcc2}
+  .mag{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:10px;margin-top:2.2rem}
+  .mag figure{margin:0;position:relative;overflow:hidden;border-radius:8px}
+  .mag figure:nth-child(1){grid-column:span 6;grid-row:span 2}
+  .mag figure:nth-child(2){grid-column:span 6;grid-row:span 2}
+  .mag figure:nth-child(n+3){grid-column:span 3;grid-row:span 2}
+  .mag img{width:100%;height:100%;object-fit:cover}
+  .mag figcaption{position:absolute;left:0;bottom:0;background:rgba(19,38,45,.85);color:#fff;padding:.35rem .8rem;font-size:.88rem;border-top-right-radius:8px}
+
+  .sw .row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.2rem}
+  .sw figure{margin:0;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  .sw img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .sw figcaption{padding:.8rem 1rem;font:400 1.1rem var(--serif)}
+
+  .ctc .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem)}
+  .ctc figure{margin:1.4rem 0 0}
+  .ctc figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem;margin:1.4rem 0}
+  dt{font-weight:700}
+  dd{margin:0}
+  form{background:#fff;border:1px solid var(--line);padding:clamp(1.4rem,3vw,2.2rem);border-radius:10px}
+  label{display:block;font-weight:700;font-size:.9rem;margin:0 0 1rem}
+  form input,form textarea,form select{display:block;width:100%;margin-top:.4rem;padding:.85rem .9rem;border:1px solid var(--line);background:var(--bg);font:400 1rem var(--sans);border-radius:6px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .hp{position:absolute;left:-9999px}
+  footer{background:var(--dark);color:#a9bcc2;padding:3rem 0 5rem}
+  footer .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem}
+  footer .nm{font:700 2rem var(--serif);color:#fff;margin:0 0 .5rem}
+  footer iframe{width:100%;height:240px;border:0;border-radius:8px}
+  .callbar{display:none}
+
+  @media (max-width:900px){
+    .nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem 20px;border-bottom:1px solid var(--line)}
+    .top.open .nav{display:flex}
+    .mtoggle{display:block}
+    .doors{flex-direction:column;height:auto}
+    .door{height:220px;flex:none}
+    .door+.door{border-left:0;border-top:4px solid var(--bg)}
+    .plate{position:relative;left:auto;top:auto;transform:none;margin:-40px auto 0;width:calc(100% - 40px)}
+    .wk .grid,.ctc .grid,footer .wrap{grid-template-columns:1fr}
+    .mag{grid-template-columns:1fr 1fr;grid-auto-rows:140px}
+    .mag figure:nth-child(n){grid-column:span 1;grid-row:span 1}
+    .mag figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+    .sw .row{grid-template-columns:1fr 1fr}
+    .row2{grid-template-columns:1fr}
+    .callbar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--acc);color:#fff;text-align:center;padding:1rem;font-weight:700;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Mester &#201;tterem & Cukr&#225;szda</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">Mester<small>Étterem &amp; Cukrászda</small></a>
+  <nav class="nav" id="nav" aria-label="Fő menü"></nav>
+  <button class="mtoggle" id="mtoggle" aria-label="Menü" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="doors" id="doors"></div>
+    <div class="plate" id="plate"></div>
+  </section>
+
+  <section class="wk" id="menu"><div class="wrap grid">
+    <div id="wTxt"></div>
+    <div>
+      <div class="days" id="days" role="group" aria-label="Nap"></div>
+      <div class="ticket" id="ticket" aria-live="polite"></div>
+    </div>
+  </div></section>
+
+  <section class="kit" id="etterem"><div class="wrap">
+    <div id="kTxt"></div>
+    <div class="mag" id="mag"></div>
+  </div></section>
+
+  <section class="sw" id="cukraszda"><div class="wrap">
+    <div id="sTxt"></div>
+    <div class="row" id="srow"></div>
+  </div></section>
+
+  <section class="ctc" id="rendeles"><div class="wrap grid">
+    <div id="ctTxt"></div>
+    <form data-se-form aria-label="Rendelés a Mester Étteremtől">
+      <div class="row2">
+        <label>Név<input name="name" autocomplete="name" required></label>
+        <label>Telefon<input name="contact" autocomplete="tel" required></label>
+      </div>
+      <label>Mit, mikorra, hova?<textarea id="fMsg" name="message" rows="6" required placeholder="pl. 2 adag keddi menü kiszállítással 12 órára, Marcali, ... utca; vagy torta szombatra"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn p">Elküldöm</button>
+      <p class="se-form-status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#rendeles">Rendelés</a>
+
+<script src="content.js?v=mxyl3mam"></script>
+<script>
+var WD = null;
+window.SE_SITE = { id: "mester-etterem-cukraszda-marcali", name: "Mester Étterem & Cukrászda", accent: "#1d6f8a", demoBadge: true,
+  zoom: ".mag img, .sw img, .ctc figure img",
+  themeFields: [
+    { key: "accent", label: "Kék (kiemelés)", def: "#1d6f8a" },
+    { key: "bg", label: "Háttér", def: "#f7f5f0" },
+    { key: "dark", label: "Sötét", def: "#13262d" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, LI = SE.LI, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
+    var c = d.contact, h = d.hero;
+
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), top = document.querySelector('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var op = top.classList.toggle('open'); tg.setAttribute('aria-expanded', op); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    if (c.phone) { $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone; }
+
+    var door = function (k) { var y = h[k]; return '<a class="door" href="' + esc(y.href) + '">' + SE.IMG('hero.' + k + '.src', y.src, y.t, 'fetchpriority="high"') + '<span class="lab">' + T('b', 'hero.' + k + '.t', y.t) + T('span', 'hero.' + k + '.s', y.s) + '</span></a>'; };
+    $('doors').innerHTML = door('left') + door('right');
+    $('plate').innerHTML = T('p', 'hero.kicker', h.kicker, 'k') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, '', 0, 'data-ml') +
+      '<a class="btn p" href="#menu">A heti menü</a> <a class="btn" href="#rendeles">Rendelek</a>';
+
+    var w = d.weekly;
+    var today = new Date().getDay() - 1; if (today < 0 || today >= w.days.length) today = -1;
+    if (WD === null) WD = today < 0 ? 0 : today;
+    $('wTxt').innerHTML = T('p', 'weekly.kicker', w.kicker, 'k') + T('h2', 'weekly.title', w.title, '', 1) + T('p', 'weekly.range', w.range, 'lead') + T('p', 'weekly.note', w.note, 'nt', 0, 'data-ml');
+    $('days').innerHTML = w.days.map(function (y, i) { return '<button type="button" data-i="' + i + '">' + esc(y.d) + (i === today ? '<span class="td">ma</span>' : '') + '</button>'; }).join('');
+    function tk() {
+      var y = w.days[WD] || w.days[0], q = 'weekly.days.' + WD;
+      $('ticket').innerHTML = '<span class="lbl">' + esc(y.d) + ' · leves</span>' + T('p', q + '.soup', y.soup, 'soup') + '<span class="lbl">Főétel</span>' + T('p', q + '.main', y.main, 'main') +
+        '<div class="pr"><b>' + esc(w.price) + '</b><a class="btn p" href="#rendeles" id="wGo">Ezt kérem</a></div>';
+      [].forEach.call($('days').children, function (x, i) { x.setAttribute('aria-pressed', i === WD); });
+      $('wGo').onclick = function () { $('fMsg').value = '1 adag ' + y.d.toLowerCase() + 'i menü (' + y.soup + ', ' + y.main + ') – helyben / elvitelre / kiszállítással ... órára, cím: ...'; };
+    }
+    $('days').onclick = function (e) { var x = e.target.closest('button'); if (!x) return; WD = +x.dataset.i; tk(); };
+    tk();
+
+    function gal(id, key, o) { $(id).setAttribute('data-gallery', key + '.items'); $(id).innerHTML = o.items.map(function (y, i) { var q = key + '.items.' + i; return '<figure' + LI(key + '.items', i) + '>' + SE.IMG(q + '.src', y.src, y.t) + T('figcaption', q + '.t', y.t) + '</figure>'; }).join(''); }
+    var k = d.kitchen; $('kTxt').innerHTML = T('p', 'kitchen.kicker', k.kicker, 'k') + T('h2', 'kitchen.title', k.title, '', 1) + T('p', 'kitchen.text', k.text, 'lead', 0, 'data-ml'); gal('mag', 'kitchen', k);
+    var s = d.sweets; $('sTxt').innerHTML = T('p', 'sweets.kicker', s.kicker, 'k') + T('h2', 'sweets.title', s.title, '', 1) + T('p', 'sweets.text', s.text, 'lead', 0, 'data-ml'); gal('srow', 'sweets', s);
+
+    $('ctTxt').innerHTML = T('p', 'contact.kicker', c.kicker, 'k') + T('h2', 'contact.title', c.title, '', 1) +
+      '<dl><dt>Cím</dt><dd>' + T('span', 'contact.address', c.address) + '</dd>' +
+      '<dt>Telefon</dt><dd><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a></dd>' +
+      '<dt>E-mail</dt><dd><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></dd></dl>' +
+      '<figure>' + SE.IMG('contact.img', c.img, 'A Mester terasza a sétálóutcán') + '</figure>';
+
+    var src = 'https://www.google.com/maps?q=' + encodeURIComponent(c.mapq) + '&output=embed';
+    $('foot').innerHTML = '<div><p class="nm">Mester</p><p>' + T('span', 'footer.text', d.footer.text) + '</p><p>' + esc(c.address) + '<br>' + esc(c.phone) + '</p>' +
+      '<p><a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.mapq) + '" target="_blank" rel="noopener">Útvonalterv →</a> · <a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Facebook</a></p>' +
+      '<p style="font-size:.85rem">© ' + new Date().getFullYear() + ' · <a href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></p></div>' +
+      '<div><iframe title="Térkép: Mester Étterem" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
+  } };
+</script>
+<script src="engine/se-config.js?v=mxyl3mam"></script>
+<script src="engine/se-core.js?v=mxyl3mam"></script>
+</body>
+</html>
