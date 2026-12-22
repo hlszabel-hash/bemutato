@@ -37,6 +37,7 @@ window.SE_DEFAULTS = {
     mapBorder: "Grenze AT | HU", mapCap: "Grenze → Smile Zentrum<br>über die Autobahn M1", mapTime: "≈ 30 Min.",
     perNight: "pro Nacht inkl. Frühstück", single: "Einzelzimmer", double: "Doppelzimmer", toClinic: "zur Klinik",
     navSub: { geschichte: "Geschichte", labor: "Zahnlabor", galerie: "Fotogalerie", videos: "Videos", behandlungen: "Behandlungen", ablauf: "Ablauf", garantie: "Garantie", sparrechner: "Sparrechner", preise: "Preisliste", team: "Ärzteteam", stimmen: "Bewertungen", anreise: "Anreise", unterkunft: "Unterkunft", gyor: "Győr", magazin: "Magazin", ratgeber: "Blog", faq: "Häufige Fragen" },
+    legUs: "Preis bei uns", legSave: "Ihre Ersparnis", legLine: "Vergleichslinie: unser Preis",
     openYes: "Jetzt erreichbar", openTill: "Heute bis {h} Uhr · gebührenfrei anrufen", openNo: "Gerade geschlossen", openNext: "Mo–Fr 8–18 Uhr · gern rufen wir Sie zurück", openHol: "Weihnachtspause", openHolT: "Notfälle bitte telefonisch anmelden", whatsapp: "WhatsApp schreiben", stayWeb: "Website", stayMap: "Karte", stayBook: "Zimmer telefonisch anfragen", stayMsg: "Bitte reservieren Sie mir ein Zimmer: {n}. Anreise am: ",
     mbarCall: "Gratis anrufen", mbarOffer: "Angebot", guarantee: "5 Jahre Garantie",
     form: {

@@ -1063,6 +1063,36 @@
   .drawer .full-body .bq[open]::details-content{block-size:auto}
   .drawer .price{margin-bottom:20px}
   .drawer .full-body > p,.drawer .full-body .bl li,.drawer .full-body .bq p{font-size:.97rem;line-height:1.65}
+  /* ===== v9: menőbb grafikon – megtakarítás-szelet, referenciavonal, fényfutás, lépcsőzetes növekedés ===== */
+  .vchart{--us:0%}
+  .vc:nth-child(1) .vb i{transition-delay:0s}.vc:nth-child(2) .vb i{transition-delay:.12s}.vc:nth-child(3) .vb i{transition-delay:.24s}.vc:nth-child(4) .vb i{transition-delay:.36s}
+  .vb i{overflow:visible}
+  .vb i .sv{position:absolute;left:0;right:0;top:0;height:0;text-decoration:none;display:flex;align-items:flex-start;justify-content:center;background:repeating-linear-gradient(135deg,rgba(201,164,94,.55) 0 6px,rgba(201,164,94,.3) 6px 12px);box-shadow:inset 0 -2px 0 rgba(230,200,140,.9),0 0 28px -6px rgba(201,164,94,.6);transition:height 1.25s cubic-bezier(.2,.9,.2,1) .45s;overflow:hidden}
+  .vb i .sv span{font:600 .74rem/1 var(--sans);color:#FFF6E2;padding-top:7px;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+  .vb i .sv.tiny span{display:none}
+  .vc[data-c="ch"] .vb i .sv{background:repeating-linear-gradient(135deg,rgba(225,190,120,.75) 0 6px,rgba(201,164,94,.45) 6px 12px)}
+  .vb i .shine{position:absolute;inset:0;overflow:hidden;text-decoration:none;pointer-events:none}
+  .vb i .shine::before{content:"";position:absolute;top:-20%;bottom:-20%;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-12deg);animation:shine 5.5s ease-in-out infinite}
+  .vc:nth-child(2) .vb i .shine::before{animation-delay:.5s}.vc:nth-child(3) .vb i .shine::before{animation-delay:1s}.vc:nth-child(4) .vb i .shine::before{animation-delay:1.5s}
+  @keyframes shine{0%,55%{left:-60%}80%,100%{left:120%}}
+  .vref{position:absolute;left:0;bottom:100%;height:0;width:calc(var(--chartw,600px));pointer-events:none;font-style:normal}
+  .vchart .vb::after{content:"";position:absolute;left:-18px;right:-40px;bottom:var(--us);border-top:1.5px dashed rgba(127,220,214,.75);transition:bottom 1.25s cubic-bezier(.2,.9,.2,1);z-index:3;pointer-events:none}
+  .vchart .vc:first-child .vb::after{left:-6px}
+  .vchart .vc:last-child .vb::after{right:-18px}
+  .vref span{position:absolute;left:0;bottom:6px;white-space:nowrap;font:600 .7rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8FE0DB;opacity:0;transform:translateY(6px);transition:opacity .6s 1.2s,transform .6s 1.2s}
+  .vc.us .vref span{display:none}
+  .vc .vb{transition:transform .5s var(--ease2)}
+  .vc:hover .vb{transform:translateY(-6px)}
+  .vc:hover .vb i{filter:brightness(1.15)}
+  .vc:hover .vs{transform:scale(1.12);color:#F1D48F}
+  .vs{transition:transform .4s var(--ease2),color .3s;display:inline-block}
+  .vchart::after{content:"";position:absolute;left:4px;right:18px;bottom:30px;height:26px;background:radial-gradient(ellipse at 50% 0%,rgba(92,194,190,.22),transparent 70%);pointer-events:none}
+  @media (max-width:640px){.vb i .sv span{display:none}.vleg{font-size:.74rem}}
+  .vleg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:.78rem;color:rgba(245,242,236,.7)}
+  .vleg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+  .vleg .a i{background:linear-gradient(90deg,#7FDCD6,#2A9A9A)}
+  .vleg .b i{background:repeating-linear-gradient(135deg,rgba(201,164,94,.85) 0 3px,rgba(201,164,94,.4) 3px 6px)}
+  .vleg .c i{width:18px;height:0;border-top:1.5px dashed rgba(127,220,214,.85);border-radius:0;vertical-align:3px}
 </style>
 </head>
 <body>
@@ -1143,11 +1173,11 @@
 <dialog class="vbox" id="vbox" aria-label="Video"></dialog>
 <nav class="mbar" id="mbar" aria-label="Schnellkontakt"></nav>
 
-<script src="content.js?v=mxyiav57"></script>
-<script src="i18n.js?v=mxyiav57"></script>
-<script src="details.js?v=mxyiav57"></script>
-<script src="details-hu.js?v=mxyiav57"></script>
-<script src="details-en.js?v=mxyiav57"></script>
+<script src="content.js?v=mxyip1bc"></script>
+<script src="i18n.js?v=mxyip1bc"></script>
+<script src="details.js?v=mxyip1bc"></script>
+<script src="details-hu.js?v=mxyip1bc"></script>
+<script src="details-en.js?v=mxyip1bc"></script>
 <script>
 (function () {
   /* nyelv: ?lang= > elmentett > német */
@@ -1321,17 +1351,21 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
       '<div class="res2" aria-live="polite"><div class="r-top"><div><div class="lbl">' + esc(U.ourPrice) + '</div><div class="big" id="cBig">0</div><div class="pct" id="cPct"></div></div>' +
       '<a class="btn" href="#kontakt" id="cGo">' + T('span', 'calc.btn', k.btn) + arrow + '</a></div>' +
       '<div class="vchart" role="img" id="cChart">' + ['hu', 'at', 'de', 'ch'].map(function (l) {
-        return '<div class="vc' + (l === 'hu' ? ' us' : '') + '" data-c="' + l + '"><div class="vb"><i><b class="vv"></b></i></div><span class="vl">' + FLAG[l] + '<span>' + esc(l === 'hu' ? 'Győr' : lands[l]) + '</span></span><span class="vs"></span></div>'; }).join('') + '</div>' +
+        return '<div class="vc' + (l === 'hu' ? ' us' : '') + '" data-c="' + l + '"><div class="vb"><i><b class="vv"></b>' + (l === 'hu' ? '' : '<s class="sv"><span></span></s>') + '<u class="shine"></u></i></div><span class="vl">' + FLAG[l] + '<span>' + esc(l === 'hu' ? 'Győr' : lands[l]) + '</span></span><span class="vs"></span></div>'; }).join('') + '</div>' + '<div class="vleg" aria-hidden="true"><span class="a"><i></i>' + esc(U.legUs || 'Smile Zentrum') + '</span><span class="b"><i></i>' + esc(U.legSave || '') + '</span><span class="c"><i></i>' + esc(U.legLine || '') + '</span></div>' +
       T('p', 'calc.note', k.note, 'note', 0, 'data-ml') + '</div></div>';
     var shown = window._cShown || 0, raf;
     function calcUpd() {
       var tot = { hu: 0, at: 0, de: 0, ch: 0 };
       k.items.forEach(function (x, i) { for (var c in tot) tot[c] += (+x[c] || 0) * window._cq[i]; });
       var max = Math.max(tot.at, tot.de, tot.ch, tot.hu) || 1, us = tot.hu, any = us > 0;
+      var chEl2 = document.getElementById('cChart'); if (chEl2) chEl2.style.setProperty('--us', (any && window._calcSeen ? us / max * 100 : 0) + '%');
       document.querySelectorAll('#cChart .vc').forEach(function (row) {
         var c = row.dataset.c, v = tot[c];
-        row.querySelector('.vv').textContent = fmt(v);
-        row.querySelector('.vb i').style.height = any && window._calcSeen ? Math.max(4, v / max * 100) + '%' : '4%';
+        var grow = any && window._calcSeen, bar = row.querySelector('.vb i'), vv = row.querySelector('.vv');
+        bar.style.height = grow ? Math.max(4, v / max * 100) + '%' : '4%';
+        var from = +(vv.dataset.v || 0), to = grow ? v : 0; vv.dataset.v = to; cancelAnimationFrame(vv._r); var t0 = performance.now();
+        (function cnt(t) { var p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3); vv.textContent = fmt(Math.round(from + (to - from) * e)); if (p < 1) vv._r = requestAnimationFrame(cnt); })(t0);
+        var sv = row.querySelector('.sv'); if (sv) { var part = grow && v > 0 ? (v - us) / v * 100 : 0; sv.style.height = part + '%'; sv.querySelector('span').textContent = grow && v > us ? '−' + fmt(v - us) : ''; sv.classList.toggle('tiny', (v / max) * part < 16); }
         var s = row.querySelector('.vs'); s.textContent = c !== 'hu' && any ? '−' + Math.round((v - us) / v * 100) + ' %' : '';
       });
       $('#cChart').setAttribute('aria-label', ['hu', 'at', 'de', 'ch'].map(function (c) { return (c === 'hu' ? U.us : lands[c]) + ': ' + fmt(tot[c]); }).join(', '));
@@ -1563,7 +1597,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     var TIMG = { allon4: 'behandlung-5', veneers: 'behandlung-8', bleaching: 'behandlung-2', aligner: 'behandlung-7', knochen: 'ct', chirurgie: 'behandlung-3', teleskop: 'labor-3', geschiebe: 'labor-2', steg: 'raum', verschleiss: 'beratung', fuellungen: 'behandlung-4', prophylaxe: 'raum-2' };
     if (!window._loadBody) {
       window._loadBody = function () { if (window._bodyLoading) return; window._bodyLoading = 1;
-        var cs = document.querySelector('script[src*="content.js?v=mxyiav57"]'), v = cs && cs.getAttribute('src').indexOf('?') > -1 ? '?' + cs.getAttribute('src').split('?')[1] : '';
+        var cs = document.querySelector('script[src*="content.js?v=mxyip1bc"]'), v = cs && cs.getAttribute('src').indexOf('?') > -1 ? '?' + cs.getAttribute('src').split('?')[1] : '';
         var sc = document.createElement('script'); sc.src = 'body.js' + v;
         sc.onload = function () { var d0 = document.getElementById('drawer'); if (d0 && d0.open && /^t\//.test(d0.dataset.k || '')) { var dbx = d0.querySelector('.db'), st = dbx ? dbx.scrollTop : 0; window._openDetail('t', d0.dataset.k.slice(2), 1); var dby = d0.querySelector('.db'); if (dby) dby.scrollTop = st; } };
         document.head.appendChild(sc); };
@@ -1642,7 +1676,7 @@ window.SE_SITE = { id: "smile-zentrum-gyor", name: "Smile Zentrum Zahnklinik", a
     document.querySelectorAll('.rv:not(.in)').forEach(function (el) { if (window._rvObs && !SE.edit) window._rvObs.observe(el); else el.classList.add('in'); });
   } };
 </script>
-<script src="engine/se-config.js?v=mxyiav57"></script>
-<script src="engine/se-core.js?v=mxyiav57"></script>
+<script src="engine/se-config.js?v=mxyip1bc"></script>
+<script src="engine/se-core.js?v=mxyip1bc"></script>
 </body>
 </html>
