@@ -31,7 +31,7 @@ window.SE_DEFAULTS = {
     filterGroup: "Fachgebiet filtern", portrait: "Porträt", since: "Im Smile Zentrum seit {y}",
     prevRev: "Vorherige Bewertung", nextRev: "Nächste Bewertung", revOrig: "",
     compare: "Vergleichsangebot anfordern", faqMore: "Ihre Frage ist nicht dabei? Rufen Sie uns gebührenfrei an oder <a href=\"#kontakt\">schreiben Sie uns</a>.",
-    free: "gebührenfrei", hu: "Ungarn", email: "E-Mail", addr: "Adresse", phoneHrs: "Telefonisch erreichbar", route: "Route in Google Maps planen",
+    free: "gebührenfrei", hu: "Ungarn", huRate: "Normaltarif", email: "E-Mail", addr: "Adresse", phoneHrs: "Telefonisch erreichbar", route: "Route in Google Maps planen",
     clinic: "Klinik", contactH: "Kontakt", legal: "Rechtliches", imprint: "Impressum", privacy: "Datenschutz", login: "Login",
     impText: "Firmenbuchnummer, Steuernummer und die zuständige Kammer werden vor der Veröffentlichung ergänzt. Die ausführliche Datenschutzerklärung (DSGVO) erscheint ebenfalls hier.",
     mapBorder: "Grenze AT | HU", mapCap: "Grenze → Smile Zentrum<br>über die Autobahn M1", mapTime: "≈ 30 Min.",
@@ -56,7 +56,7 @@ window.SE_DEFAULTS = {
     quiz: { step: "Frage {n} von {t}", next: "Weiter", back: "Zurück", restart: "Neu starten", send: "Ergebnis an das Team senden", msgIntro: "Mein Implantat-Check:" }
   },
   hero: {
-    kicker: "Zahnklinik in Ungarn · seit 1997",
+    kicker: "Zahnklinik in Győr, Ungarn",
     title: "Ihre Zahnklinik in Ungarn – 30 Minuten nach der Grenze.",
     text: "Qualitativ hochwertige, professionelle zahnärztliche Versorgung zu erschwinglichen Preisen – ausgerichtet auf Patienten aus dem deutschsprachigen Raum. Sorgfältige Beratung, ein Behandlungsplan nach Ihren Wünschen, Zahnersatz aus dem eigenen Labor und 5 Jahre Garantie.",
     btn: "Kostenloses Angebot",
@@ -68,7 +68,7 @@ window.SE_DEFAULTS = {
     route: "Grenze Nickelsdorf → Smile Zentrum",
     routeTime: "ca. 30 Min.",
     stats: [
-      { n: "1997", l: "gegründet in Győr" },
+      { n: "11", l: "eigene Zahntechniker" },
       { n: "12", l: "Behandlungsräume" },
       { n: "5 Jahre", l: "Garantie auf Zahnersatz" },
       { n: "4,9 / 5", l: "Bewertung unserer Patienten" }
@@ -217,7 +217,7 @@ window.SE_DEFAULTS = {
       { key: "kover", name: "Dr. Balázs Kövér", role: "Implantologe, Fachzahnarzt für Mund-Kieferchirurgie, Prothetik", tags: "impl chir proth", img: "assets/foto/dr-kover.webp" },
       { key: "kiss", name: "Dr. Bence Kiss", role: "Implantologe, Fachzahnarzt, ästhetische Zahnheilkunde, Prothetik", tags: "impl aest proth", img: "assets/foto/dr-kiss.webp" },
       { key: "gulyas", name: "Dr. Ádám Gulyás", role: "Implantologe, Fachzahnarzt", tags: "impl", img: "assets/foto/dr-gulyas.webp" },
-      { key: "gaspar", name: "Dr. Hella Gáspár", role: "Fachzahnärztin, ästhetische Zahnheilkunde, Prothetik – seit 1997 im Team", tags: "aest proth", img: "assets/foto/dr-gaspar.webp" },
+      { key: "gaspar", name: "Dr. Hella Gáspár", role: "Fachzahnärztin, ästhetische Zahnheilkunde, Prothetik", tags: "aest proth", img: "assets/foto/dr-gaspar.webp" },
       { key: "bereczki", name: "Dr. Katalin Bereczki", role: "Fachzahnärztin, ästhetische Zahnheilkunde, Prothetik", tags: "aest proth", img: "assets/foto/dr-bereczki.webp" },
       { key: "nagy", name: "Dr. Zsuzsanna Nagy", role: "Fachzahnärztin, ästhetische Zahnheilkunde, Prothetik", tags: "aest proth", img: "assets/foto/dr-nagy.webp" },
       { key: "hargitai", name: "Dr. Máté Hargitai", role: "Fachzahnarzt, Ästhetik & mikroskopische Endodontie", tags: "aest", img: "assets/foto/dr-hargitai.webp" },
@@ -227,7 +227,7 @@ window.SE_DEFAULTS = {
   },
   story: {
     kicker: "Über uns",
-    title: "Seit 1997 in Győr",
+    title: "Unsere Geschichte",
     img: "assets/foto/haus-2.webp", alt: "Das Smile Zentrum in der Bálint Mihály utca 121 in Győr",
     items: [
       { year: "1997", text: "Eröffnung im Frühjahr in einem Familienhaus in Győr – mit einem Team aus acht Personen. Dr. Hella Gáspár ist von Anfang an dabei." },
@@ -397,9 +397,9 @@ window.SE_DEFAULTS = {
     whatsapp: "+36 30 904 1884",
     closed: [{ from: "2026-12-19", to: "2027-01-03" }],
     free: [
-      { land: "Österreich", nr: "0800 28 14 20", tel: "+43800281420" },
-      { land: "Deutschland", nr: "0800 1 82 73 29", tel: "+498001827329" },
-      { land: "Schweiz", nr: "0800 83 76 17", tel: "+41800837617" }
+      { land: "Österreich", nr: "+43 800 28 14 20", tel: "+43800281420" },
+      { land: "Deutschland", nr: "+49 800 1 82 73 29", tel: "+498001827329" },
+      { land: "Schweiz", nr: "+41 800 83 76 17", tel: "+41800837617" }
     ],
     hours: [
       { d: "Montag – Freitag", h: "8:00 – 18:00" },

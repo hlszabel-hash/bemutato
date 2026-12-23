@@ -18,7 +18,7 @@ window.SZ_I18N = {
       filterGroup: "Szakterület szűrése", portrait: "Portré", since: "A Smile Zentrumban {y} óta",
       prevRev: "Előző vélemény", nextRev: "Következő vélemény", revOrig: "Eredeti, német nyelvű vélemények osztrák és német páciensektől.",
       compare: "Összehasonlító ajánlatot kérek", faqMore: "Nem találja a kérdését? Hívjon minket, vagy <a href=\"#kontakt\">írjon nekünk</a>.",
-      free: "ingyenes", hu: "Magyarország", email: "E-mail", addr: "Cím", phoneHrs: "Telefonon elérhető", route: "Útvonal a Google Térképen",
+      free: "ingyenes", hu: "Magyarország", huRate: "normál díjas", email: "E-mail", addr: "Cím", phoneHrs: "Telefonon elérhető", route: "Útvonal a Google Térképen",
       clinic: "Klinika", contactH: "Kapcsolat", legal: "Jogi információk", imprint: "Impresszum", privacy: "Adatvédelem", login: "Belépés",
       impText: "A cégjegyzékszám, az adószám és az illetékes kamara élesítés előtt kerül ide. A részletes adatkezelési tájékoztató (GDPR) is itt jelenik meg.",
       mapBorder: "Határ AT | HU", mapCap: "Határ → Smile Zentrum<br>az M1-es autópályán", mapTime: "≈ 30 perc",
@@ -36,14 +36,14 @@ window.SZ_I18N = {
       quiz: { step: "{n}. kérdés / {t}", next: "Tovább", back: "Vissza", restart: "Újrakezdés", send: "Elküldöm a csapatnak", msgIntro: "Implantátum-teszt eredménye:" }
     },
     hero: {
-      kicker: "Fogászati klinika · 1997 óta",
+      kicker: "Fogászati klinika Győrben",
       title: "Fogászati klinika Győrben – 30 percre a határtól.",
       text: "Praxisfilozófiánk alapja a minőségi fogászati ellátás, elérhető áron. Gondos tájékoztatás, személyre szabott kezelési terv, saját fogtechnikai labor és 5 év garancia.",
       btn: "Ingyenes árajánlat", btn2: "Megtakarítás kiszámítása",
       alt: "A Smile Zentrum üvegtetős váróterme türkiz fotelekkel és növényekkel",
       alt2: "A Smile Zentrum kétszintes épülete Győrben",
       route: "Határ (Hegyeshalom) → Smile Zentrum", routeTime: "kb. 30 perc",
-      stats: [{ l: "alapítás Győrben" }, { l: "kezelőhelyiség" }, { n: "5 év", l: "garancia a fogpótlásra" }, { l: "pácienseink értékelése" }]
+      stats: [{ l: "saját fogtechnikus" }, { l: "kezelőhelyiség" }, { n: "5 év", l: "garancia a fogpótlásra" }, { l: "pácienseink értékelése" }]
     },
     usp: ["Német nyelvű ellátás", "Saját labor 11 fogtechnikussal", "5 év garancia", "Ingyenes reptéri transzfer", "Ugyanaz a pénztári támogatás, mint otthon", "Nobel Biocare, Camlog és Cortex implantátumok"],
     calc: {
@@ -146,7 +146,7 @@ window.SZ_I18N = {
         { name: "Dr. Kövér Balázs", role: "Implantológus, szájsebész szakorvos, fogpótlás" },
         { name: "Dr. Kiss Bence", role: "Implantológus, szakorvos, esztétikai fogászat, fogpótlás" },
         { name: "Dr. Gulyás Ádám", role: "Implantológus, szakorvos" },
-        { name: "Dr. Gáspár Hella", role: "Szakorvos, esztétikai fogászat, fogpótlás – 1997 óta a csapatban" },
+        { name: "Dr. Gáspár Hella", role: "Szakorvos, esztétikai fogászat, fogpótlás" },
         { name: "Dr. Bereczki Katalin", role: "Szakorvos, esztétikai fogászat, fogpótlás" },
         { name: "Dr. Nagy Zsuzsanna", role: "Szakorvos, esztétikai fogászat, fogpótlás" },
         { name: "Dr. Hargitai Máté", role: "Szakorvos, esztétikai fogászat és mikroszkópos gyökérkezelés" },
@@ -155,7 +155,7 @@ window.SZ_I18N = {
       ]
     },
     story: {
-      kicker: "Rólunk", title: "1997 óta Győrben",
+      kicker: "Rólunk", title: "Történetünk",
       alt: "A Smile Zentrum a győri Bálint Mihály utca 121. alatt",
       items: [
         { text: "Megnyitás tavasszal egy győri családi házban, nyolcfős csapattal. Dr. Gáspár Hella kezdettől velünk van." },
@@ -258,7 +258,7 @@ window.SZ_I18N = {
       filterGroup: "Filter by specialty", portrait: "Portrait of", since: "At Smile Zentrum since {y}",
       prevRev: "Previous review", nextRev: "Next review", revOrig: "Original reviews in German by our patients from Austria and Germany.",
       compare: "Request a comparison quote", faqMore: "Your question isn’t here? Call us free of charge or <a href=\"#kontakt\">write to us</a>.",
-      free: "toll-free", hu: "Hungary", email: "Email", addr: "Address", phoneHrs: "Phone hours", route: "Plan route in Google Maps",
+      free: "toll-free", hu: "Hungary", huRate: "standard rate", email: "Email", addr: "Address", phoneHrs: "Phone hours", route: "Plan route in Google Maps",
       clinic: "Clinic", contactH: "Contact", legal: "Legal", imprint: "Legal notice", privacy: "Privacy", login: "Login",
       impText: "Company registration number, tax number and the competent chamber will be added before publication. The full privacy policy (GDPR) will also appear here.",
       mapBorder: "Border AT | HU", mapCap: "Border → Smile Zentrum<br>via the M1 motorway", mapTime: "≈ 30 min",
@@ -276,14 +276,14 @@ window.SZ_I18N = {
       quiz: { step: "Question {n} of {t}", next: "Next", back: "Back", restart: "Start again", send: "Send result to the team", msgIntro: "My implant check:" }
     },
     hero: {
-      kicker: "Dental clinic in Hungary · since 1997",
+      kicker: "Dental clinic in Győr, Hungary",
       title: "Your dental clinic in Hungary – 30 minutes from the border.",
       text: "High-quality, professional dental care at affordable prices, focused on patients from abroad. Careful advice, a treatment plan tailored to you, dentures from our own lab and a 5-year guarantee.",
       btn: "Free quote", btn2: "Calculate savings",
       alt: "Waiting area of Smile Zentrum with glass roof, turquoise armchairs and plants",
       alt2: "The two-storey Smile Zentrum building in Győr",
       route: "Nickelsdorf border → Smile Zentrum", routeTime: "approx. 30 min",
-      stats: [{ l: "founded in Győr" }, { l: "treatment rooms" }, { n: "5 years", l: "guarantee on restorations" }, { l: "patient rating" }]
+      stats: [{ l: "in-house dental technicians" }, { l: "treatment rooms" }, { n: "5 years", l: "guarantee on restorations" }, { l: "patient rating" }]
     },
     usp: ["German-speaking care", "Own lab with 11 technicians", "5-year guarantee", "Free airport transfer", "Same insurance subsidy as at home", "Nobel Biocare, Camlog and Cortex implants"],
     calc: {
@@ -386,7 +386,7 @@ window.SZ_I18N = {
         { role: "Implantologist, oral surgeon, prosthodontics" },
         { role: "Implantologist, specialist dentist, aesthetic dentistry, prosthodontics" },
         { role: "Implantologist, specialist dentist" },
-        { role: "Specialist dentist, aesthetic dentistry, prosthodontics – on the team since 1997" },
+        { role: "Specialist dentist, aesthetic dentistry, prosthodontics" },
         { role: "Specialist dentist, aesthetic dentistry, prosthodontics" },
         { role: "Specialist dentist, aesthetic dentistry, prosthodontics" },
         { role: "Specialist dentist, aesthetics & microscope-assisted root canal treatment" },
@@ -395,7 +395,7 @@ window.SZ_I18N = {
       ]
     },
     story: {
-      kicker: "About us", title: "In Győr since 1997",
+      kicker: "About us", title: "Our story",
       alt: "Smile Zentrum at Bálint Mihály utca 121 in Győr",
       items: [
         { text: "Opened in spring in a family house in Győr with a team of eight. Dr. Hella Gáspár has been there from day one." },
