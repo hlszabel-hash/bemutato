@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tolnai Édesem – Cukrászda és Pékség</title>
+<meta name="description" content="Pékáru, sütemények, reggelik és kávé Tolnán, minden nap 21 óráig.">
+<meta name="theme-color" content="#a8576a">
+<link rel="icon" href="assets/kepek/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Tolnai Édesem – Cukrászda és Pékség","telephone":"+36304185748","email":"edesem.tolna@gmail.com","logo":"assets/kepek/logo.jpg",
+ "openingHours":["Mo-Fr 06:00-21:00","Sa-Su 07:00-21:00"],
+ "address":{"@type":"PostalAddress","streetAddress":"Alkotmány utca 22.","postalCode":"7130","addressLocality":"Tolna","addressCountry":"HU"}}
+</script>
+<style>
+  :root{--acc:var(--t-accent,#a8576a);--bg:var(--t-bg,#fbf8f6);--dark:var(--t-dark,#3c3a3d);--ink:#2f2d30;--mute:#77717a;--line:#e9e2e2;--rose:#f4e4e6;
+    --sky:#fdf3e1;--disp:"Bodoni Moda",Didot,serif;--sans:"Figtree",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:74px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.03rem/1.65 var(--sans)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .wrap{width:min(1160px,100% - 40px);margin:0 auto}
+  h1,h2,h3{font-family:var(--disp);font-weight:500;line-height:1.04;margin:0 0 .45em}
+  h1 em,h2 em{color:var(--acc)}
+  h2{font-size:clamp(2.2rem,4.8vw,3.6rem)}
+  .k{font:800 .74rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin:0 0 1rem}
+  .lead{color:var(--mute);max-width:56ch}
+  .btn{display:inline-flex;align-items:center;font:800 .93rem/1 var(--sans);padding:1rem 1.5rem;border-radius:12px;text-decoration:none;border:1.5px solid var(--dark);color:var(--dark);background:transparent;cursor:pointer}
+  .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+  section{padding:clamp(4rem,8vw,6.5rem) 0}
+  .top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:1.4rem;height:74px}
+  .brand{margin-right:auto;display:flex;align-items:center;gap:.7rem;text-decoration:none;font:500 1.3rem var(--disp)}
+  .brand img{width:48px;height:48px;border-radius:50%}
+  .nav{display:flex;gap:1.5rem}
+  .nav a{text-decoration:none;font-weight:600}
+  .nav a:hover{color:var(--acc)}
+  .live{font:800 .78rem var(--sans);padding:.45rem .8rem;border-radius:999px;background:#e4f3e7;color:#1f6b38;white-space:nowrap}
+  .live.off{background:#f6e3e3;color:#8a2a2a}
+  .mtoggle{display:none;width:46px;height:46px;border:1.5px solid var(--dark);border-radius:12px;background:none;cursor:pointer}
+  /* hero: „napív” – félkör alakú égbolt-ív, rajta a napszakok, alatta tipográfia; mellette álló kép */
+  .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .hero h1{font-size:clamp(2.8rem,6.6vw,5.4rem)}
+  .hero .t{color:var(--mute);font-size:1.1rem;max-width:46ch;margin:0 0 1.8rem}
+  .btns{display:flex;flex-wrap:wrap;gap:.8rem}
+  .arc{position:relative;aspect-ratio:1/1.12;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--sky)}
+  .arc img{width:100%;height:100%;object-fit:cover}
+  .arc .clock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;border-radius:999px;padding:.55rem 1rem;font:800 .85rem var(--sans);box-shadow:0 8px 20px rgba(0,0,0,.12);white-space:nowrap}
+  /* napszak-választó: vízszintes idősáv 6–21 */
+  .dy{background:var(--rose)}
+  .bar{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:2rem 0 2.2rem;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#fde7c3,#fbd6b0 30%,#f2c2c9 60%,#5a4f6e)}
+  .bar button{font:700 .95rem var(--sans);padding:1.2rem .6rem;border:0;background:transparent;cursor:pointer;color:var(--ink);border-right:1px solid rgba(255,255,255,.6)}
+  .bar button:last-child{color:#fff;border-right:0}
+  .bar button small{display:block;font-weight:400;opacity:.8}
+  .bar button[aria-pressed="true"]{background:rgba(255,255,255,.75);color:var(--ink)}
+  .now{position:absolute;top:0;bottom:0;width:3px;background:var(--acc);pointer-events:none}
+  .now::after{content:"most";position:absolute;top:4px;left:6px;font:800 .7rem var(--sans);color:var(--acc)}
+  .slot{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,3rem);align-items:center;background:#fff;border-radius:22px;padding:clamp(1.2rem,3vw,2rem)}
+  .slot img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+  .slot h3{font-size:clamp(1.6rem,3vw,2.2rem)}
+  .slot .tm{font:800 .8rem var(--sans);letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+  /* ünnepre: listás „árcédulák” */
+  .fs .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:2rem}
+  .tag{border:1.5px solid var(--dark);border-radius:14px 14px 14px 0;padding:1.4rem;background:#fff;position:relative}
+  .tag::before{content:"";position:absolute;top:14px;right:14px;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--dark)}
+  .tag h3{font-size:1.4rem}
+  .tag p{margin:0;color:var(--mute);font-size:.95rem}
+  /* képek: 3 oszlopos, eltolt sorok */
+  .gl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:2rem}
+  .gl figure{margin:0}
+  .gl figure:nth-child(3n+2){transform:translateY(36px)}
+  .gl img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
+  .gl figcaption{font:italic 500 1.05rem var(--disp);margin-top:.5rem}
+  .ctc{background:var(--dark);color:#e8e2e4}
+  .ctc h2{color:#fff}
+  .ctc .lead,.ctc .k{color:#bdb5ba}
+  .ctc .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem)}
+  .hrs{font:500 1.3rem/1.4 var(--disp);color:#fff;margin:1.2rem 0}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem;margin:1.4rem 0}
+  dt{font-weight:800}
+  dd{margin:0}
+  form{background:#fff;color:var(--ink);padding:clamp(1.4rem,3vw,2.2rem);border-radius:22px}
+  label{display:block;font-weight:800;font-size:.88rem;margin:0 0 1rem}
+  form input,form textarea{display:block;width:100%;margin-top:.4rem;padding:.85rem .9rem;border:1.5px solid var(--line);background:var(--bg);font:400 1rem var(--sans);border-radius:12px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .hp{position:absolute;left:-9999px}
+  footer{background:#2a282b;color:#bdb5ba;padding:3rem 0 5rem}
+  footer .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem}
+  footer .lg{width:84px;height:84px;border-radius:50%;margin-bottom:1rem}
+  footer iframe{width:100%;height:240px;border:0;border-radius:14px}
+  .callbar{display:none}
+  @media (max-width:900px){
+    .nav{display:none;position:absolute;top:74px;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem 20px;border-bottom:1px solid var(--line)}
+    .top.open .nav{display:flex}
+    .mtoggle{display:block}
+    .hero .grid,.slot,.ctc .grid,footer .wrap{grid-template-columns:1fr}
+    .bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .fs .grid{grid-template-columns:1fr}
+    .gl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .gl figure:nth-child(3n+2){transform:none}
+    .row2{grid-template-columns:1fr}
+    .live{display:none}
+    .callbar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--acc);color:#fff;text-align:center;padding:1rem;font-weight:800;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Tolnai &#201;desem</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="assets/kepek/logo.jpg" alt="Tolnai Édesem logó"><span>Tolnai Édesem</span></a>
+  <nav class="nav" id="nav" aria-label="Fő menü"></nav>
+  <span class="live" id="live"></span>
+  <button class="mtoggle" id="mtoggle" aria-label="Menü" aria-expanded="false">☰</button>
+</div></header>
+<main>
+  <section class="hero" id="top"><div class="wrap grid">
+    <div id="heroTxt"></div>
+    <div class="arc"><img src="assets/kepek/uzlet.jpg" alt="Az Édesem cukrászda és pékség belső tere a pultokkal" fetchpriority="high"><span class="clock" id="clock"></span></div>
+  </div></section>
+  <section class="dy" id="napszak"><div class="wrap">
+    <div id="dTxt"></div>
+    <div class="bar" id="bar"></div>
+    <div class="slot" id="slot" aria-live="polite"></div>
+  </div></section>
+  <section class="fs" id="unnep"><div class="wrap">
+    <div id="fTxt"></div>
+    <div class="grid" id="tags"></div>
+  </div></section>
+  <section id="kepek" style="padding-bottom:calc(clamp(4rem,8vw,6.5rem) + 36px)"><div class="wrap">
+    <div id="gTxt"></div>
+    <div class="gl" id="gl"></div>
+  </div></section>
+  <section class="ctc" id="kapcsolat"><div class="wrap grid">
+    <div id="ctTxt"></div>
+    <form data-se-form aria-label="Rendelés a Tolnai Édesemtől">
+      <div class="row2">
+        <label>Név<input name="name" autocomplete="name" required></label>
+        <label>Telefon vagy e-mail<input name="contact" required></label>
+      </div>
+      <label>Mit, mennyit, mikorra?<textarea id="fMsg" name="message" rows="6" required placeholder="pl. 2 mákos és 1 diós bejgli, dec. 23. délelőtt"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn p">Elküldöm</button>
+      <p class="se-form-status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#kapcsolat">Hívás</a>
+<script src="content.js?v=mxzz0x1c"></script>
+<script>
+var SLOT = null;
+function hourNow() { var d = new Date(); return d.getHours() + d.getMinutes() / 60; }
+function isOpen() { var d = new Date(), h = hourNow(), we = d.getDay() === 0 || d.getDay() === 6; return h >= (we ? 7 : 6) && h < 21; }
+function slotFor(h) { return h < 10.5 ? 0 : h < 15 ? 1 : h < 18 ? 2 : 3; }
+window.SE_SITE = { id: "edesem-tolna", name: "Tolnai Édesem", logo: "assets/kepek/logo.jpg", accent: "#a8576a", demoBadge: true,
+  zoom: ".gl img, .slot img",
+  themeFields: [
+    { key: "accent", label: "Rózsa (kiemelés)", def: "#a8576a" },
+    { key: "bg", label: "Háttér", def: "#fbf8f6" },
+    { key: "dark", label: "Grafit", def: "#3c3a3d" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, LI = SE.LI, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
+    var c = d.contact, h = d.hero, o = isOpen();
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), top = document.querySelector('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var op = top.classList.toggle('open'); tg.setAttribute('aria-expanded', op); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone;
+    $('live').textContent = o ? '● Most nyitva · 21:00-ig' : '● Most zárva';
+    $('live').className = 'live' + (o ? '' : ' off');
+    var nd = new Date(); $('clock').textContent = (o ? 'Nyitva – ' : 'Zárva – ') + nd.getHours() + ':' + ('0' + nd.getMinutes()).slice(-2);
+
+    $('heroTxt').innerHTML = T('p', 'hero.kicker', h.kicker, 'k') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 't', 0, 'data-ml') +
+      '<div class="btns"><a class="btn p" href="#napszak">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn" href="#kapcsolat">' + T('span', 'hero.btn2', h.btn2) + '</a></div>';
+
+    var y = d.day; if (SLOT == null) SLOT = slotFor(hourNow());
+    $('dTxt').innerHTML = T('p', 'day.kicker', y.kicker, 'k') + T('h2', 'day.title', y.title, '', 1);
+    function day() {
+      var hN = hourNow(), pos = Math.max(0, Math.min(1, (hN - 6) / 15));
+      $('bar').innerHTML = y.slots.map(function (s, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (SLOT === i) + '">' + esc(s.label) + '<small>' + esc(s.time) + '</small></button>'; }).join('') +
+        (hN >= 6 && hN < 21 ? '<span class="now" style="left:' + (pos * 100) + '%"></span>' : '');
+      var s = y.slots[SLOT], q = 'day.slots.' + SLOT;
+      $('slot').innerHTML = '<div><p class="tm">' + esc(s.time) + '</p>' + T('h3', q + '.h', s.h) + T('p', q + '.p', s.p, 'lead', 0, 'data-ml') + '</div>' + SE.IMG(q + '.src', s.src, s.h);
+    }
+    $('bar').onclick = function (e) { var b = e.target.closest('button'); if (b) { SLOT = +b.dataset.i; day(); } };
+    day();
+
+    var f = d.feast;
+    $('fTxt').innerHTML = T('p', 'feast.kicker', f.kicker, 'k') + T('h2', 'feast.title', f.title, '', 1);
+    $('tags').innerHTML = f.items.map(function (x, i) { var q = 'feast.items.' + i; return '<div class="tag"' + LI('feast.items', i) + '>' + T('h3', q + '.h', x.h) + T('p', q + '.p', x.p) + '</div>'; }).join('');
+
+    var g = d.gallery;
+    $('gTxt').innerHTML = T('p', 'gallery.kicker', g.kicker, 'k') + T('h2', 'gallery.title', g.title, '', 1);
+    $('gl').setAttribute('data-gallery', 'gallery.items');
+    $('gl').innerHTML = g.items.map(function (x, i) { var q = 'gallery.items.' + i; return '<figure' + LI('gallery.items', i) + '>' + SE.IMG(q + '.src', x.src, x.t) + T('figcaption', q + '.t', x.t) + '</figure>'; }).join('');
+
+    $('ctTxt').innerHTML = T('p', 'contact.kicker', c.kicker, 'k') + T('h2', 'contact.title', c.title, '', 1) + T('p', 'contact.hours', c.hours, 'hrs') + T('p', 'contact.text', c.text, 'lead', 0, 'data-ml') +
+      '<dl><dt>Cím</dt><dd>' + T('span', 'contact.address', c.address) + '</dd><dt>Telefon</dt><dd><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a></dd>' +
+      '<dt>E-mail</dt><dd><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></dd></dl>';
+    var src = 'https://www.google.com/maps?q=' + encodeURIComponent(c.mapq) + '&output=embed';
+    $('foot').innerHTML = '<div><img class="lg" src="assets/kepek/logo.jpg" alt="Tolnai Édesem"><p>' + T('span', 'footer.text', d.footer.text) + '</p><p>' + esc(c.address) + '<br>' + esc(c.phone) + '</p>' +
+      '<p><a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.mapq) + '" target="_blank" rel="noopener">Útvonalterv →</a> · <a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Facebook</a></p>' +
+      '<p style="font-size:.85rem">© ' + new Date().getFullYear() + ' · <a href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></p></div>' +
+      '<div><iframe title="Térkép: Tolnai Édesem" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
+  } };
+</script>
+<script src="engine/se-config.js?v=mxzz0x1c"></script>
+<script src="engine/se-core.js?v=mxzz0x1c"></script>
+</body>
+</html>
