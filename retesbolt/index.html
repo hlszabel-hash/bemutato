@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Füredi Rétesbolt – Balatonfüred</title>
+<meta name="description" content="Saját készítésű, helyben sütött friss rétesek Balatonfüreden, 1998 óta.">
+<meta name="theme-color" content="#17324a">
+<link rel="icon" href="assets/kepek/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Commissioner:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Füredi Rétesbolt","telephone":"+36209166543","email":"furediretesbolt@gmail.com","foundingDate":"1998","logo":"assets/kepek/logo.jpg",
+ "address":{"@type":"PostalAddress","streetAddress":"Petőfi Sándor u. 19.","postalCode":"8230","addressLocality":"Balatonfüred","addressCountry":"HU"}}
+</script>
+<style>
+  :root{--acc:var(--t-accent,#d9822b);--bg:var(--t-bg,#fdf8ee);--dark:var(--t-dark,#17324a);--ink:#1e2a33;--mute:#5d6870;--line:#eadfca;--lake:#2b8c96;--crust:#f2cf8f;
+    --disp:"Bree Serif",Georgia,serif;--sans:"Commissioner",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:74px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.06rem/1.65 var(--sans)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .wrap{width:min(1160px,100% - 40px);margin:0 auto}
+  h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0 0 .45em}
+  h1 em,h2 em{font-style:normal;color:var(--acc)}
+  h2{font-size:clamp(2.1rem,4.4vw,3.2rem)}
+  .k{font:800 .76rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--lake);margin:0 0 1rem}
+  .lead{color:var(--mute);max-width:56ch}
+  .btn{display:inline-flex;align-items:center;font:800 .95rem/1 var(--sans);padding:1rem 1.5rem;border-radius:10px;text-decoration:none;border:2px solid var(--dark);color:var(--dark);background:transparent;cursor:pointer}
+  .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+  section{padding:clamp(4rem,8vw,6.5rem) 0}
+  /* réteg-vonalak: a leveles tészta rétegei, mint szekcióelválasztó */
+  .layers{height:22px;background:repeating-linear-gradient(180deg,var(--crust) 0 3px,#fff6e3 3px 6px);border-top:2px solid #c9974e;border-bottom:2px solid #c9974e}
+  .top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:1.4rem;height:74px}
+  .brand{margin-right:auto;display:flex;align-items:center;gap:.7rem;text-decoration:none;font:400 1.3rem var(--disp)}
+  .brand img{width:54px;height:54px;border-radius:50%;mix-blend-mode:multiply}
+  .nav{display:flex;gap:1.4rem}
+  .nav a{text-decoration:none;font:600 .94rem var(--sans)}
+  .nav a:hover{color:var(--acc)}
+  .mtoggle{display:none;width:46px;height:46px;border:2px solid var(--dark);border-radius:10px;background:none;cursor:pointer}
+  /* hero: nagy, középre zárt tipográfia, alatta teljes szélességű vízszintes rétes-sáv (tálca-fotó), rajta a kerek valódi logó */
+  .hero{padding:clamp(3rem,6vw,5rem) 0 0;text-align:center}
+  .hero h1{font-size:clamp(2.8rem,6.4vw,5.4rem);max-width:15ch;margin-left:auto;margin-right:auto}
+  .hero .t{color:var(--mute);max-width:58ch;margin:0 auto 1.8rem}
+  .btns{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+  .band{position:relative;margin-top:clamp(2.5rem,5vw,4rem)}
+  .band img{width:100%;height:clamp(240px,32vw,420px);object-fit:cover}
+  .band .lg{position:absolute;left:50%;top:0;width:clamp(110px,13vw,160px);height:auto;transform:translate(-50%,-50%);border-radius:50%;background:#fff;padding:6px;box-shadow:0 14px 30px -12px rgba(23,50,74,.5)}
+  /* ízek: hat "felirat-tábla" a tálca címkéi mintájára */
+  .fl .tags{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2rem}
+  .fl .tag{background:#fff;border:2px solid var(--dark);border-radius:6px;padding:1.1rem 1.2rem;position:relative}
+  .fl .tag::after{content:"";position:absolute;right:12px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--crust);border:2px solid #c9974e}
+  .fl .tag h3{font-size:1.4rem;margin:0 0 .2rem}
+  .fl .tag p{margin:0;color:var(--mute);font-size:.95rem}
+  .note{font-size:.86rem;color:var(--mute);margin-top:1rem}
+  /* rétescsomag */
+  .pk{background:var(--dark);color:#e7eef3}
+  .pk h2{color:#fff}
+  .pk .lead{color:#aebfcc}
+  .pk .k{color:var(--crust)}
+  .pk .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  .rows{margin-top:1.6rem;border-top:1px solid #34506a}
+  .row{display:flex;align-items:center;gap:1rem;padding:.75rem 0;border-bottom:1px solid #34506a}
+  .row b{flex:1;font:400 1.15rem var(--disp)}
+  .row button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--crust);background:transparent;color:#fff;font:800 1.2rem var(--sans);cursor:pointer}
+  .row output{min-width:2.2ch;text-align:center;font:800 1.2rem var(--sans)}
+  .box{background:var(--bg);color:var(--ink);border-radius:14px;padding:1.6rem;position:sticky;top:96px}
+  .box h3{font-size:1.5rem}
+  .strip{display:flex;flex-wrap:wrap;gap:4px;min-height:34px;margin:1rem 0}
+  .strip i{width:30px;height:16px;border-radius:4px;background:repeating-linear-gradient(90deg,#e9b66a 0 5px,#f6dca7 5px 8px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+  .box .tot{font:800 2.2rem/1 var(--sans)}
+  .box p{color:var(--mute);margin:.4rem 0 1.2rem}
+  .pk .note{color:#8fa5b5}
+  /* sósak */
+  .sl .two{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:2rem}
+  .sl .c{position:relative;border-radius:14px;overflow:hidden}
+  .sl img{width:100%;height:360px;object-fit:cover}
+  .sl .c div{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(253,248,238,.95);padding:1rem 1.2rem;border-radius:10px}
+  .sl h3{font-size:1.35rem;margin:0}
+  .sl p{margin:.1rem 0 0;color:var(--mute)}
+  /* bolt */
+  .sh{background:#fff;border-top:1px solid var(--line)}
+  .sh .grid{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .sh .gl{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:200px;gap:10px}
+  .sh figure{margin:0;position:relative;overflow:hidden;border-radius:10px}
+  .sh figure:first-child{grid-row:span 2}
+  .sh figure:nth-child(4){grid-column:span 2}
+  .sh img{width:100%;height:100%;object-fit:cover}
+  .sh figcaption{position:absolute;left:8px;bottom:8px;background:var(--dark);color:#fff;font:600 .78rem var(--sans);padding:.3rem .6rem;border-radius:6px}
+  .yr{display:inline-flex;align-items:baseline;gap:.6rem;margin-top:1rem;font:400 3.6rem/1 var(--disp);color:var(--acc)}
+  .yr small{font:800 .8rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+  .ctc .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem)}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem;margin:1.4rem 0}
+  dt{font:800 .88rem var(--sans)}
+  dd{margin:0}
+  form{background:#fff;padding:clamp(1.4rem,3vw,2.2rem);border-radius:14px;border:2px solid var(--dark)}
+  label{display:block;font:800 .88rem var(--sans);margin:0 0 1rem}
+  form input,form textarea{display:block;width:100%;margin-top:.4rem;padding:.85rem .9rem;border:1.5px solid var(--line);background:var(--bg);font:400 1rem var(--sans);border-radius:8px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .hp{position:absolute;left:-9999px}
+  footer{background:var(--dark);color:#aebfcc;padding:3rem 0 5rem}
+  footer .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem}
+  footer .nm{display:flex;align-items:center;gap:.9rem;font:400 1.6rem var(--disp);color:#fff;margin:0 0 .6rem}
+  footer .nm img{width:72px;height:72px;border-radius:50%;background:#fff}
+  footer iframe{width:100%;height:240px;border:0;border-radius:12px}
+  .callbar{display:none}
+  @media (max-width:900px){
+    .nav{display:none;position:absolute;top:74px;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem 20px;border-bottom:1px solid var(--line)}
+    .top.open .nav{display:flex}
+    .mtoggle{display:block}
+    .fl .tags{grid-template-columns:1fr 1fr}
+    .pk .grid,.sl .two,.sh .grid,.ctc .grid,footer .wrap{grid-template-columns:1fr}
+    .box{position:static}
+    .sl img{height:260px}
+    .sh .gl{grid-auto-rows:150px}
+    .row2{grid-template-columns:1fr}
+    .callbar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--acc);color:#fff;text-align:center;padding:1rem;font:800 1rem var(--sans);text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>F&#252;redi R&#233;tesbolt</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="assets/kepek/logo.jpg" alt="">Füredi Rétesbolt</a>
+  <nav class="nav" id="nav" aria-label="Fő menü"></nav>
+  <button class="mtoggle" id="mtoggle" aria-label="Menü" aria-expanded="false">☰</button>
+</div></header>
+<main>
+  <section class="hero" id="top">
+    <div class="wrap" id="heroTxt"></div>
+    <div class="band"><img src="assets/kepek/talca.jpg" alt="Frissen sült rétesek tálcán, ízcímkékkel" fetchpriority="high"><img class="lg" src="assets/kepek/logo.jpg" alt="Füredi Rétesbolt – anno 1998 (logó)"></div>
+    <div class="layers" aria-hidden="true"></div>
+  </section>
+  <section class="fl" id="izek"><div class="wrap">
+    <div id="fTxt"></div>
+    <div class="tags" id="tags"></div>
+    <p class="note" id="fNote"></p>
+  </div></section>
+  <section class="pk" id="csomag"><div class="wrap grid">
+    <div><div id="pTxt"></div><div class="rows" id="rows"></div><p class="note" id="pNote"></p></div>
+    <div class="box" id="box" aria-live="polite"></div>
+  </div></section>
+  <section class="sl" id="sosak"><div class="wrap">
+    <div id="sTxt"></div>
+    <div class="two" id="two"></div>
+  </div></section>
+  <div class="layers" aria-hidden="true"></div>
+  <section class="sh" id="bolt"><div class="wrap grid">
+    <div><div id="bTxt"></div><div class="yr">1998<small>óta sütjük</small></div></div>
+    <div class="gl" id="bgl"></div>
+  </div></section>
+  <section class="ctc" id="kapcsolat"><div class="wrap grid">
+    <div id="ctTxt"></div>
+    <form data-se-form aria-label="Rendelés a Füredi Rétesbolttól">
+      <div class="row2">
+        <label>Név<input name="name" autocomplete="name" required></label>
+        <label>Telefon vagy e-mail<input name="contact" required></label>
+      </div>
+      <label>Mit és mikorra?<textarea id="fMsg" name="message" rows="6" required placeholder="pl. 6 szelet meggyes-mákos, 6 túrós szombat 10-re"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn p">Elküldöm</button>
+      <p class="se-form-status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#kapcsolat">Hívás</a>
+<script src="content.js?v=my1ev5li"></script>
+<script>
+var RP = {};
+window.SE_SITE = { id: "furedi-retesbolt-balatonfured", name: "Füredi Rétesbolt", accent: "#d9822b", demoBadge: true, logo: "assets/kepek/logo.jpg",
+  zoom: ".sh img, .sl img",
+  themeFields: [
+    { key: "accent", label: "Aranybarna (kiemelés)", def: "#d9822b" },
+    { key: "bg", label: "Háttér", def: "#fdf8ee" },
+    { key: "dark", label: "Balaton-kék (sötét)", def: "#17324a" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, LI = SE.LI, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
+    var c = d.contact, h = d.hero;
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), top = document.querySelector('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var op = top.classList.toggle('open'); tg.setAttribute('aria-expanded', op); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone;
+
+    $('heroTxt').innerHTML = T('p', 'hero.kicker', h.kicker, 'k') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 't', 0, 'data-ml') +
+      '<div class="btns"><a class="btn p" href="#csomag">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn" href="#izek">' + T('span', 'hero.btn2', h.btn2) + '</a></div>';
+
+    var f = d.flavors;
+    $('fTxt').innerHTML = T('p', 'flavors.kicker', f.kicker, 'k') + T('h2', 'flavors.title', f.title, '', 1);
+    $('fNote').innerHTML = T('span', 'flavors.note', f.note);
+    $('tags').innerHTML = f.items.map(function (x, i) { var q = 'flavors.items.' + i; return '<div class="tag"' + LI('flavors.items', i) + '>' + T('h3', q + '.h', x.h) + T('p', q + '.p', x.p) + '</div>'; }).join('');
+
+    /* rétescsomag: ízenként +/- szelet → csomag-összesítő */
+    var p = d.pack;
+    $('pTxt').innerHTML = T('p', 'pack.kicker', p.kicker, 'k') + T('h2', 'pack.title', p.title, '', 1) + T('p', 'pack.text', p.text, 'lead', 0, 'data-ml');
+    $('pNote').innerHTML = T('span', 'pack.note', p.note);
+    if (!Object.keys(RP).length) { RP[2] = 4; RP[1] = 2; }
+    function pack() {
+      $('rows').innerHTML = f.items.map(function (x, i) { return '<div class="row"><b>' + esc(x.h) + '</b><button type="button" data-i="' + i + '" data-v="-1" aria-label="Kevesebb ' + esc(x.h) + '">−</button><output>' + (RP[i] || 0) + '</output><button type="button" data-i="' + i + '" data-v="1" aria-label="Több ' + esc(x.h) + '">+</button></div>'; }).join('');
+      var tot = 0, parts = []; f.items.forEach(function (x, i) { var n = RP[i] || 0; if (n) { tot += n; parts.push(n + ' ' + x.h.toLowerCase()); } });
+      var people = Math.max(1, Math.round(tot / 1.5));
+      $('box').innerHTML = '<h3>A csomagod</h3><div class="strip">' + new Array(Math.min(tot, 40) + 1).join('<i></i>') + '</div><div class="tot">' + tot + ' szelet</div>' +
+        '<p>' + (tot ? esc(parts.join(', ')) + ' – kb. ' + people + ' főnek elég.' : 'Még üres – adj hozzá ízeket!') + '</p><a class="btn p" href="#kapcsolat" id="pGo">Ezt kérem</a>';
+      $('pGo').onclick = function () { $('fMsg').value = 'Rétescsomag: ' + (parts.join(', ') || '…') + ' (' + tot + ' szelet). Átvétel: '; };
+    }
+    $('rows').onclick = function (e) { var b = e.target.closest('button'); if (b) { var i = +b.dataset.i; RP[i] = Math.max(0, Math.min(30, (RP[i] || 0) + (+b.dataset.v))); pack(); } };
+    pack();
+
+    var s = d.salty;
+    $('sTxt').innerHTML = T('p', 'salty.kicker', s.kicker, 'k') + T('h2', 'salty.title', s.title, '', 1);
+    $('two').innerHTML = s.items.map(function (x, i) { var q = 'salty.items.' + i; return '<div class="c"' + LI('salty.items', i) + '>' + SE.IMG(q + '.src', x.src, x.h) + '<div>' + T('h3', q + '.h', x.h) + T('p', q + '.p', x.p) + '</div></div>'; }).join('');
+
+    var b = d.shop;
+    $('bTxt').innerHTML = T('p', 'shop.kicker', b.kicker, 'k') + T('h2', 'shop.title', b.title, '', 1) + T('p', 'shop.text', b.text, 'lead', 0, 'data-ml');
+    $('bgl').setAttribute('data-gallery', 'shop.items');
+    $('bgl').innerHTML = b.items.map(function (y, i) { var q = 'shop.items.' + i; return '<figure' + LI('shop.items', i) + '>' + SE.IMG(q + '.src', y.src, y.t) + T('figcaption', q + '.t', y.t) + '</figure>'; }).join('');
+
+    $('ctTxt').innerHTML = T('p', 'contact.kicker', c.kicker, 'k') + T('h2', 'contact.title', c.title, '', 1) + T('p', 'contact.text', c.text, 'lead', 0, 'data-ml') +
+      '<dl><dt>Cím</dt><dd>' + T('span', 'contact.address', c.address) + '</dd><dt>Telefon</dt><dd><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a></dd>' +
+      '<dt>E-mail</dt><dd><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></dd></dl>';
+    var src = 'https://www.google.com/maps?q=' + encodeURIComponent(c.mapq) + '&output=embed';
+    $('foot').innerHTML = '<div><p class="nm"><img src="assets/kepek/logo.jpg" alt="Füredi Rétesbolt logó">Füredi Rétesbolt</p><p>' + T('span', 'footer.text', d.footer.text) + '</p><p>' + esc(c.address) + '<br>' + esc(c.phone) + '</p>' +
+      '<p><a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.mapq) + '" target="_blank" rel="noopener">Útvonalterv →</a> · <a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Facebook</a></p>' +
+      '<p style="font-size:.85rem">© ' + new Date().getFullYear() + ' · <a href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></p></div>' +
+      '<div><iframe title="Térkép: Füredi Rétesbolt" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
+  } };
+</script>
+<script src="engine/se-config.js?v=my1ev5li"></script>
+<script src="engine/se-core.js?v=my1ev5li"></script>
+</body>
+</html>
