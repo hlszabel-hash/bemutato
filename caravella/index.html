@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Caravella Cafe – Gödöllő</title>
+<meta name="description" content="Házi sütemények, speciality kávé és finom falatok Gödöllőn. Kutyabarát kávézó.">
+<meta name="theme-color" content="#1d2b3a">
+<link rel="icon" href="assets/kepek/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Caravella Cafe","telephone":"+3628746297","email":"caravellacafe@gmail.com","logo":"assets/kepek/logo.jpg",
+ "address":{"@type":"PostalAddress","streetAddress":"Szilhát u. 40.","postalCode":"2100","addressLocality":"Gödöllő","addressCountry":"HU"}}
+</script>
+<style>
+  :root{--acc:var(--t-accent,#3b6ea5);--bg:var(--t-bg,#f4ecdf);--dark:var(--t-dark,#1d2b3a);--ink:#1f2328;--mute:#5d5850;--line:#d9ccb6;--paper:#fbf6ec;
+    --serif:"Young Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.06rem/1.65 var(--sans)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .wrap{width:min(1160px,100% - 40px);margin:0 auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0 0 .45em}
+  h1 em,h2 em{font-style:normal;color:var(--acc);border-bottom:3px dashed currentColor}
+  h2{font-size:clamp(2.1rem,4.4vw,3.2rem)}
+  .k{font:700 .76rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 1rem}
+  .k::before{content:"⚓ ";letter-spacing:0}
+  .lead{color:var(--mute);max-width:56ch}
+  .btn{display:inline-flex;align-items:center;font:700 .95rem/1 var(--sans);padding:1rem 1.4rem;border-radius:4px;text-decoration:none;border:1.5px solid currentColor;color:inherit;background:transparent;cursor:pointer}
+  .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+  section{padding:clamp(4rem,8vw,6.5rem) 0}
+  .top{position:sticky;top:0;z-index:30;background:var(--dark);color:#efe6d6}
+  .top .wrap{display:flex;align-items:center;gap:1.4rem;height:76px}
+  .brand{margin-right:auto;display:flex;align-items:center;gap:.8rem;text-decoration:none}
+  .brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#fff}
+  .brand span{font:400 1.25rem var(--serif);letter-spacing:.04em}
+  .nav{display:flex;gap:1.5rem}
+  .nav a{text-decoration:none;font:600 .92rem var(--sans);opacity:.9}
+  .nav a:hover{color:#f3c98b}
+  .mtoggle{display:none;width:46px;height:46px;border:1.5px solid #efe6d6;border-radius:4px;background:none;color:#efe6d6;cursor:pointer}
+  /* hero: sötét szalon-fotó teljes szélességben, rátűzött "hajónapló"-cédula */
+  .hero{position:relative;padding:0;background:var(--dark);color:#fff}
+  .hero .ph{position:relative;height:min(82vh,700px);overflow:hidden}
+  .hero .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) brightness(.72)}
+  .hero .wrap{position:absolute;inset:0;display:flex;align-items:flex-end;padding-bottom:clamp(2.5rem,6vw,4.5rem)}
+  .hero .txt{max-width:640px}
+  .hero h1{font-size:clamp(2.6rem,5.8vw,4.6rem);text-shadow:0 2px 30px rgba(0,0,0,.4)}
+  .hero h1 em{color:#f3c98b}
+  .hero .t{max-width:48ch;color:#eae2d4;margin:0 0 1.6rem}
+  .hero .k{color:#f3c98b}
+  .btns{display:flex;flex-wrap:wrap;gap:.8rem}
+  .ticket{position:absolute;right:max(20px,calc((100% - 1160px)/2));top:clamp(2rem,6vw,4rem);width:250px;background:var(--paper);color:var(--ink);padding:1.2rem 1.3rem 1.4rem;transform:rotate(3deg);box-shadow:0 18px 40px rgba(0,0,0,.45);font:400 .95rem/1.5 var(--sans)}
+  .ticket::before{content:"";position:absolute;top:-10px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#b33;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25)}
+  .ticket b{display:block;font:400 1.15rem var(--serif);margin-bottom:.4rem;border-bottom:1px dashed var(--line);padding-bottom:.4rem}
+  /* fedélzet: három szoba, egymásba csúszó lapok */
+  .rm .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:2.2rem}
+  .rm .r{background:var(--paper);padding:12px 12px 1.4rem;box-shadow:0 10px 30px -18px rgba(29,43,58,.45)}
+  .rm .r:nth-child(2){transform:translateY(28px)}
+  .rm .r img{width:100%;height:280px;object-fit:cover}
+  .rm .r h3{font-size:1.5rem;margin:1rem .4rem .3rem}
+  .rm .r p{margin:0 .4rem;color:var(--mute)}
+  /* süteménylap: menükártya pontozott vonalakkal */
+  .ck{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ck .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  .menu{list-style:none;margin:0;padding:0}
+  .menu li{display:grid;grid-template-columns:110px 1fr;gap:1.2rem;align-items:center;padding:1rem 0;border-bottom:1px dashed var(--line)}
+  .menu img{width:110px;height:90px;object-fit:cover;border-radius:3px}
+  .menu h3{font-size:1.3rem;margin:0 0 .2rem}
+  .menu p{margin:0;color:var(--mute);font-size:.95rem}
+  /* kutyás asztal-kereső */
+  .dg{background:var(--dark);color:#e6ddcd}
+  .dg h2{color:#fff}
+  .dg h2 em{color:#f3c98b}
+  .dg .lead{color:#b9b0a1}
+  .dg .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .q{margin:1.4rem 0}
+  .q p{font:700 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#f3c98b;margin:0 0 .6rem}
+  .opts{display:flex;flex-wrap:wrap;gap:.5rem}
+  .opts button{font:600 .95rem var(--sans);padding:.65rem 1rem;border-radius:4px;border:1.5px solid #5c6b7b;background:transparent;color:#efe6d6;cursor:pointer}
+  .opts button[aria-pressed="true"]{background:#f3c98b;border-color:#f3c98b;color:var(--dark)}
+  .seat{background:var(--paper);color:var(--ink);padding:1.4rem;position:relative}
+  .seat img{width:100%;height:220px;object-fit:cover;margin-bottom:1rem}
+  .seat h3{font-size:1.6rem;margin:0 0 .3rem}
+  .seat ul{margin:.6rem 0 1.2rem;padding-left:1.2rem;color:var(--mute)}
+  .note{font-size:.85rem;color:#8f877a;margin-top:1rem}
+  /* képek */
+  .gl{display:grid;grid-template-columns:1fr 1.4fr 1fr;grid-auto-rows:240px;gap:12px;margin-top:2rem}
+  .gl figure{margin:0;position:relative;overflow:hidden}
+  .gl figure:nth-child(2){grid-row:span 2}
+  .gl img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .gl figure:hover img{transform:scale(1.04)}
+  .gl figcaption{position:absolute;left:0;bottom:0;right:0;padding:.6rem .8rem;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font:600 .82rem var(--sans)}
+  .ctc .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem)}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem;margin:1.4rem 0}
+  dt{font:700 .88rem var(--sans)}
+  dd{margin:0}
+  form{background:var(--paper);padding:clamp(1.4rem,3vw,2.2rem);border:1px solid var(--line);outline:6px solid var(--paper);box-shadow:0 0 0 7px var(--line)}
+  label{display:block;font:700 .86rem var(--sans);margin:0 0 1rem}
+  form input,form textarea{display:block;width:100%;margin-top:.4rem;padding:.85rem .9rem;border:1px solid var(--line);background:#fff;font:400 1rem var(--sans);border-radius:3px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .hp{position:absolute;left:-9999px}
+  footer{background:var(--dark);color:#b9b0a1;padding:3rem 0 5rem}
+  footer .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem}
+  footer .nm{display:flex;align-items:center;gap:.8rem;font:400 1.6rem var(--serif);color:#fff;margin:0 0 .6rem}
+  footer .nm img{width:60px;height:60px;border-radius:50%;background:#fff}
+  footer iframe{width:100%;height:240px;border:0}
+  .callbar{display:none}
+  @media (max-width:900px){
+    .nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--dark);flex-direction:column;padding:1rem 20px}
+    .top.open .nav{display:flex}
+    .mtoggle{display:block}
+    .hero .ph{height:86vh}
+    .ticket{position:relative;right:auto;top:auto;width:auto;margin:1.4rem 20px 0;transform:rotate(-1.5deg)}
+    .hero{padding-bottom:2rem}
+    .rm .rows,.ck .grid,.dg .grid,.ctc .grid,footer .wrap{grid-template-columns:1fr}
+    .rm .r:nth-child(2){transform:none}
+    .gl{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+    .gl figure:nth-child(2),.gl figure:nth-child(1),.gl figure:nth-child(5){grid-row:auto;grid-column:1/-1}
+    .row2{grid-template-columns:1fr}
+    .callbar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--acc);color:#fff;text-align:center;padding:1rem;font:700 1rem var(--sans);text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Caravella Cafe</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="assets/kepek/logo.jpg" alt=""><span>Caravella Cafe</span></a>
+  <nav class="nav" id="nav" aria-label="Fő menü"></nav>
+  <button class="mtoggle" id="mtoggle" aria-label="Menü" aria-expanded="false">☰</button>
+</div></header>
+<main>
+  <section class="hero" id="top">
+    <div class="ph"><img src="assets/kepek/szalon.jpg" alt="A Caravella Cafe szalonja régi bútorokkal" fetchpriority="high"></div>
+    <div class="wrap"><div class="txt" id="heroTxt"></div></div>
+    <div class="ticket" id="ticket"></div>
+  </section>
+  <section class="rm" id="fedelzet"><div class="wrap">
+    <div id="rTxt"></div>
+    <div class="rows" id="rows"></div>
+  </div></section>
+  <section class="ck" id="sutik"><div class="wrap grid">
+    <div id="cTxt"></div>
+    <ul class="menu" id="menu"></ul>
+  </div></section>
+  <section class="dg" id="kutya"><div class="wrap grid">
+    <div><div id="dTxt"></div>
+      <div class="q"><p>Hányan jöttök?</p><div class="opts" id="qP"></div></div>
+      <div class="q"><p>Mekkora a kutyus?</p><div class="opts" id="qD"></div></div>
+      <p class="note" id="dNote"></p></div>
+    <div class="seat" id="seat" aria-live="polite"></div>
+  </div></section>
+  <section id="kepek"><div class="wrap">
+    <div id="gTxt"></div>
+    <div class="gl" id="gl"></div>
+  </div></section>
+  <section class="ctc" id="kapcsolat"><div class="wrap grid">
+    <div id="ctTxt"></div>
+    <form data-se-form aria-label="Asztalfoglalás a Caravella Cafében">
+      <div class="row2">
+        <label>Név<input name="name" autocomplete="name" required></label>
+        <label>Telefon vagy e-mail<input name="contact" required></label>
+      </div>
+      <label>Mikor, hányan, hozol-e kutyát?<textarea id="fMsg" name="message" rows="6" required placeholder="pl. szombat 15:00, 4 fő + egy közepes kutya"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn p">Elküldöm</button>
+      <p class="se-form-status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#kapcsolat">Hívás</a>
+<script src="content.js?v=my1edm32"></script>
+<script>
+var KQ = { p: 1, d: 1 };
+window.SE_SITE = { id: "caravella-cafe-godollo", name: "Caravella Cafe", accent: "#3b6ea5", demoBadge: true, logo: "assets/kepek/logo.jpg",
+  zoom: ".gl img, .rm img, .menu img",
+  themeFields: [
+    { key: "accent", label: "Tengerkék (kiemelés)", def: "#3b6ea5" },
+    { key: "bg", label: "Háttér", def: "#f4ecdf" },
+    { key: "dark", label: "Éjkék (sötét)", def: "#1d2b3a" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, LI = SE.LI, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
+    var c = d.contact, h = d.hero;
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), top = document.querySelector('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var op = top.classList.toggle('open'); tg.setAttribute('aria-expanded', op); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone;
+
+    $('heroTxt').innerHTML = T('p', 'hero.kicker', h.kicker, 'k') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 't', 0, 'data-ml') +
+      '<div class="btns"><a class="btn p" href="#kapcsolat">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn" href="#sutik">' + T('span', 'hero.btn2', h.btn2) + '</a></div>';
+    $('ticket').innerHTML = '<b>Hajónapló · ma</b>' + T('span', 'hero.ticket', h.ticket);
+
+    var r = d.rooms;
+    $('rTxt').innerHTML = T('p', 'rooms.kicker', r.kicker, 'k') + T('h2', 'rooms.title', r.title, '', 1);
+    $('rows').innerHTML = r.items.map(function (x, i) { var q = 'rooms.items.' + i; return '<article class="r"' + LI('rooms.items', i) + '>' + SE.IMG(q + '.src', x.src, x.h) + T('h3', q + '.h', x.h) + T('p', q + '.p', x.p) + '</article>'; }).join('');
+
+    var k = d.cakes;
+    $('cTxt').innerHTML = T('p', 'cakes.kicker', k.kicker, 'k') + T('h2', 'cakes.title', k.title, '', 1) + T('p', 'cakes.text', k.text, 'lead', 0, 'data-ml') +
+      '<p style="margin-top:1.6rem"><a class="btn p" href="#kapcsolat">Tortát rendelek</a></p>';
+    $('menu').innerHTML = k.items.map(function (x, i) { var q = 'cakes.items.' + i; return '<li' + LI('cakes.items', i) + '>' + SE.IMG(q + '.src', x.src, x.h) + '<div>' + T('h3', q + '.h', x.h) + T('p', q + '.p', x.p) + '</div></li>'; }).join('');
+
+    /* kutyás asztal-kereső */
+    var g = d.dog, ppl = ['2 fő', '3–4 fő', '5–8 fő', 'nagyobb társaság'], dogs = ['nincs kutya', 'kicsi', 'közepes', 'nagy'];
+    $('dTxt').innerHTML = T('p', 'dog.kicker', g.kicker, 'k') + T('h2', 'dog.title', g.title, '', 1) + T('p', 'dog.text', g.text, 'lead', 0, 'data-ml');
+    $('dNote').innerHTML = T('span', 'dog.note', g.note);
+    function seat() {
+      $('qP').innerHTML = ppl.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (KQ.p === i) + '">' + x + '</button>'; }).join('');
+      $('qD').innerHTML = dogs.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (KQ.d === i) + '">' + x + '</button>'; }).join('');
+      var spot = KQ.p >= 2 ? { h: 'A nagy asztal', img: 'assets/kepek/karacsony.jpg' } : KQ.d >= 2 ? { h: 'A kanapé-sarok', img: 'assets/kepek/kanape.jpg' } : { h: 'A szalon', img: 'assets/kepek/fotel.jpg' };
+      var li = [];
+      if (KQ.d > 0) { li.push('friss vizes tál az asztal mellett'); li.push(KQ.d === 3 ? 'helyet hagyunk, hogy kényelmesen elnyúljon' : 'egy kis falat a kutyusnak is'); }
+      if (KQ.p >= 2) li.push('összetolt asztalok, előre megterítve');
+      if (KQ.p === 3) li.push('előre rendelt torta vagy süteménytál, ha kéritek');
+      if (!li.length) li.push('csendes sarok, két fotel, kávé és süti');
+      $('seat').innerHTML = '<img src="' + spot.img + '" alt="' + spot.h + '"><h3>' + spot.h + '</h3><ul>' + li.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><a class="btn p" href="#kapcsolat" id="dGo">Ezt foglalom</a>';
+      $('dGo').onclick = function () { $('fMsg').value = 'Asztalfoglalás: ' + ppl[KQ.p] + ', kutya: ' + dogs[KQ.d] + ' (' + spot.h.toLowerCase() + '). Időpont: '; };
+    }
+    $('qP').onclick = function (e) { var b = e.target.closest('button'); if (b) { KQ.p = +b.dataset.i; seat(); } };
+    $('qD').onclick = function (e) { var b = e.target.closest('button'); if (b) { KQ.d = +b.dataset.i; seat(); } };
+    seat();
+
+    var gl = d.gallery;
+    $('gTxt').innerHTML = T('p', 'gallery.kicker', gl.kicker, 'k') + T('h2', 'gallery.title', gl.title, '', 1);
+    $('gl').setAttribute('data-gallery', 'gallery.items');
+    $('gl').innerHTML = gl.items.map(function (y, i) { var q = 'gallery.items.' + i; return '<figure' + LI('gallery.items', i) + '>' + SE.IMG(q + '.src', y.src, y.t) + T('figcaption', q + '.t', y.t) + '</figure>'; }).join('');
+
+    $('ctTxt').innerHTML = T('p', 'contact.kicker', c.kicker, 'k') + T('h2', 'contact.title', c.title, '', 1) + T('p', 'contact.text', c.text, 'lead', 0, 'data-ml') +
+      '<dl><dt>Cím</dt><dd>' + T('span', 'contact.address', c.address) + '</dd><dt>Telefon</dt><dd><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a></dd>' +
+      '<dt>E-mail</dt><dd><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></dd></dl>';
+    var src = 'https://www.google.com/maps?q=' + encodeURIComponent(c.mapq) + '&output=embed';
+    $('foot').innerHTML = '<div><p class="nm"><img src="assets/kepek/logo.jpg" alt="Caravella Cafe logó">Caravella Cafe</p><p>' + T('span', 'footer.text', d.footer.text) + '</p><p>' + esc(c.address) + '<br>' + esc(c.phone) + '</p>' +
+      '<p><a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.mapq) + '" target="_blank" rel="noopener">Útvonalterv →</a> · <a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Facebook</a></p>' +
+      '<p style="font-size:.85rem">© ' + new Date().getFullYear() + ' · <a href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></p></div>' +
+      '<div><iframe title="Térkép: Caravella Cafe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
+  } };
+</script>
+<script src="engine/se-config.js?v=my1edm32"></script>
+<script src="engine/se-core.js?v=my1edm32"></script>
+</body>
+</html>
