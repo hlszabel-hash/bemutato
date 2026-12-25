@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gyöngy Virágbolt – Vecsés</title>
+<meta name="description" content="Friss virág a hét minden napján Vecsésen – házhozszállítással.">
+<meta name="theme-color" content="#145f57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;700&family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Florist","name":"Gyöngy Virágbolt","telephone":"+36209341968","email":"kohariandi68@gmail.com",
+ "address":{"@type":"PostalAddress","streetAddress":"Ecseri út 400.","postalCode":"2220","addressLocality":"Vecsés","addressCountry":"HU"}}
+</script>
+<style>
+  :root{--acc:var(--t-accent,#145f57);--bg:var(--t-bg,#fcfbf6);--dark:var(--t-dark,#0f2e2b);--ink:#1d2624;--mute:#5f6b68;--line:#e2e4da;--rose:#c4314b;--sun:#f2c230;
+    --serif:"Eczar",Georgia,serif;--sans:"Rethink Sans",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.66 var(--sans)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+  .wrap{width:min(1160px,100% - 40px);margin:0 auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.05;margin:0 0 .45em}
+  h1 em,h2 em{font-style:normal;color:var(--rose)}
+  h2{font-size:clamp(2.1rem,4.4vw,3.3rem)}
+  .k{font:700 .78rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 1rem;display:flex;align-items:center;gap:.6rem}
+  .k::before{content:"";width:26px;height:10px;background:radial-gradient(circle,#fff 0 3px,transparent 3.5px) 0 0/9px 10px repeat-x;border-top:2px solid var(--acc);border-radius:40% 40% 0 0;filter:drop-shadow(0 0 1px var(--acc))}
+  .lead{color:var(--mute);max-width:56ch}
+  .btn{display:inline-flex;align-items:center;font:700 .95rem/1 var(--sans);padding:1rem 1.4rem;border-radius:8px;text-decoration:none;border:2px solid var(--acc);color:var(--acc);background:transparent;cursor:pointer}
+  .btn.p{background:var(--acc);color:#fff}
+  .btn.p:hover{background:var(--rose);border-color:var(--rose)}
+  section{padding:clamp(4rem,8vw,6.5rem) 0}
+  .top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:1.4rem;height:68px}
+  .brand{margin-right:auto;text-decoration:none;font:700 1.45rem var(--serif);color:var(--acc)}
+  .nav{display:flex;gap:1.4rem}
+  .nav a{text-decoration:none;font:500 .95rem var(--sans)}
+  .nav a:hover{color:var(--rose)}
+  .mtoggle{display:none;width:44px;height:44px;border:2px solid var(--acc);border-radius:8px;background:none;cursor:pointer}
+  /* hero: íves "kirakatablak" a bolttal, alatta a hét napjai – a mai nap kiemelve */
+  .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,4.4rem)}
+  .hero .t{color:var(--mute);margin:0 0 1.6rem;max-width:46ch}
+  .btns{display:flex;flex-wrap:wrap;gap:.7rem}
+  .arch{position:relative;justify-self:center;width:min(440px,100%)}
+  .arch .w{aspect-ratio:.8;border-radius:220px 220px 10px 10px;overflow:hidden;border:10px solid #fff;box-shadow:0 30px 60px -32px rgba(15,46,43,.6)}
+  .arch .w img{width:100%;height:100%;object-fit:cover}
+  .arch .sm{position:absolute;left:-14%;bottom:8%;width:42%;aspect-ratio:.8;object-fit:cover;border-radius:120px 120px 8px 8px;border:8px solid #fff;box-shadow:0 20px 40px -24px rgba(0,0,0,.5)}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:clamp(2rem,4vw,3rem)}
+  .week div{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:.7rem .4rem;text-align:center}
+  .week b{display:block;font:700 1.15rem var(--serif)}
+  .week span{font-size:.82rem;color:var(--mute)}
+  .week .today{background:var(--acc);border-color:var(--acc);color:#fff}
+  .week .today span{color:#d7ece8}
+  .week .today::after{content:"ma";display:block;font:700 .66rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin-top:.2rem}
+  /* kiszállítás-tervező */
+  .dl{background:var(--acc);color:#e9f3f1}
+  .dl .k{color:#cfe7e2}.dl .k::before{border-top-color:#fff}
+  .dl .lead{color:#cfe2de}
+  .dl h2 em{color:var(--sun)}
+  .dl .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .q{margin:1.2rem 0}
+  .q p{font:700 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#a9d0c8;margin:0 0 .55rem}
+  .ch{display:flex;flex-wrap:wrap;gap:.45rem}
+  .ch button{font:500 .95rem var(--sans);padding:.6rem 1rem;border-radius:8px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+  .ch button[aria-pressed=true]{background:#fff;color:var(--acc);border-color:#fff}
+  .note{font-size:.86rem;color:#bcd9d3}
+  .tag{position:relative;background:#fffdf5;color:var(--ink);padding:2.2rem 1.8rem 1.8rem;border-radius:6px 6px 6px 40px;transform:rotate(2deg);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);max-width:420px;justify-self:center}
+  .tag::before{content:"";position:absolute;top:16px;left:22px;width:16px;height:16px;border-radius:50%;border:3px solid var(--line);background:var(--bg)}
+  .tag::after{content:"";position:absolute;top:-60px;left:28px;width:2px;height:80px;background:var(--rose);transform:rotate(-14deg)}
+  .tag h3{font-size:1.5rem;margin:.6rem 0 .8rem}
+  .tag dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0 0 1rem}
+  .tag dt{font-weight:700;color:var(--mute);font-size:.9rem}
+  .tag dd{margin:0}
+  .free{display:inline-block;background:var(--sun);color:var(--dark);font:700 .78rem var(--sans);padding:.3rem .6rem;border-radius:4px;margin-bottom:1rem}
+  /* csokrok: három magas kép, középső kiemelve */
+  .bq .row{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:16px;align-items:end;margin-top:2rem}
+  .bq figure{margin:0}
+  .bq img{width:100%;height:340px;object-fit:cover;border-radius:10px}
+  .bq figure:nth-child(2) img{height:440px;border-radius:220px 220px 10px 10px}
+  .bq figcaption{font:500 .95rem var(--sans);margin-top:.5rem;color:var(--mute)}
+  /* esküvő: sötét sáv, vízszintesen görgethető */
+  .wd{background:var(--dark);color:#e2ece9}
+  .wd .k{color:#9fd0c6}.wd .k::before{border-top-color:#9fd0c6}
+  .wd .lead{color:#b7cbc6}
+  .wd h2 em{color:var(--sun)}
+  .wd .rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(380px,80%);gap:14px;overflow-x:auto;padding:1.8rem 0 .8rem;scroll-snap-type:x mandatory}
+  .wd figure{margin:0;scroll-snap-align:start}
+  .wd img{width:100%;height:300px;object-fit:cover;border-radius:10px}
+  .wd figcaption{font-size:.92rem;color:#b7cbc6;margin-top:.5rem}
+  /* kapcsolat */
+  .ctc .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem)}
+  .ctc dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.2rem;margin:1.4rem 0}
+  .ctc dt{font-weight:700}
+  .ctc dd{margin:0}
+  form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.6rem;display:grid;gap:1rem}
+  label{display:grid;gap:.35rem;font-weight:500;font-size:.92rem}
+  input,textarea{font:inherit;padding:.8rem .9rem;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+  input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .hp{position:absolute;left:-9999px}
+  footer{background:var(--dark);color:#b7cbc6;padding:3rem 0 5rem;border-top:6px solid var(--acc)}
+  footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  footer .nm{font:700 1.6rem var(--serif);color:#fff;margin:0 0 .4rem}
+  footer iframe{width:100%;height:240px;border:0;border-radius:10px}
+  .callbar{display:none}
+  @media (max-width:860px){
+    .nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem 20px;border-bottom:1px solid var(--line)}
+    .top.open .nav{display:flex}
+    .mtoggle{display:block}
+    .hero .grid,.dl .grid,.ctc .grid,footer .wrap{grid-template-columns:1fr}
+    .arch{width:min(320px,80%)}
+    .arch .sm{left:-10%}
+    .week{gap:3px}.week div{padding:.5rem .1rem}.week b{font-size:.95rem}.week span{font-size:.66rem}
+    .bq .row{grid-template-columns:1fr 1fr}
+    .bq figure:nth-child(2){grid-column:span 2;order:-1}
+    .bq img{height:220px}.bq figure:nth-child(2) img{height:320px}
+    .row2{grid-template-columns:1fr}
+    .callbar{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;text-align:center;background:var(--acc);color:#fff;font-weight:700;padding:.9rem;border-radius:8px;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div id="tlw-demo-bar" role="note" style="position:relative;z-index:2147481000;background:#111418;color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif">Bemutat&oacute; oldal &ndash; ez nem a(z) <b>Gy&#246;ngy Vir&#225;gbolt</b> hivatalos weboldala. K&eacute;sz&iacute;tette: <a href="https://tisztalapweb.hu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">tisztalapweb.hu</a></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">Gyöngy Virágbolt</a>
+  <nav class="nav" id="nav" aria-label="Fő menü"></nav>
+  <button class="mtoggle" id="mtoggle" aria-label="Menü" aria-expanded="false">☰</button>
+</div></header>
+<main>
+  <section class="hero" id="top"><div class="wrap">
+    <div class="grid">
+      <div id="heroTxt"></div>
+      <div class="arch"><div class="w"><img src="assets/kepek/bolt-tavol.jpg" alt="A Gyöngy Virágbolt a Fő út és az Ecseri út sarkán" fetchpriority="high"></div><img class="sm" src="assets/kepek/gyongyvirag.jpg" alt="Gyöngyvirág-csokor"></div>
+    </div>
+    <div class="week" id="week" aria-label="Nyitvatartás"></div>
+  </div></section>
+  <section class="dl" id="kiszallitas"><div class="wrap grid">
+    <div><div id="dTxt"></div>
+      <div class="q"><p>1. Milyen alkalomra?</p><div class="ch" id="occ"></div></div>
+      <div class="q"><p>2. Hova vigyük?</p><div class="ch" id="where"></div></div>
+      <div class="q"><p>3. Mikorra?</p><div class="ch" id="when"></div></div>
+      <p class="note" id="dNote"></p></div>
+    <div class="tag" id="tag" aria-live="polite"></div>
+  </div></section>
+  <section class="bq" id="csokrok"><div class="wrap">
+    <div id="bTxt"></div>
+    <div class="row" id="bRow"></div>
+  </div></section>
+  <section class="wd" id="eskuvo"><div class="wrap">
+    <div id="wTxt"></div>
+    <div class="rail" id="rail"></div>
+  </div></section>
+  <section class="ctc" id="kapcsolat"><div class="wrap grid">
+    <div id="ctTxt"></div>
+    <form data-se-form aria-label="Rendelés a Gyöngy Virágbolttól">
+      <div class="row2">
+        <label>Név<input name="name" autocomplete="name" required></label>
+        <label>Telefon vagy e-mail<input name="contact" required></label>
+      </div>
+      <label>Mit, hova, mikorra?<textarea id="fMsg" name="message" rows="6" required placeholder="pl. születésnapi csokor holnap délelőttre, Vecsés, Fő utca"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn p">Elküldöm</button>
+      <p class="se-form-status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="callbar" id="callbar" href="#kapcsolat">Hívás</a>
+<script src="content.js?v=my35ad5t"></script>
+<script>
+var KD = { o: 0, w: 0, t: 1 };
+var OCC = [['Születésnap', 'színes, vidám csokor'], ['Névnap', 'kisebb, kézbe adható csokor'], ['Évforduló, szerelem', 'vörös rózsa, szív-tűzővel'], ['Köszönet', 'szezonális virágokból'], ['Részvét', 'fehér, visszafogott csokor vagy koszorú']];
+var WHERE = ['Vecsésen belül', 'Vecsés környékére', 'Elviszem a boltból'];
+var WHEN = ['Ma', 'Holnap', 'Későbbi napra'];
+window.SE_SITE = { id: "gyongy-viragbolt-vecses", name: "Gyöngy Virágbolt", accent: "#145f57", demoBadge: true,
+  zoom: ".bq img, .wd img",
+  themeFields: [
+    { key: "accent", label: "Levélzöld (kiemelés)", def: "#145f57" },
+    { key: "bg", label: "Háttér", def: "#fcfbf6" },
+    { key: "dark", label: "Sötét", def: "#0f2e2b" }
+  ], defaults: window.SE_DEFAULTS,
+  render: function (d, SE) {
+    var T = SE.T, LI = SE.LI, esc = SE.esc, $ = function (q) { return document.getElementById(q); };
+    document.title = d.meta.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = d.meta.description;
+    var c = d.contact, h = d.hero;
+    $('nav').innerHTML = (d.menu || []).map(function (m, i) { return '<a href="' + esc(m.href) + '"' + LI('menu', i) + ' data-p="menu.' + i + '.label">' + esc(m.label) + '</a>'; }).join('');
+    var tg = $('mtoggle'), top = document.querySelector('.top');
+    if (!tg._b) { tg._b = 1;
+      tg.onclick = function () { var op = top.classList.toggle('open'); tg.setAttribute('aria-expanded', op); };
+      $('nav').addEventListener('click', function (e) { if (e.target.closest('a') && !SE.edit) { top.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+    }
+    $('callbar').href = SE.tel(c.phone); $('callbar').textContent = 'Hívás: ' + c.phone;
+
+    $('heroTxt').innerHTML = T('p', 'hero.kicker', h.kicker, 'k') + T('h1', 'hero.title', h.title, '', 1) + T('p', 'hero.text', h.text, 't', 0, 'data-ml') +
+      '<div class="btns"><a class="btn p" href="#kiszallitas">' + T('span', 'hero.btn', h.btn) + '</a><a class="btn" href="#eskuvo">' + T('span', 'hero.btn2', h.btn2) + '</a></div>';
+    /* a hét napjai – a mai nap kiemelve */
+    var today = (new Date().getDay() + 6) % 7;
+    $('week').setAttribute('data-p', 'hero.hours');
+    $('week').innerHTML = h.hours.split('·').map(function (x, i) { var p = x.trim().split(' '); return '<div' + (i === today ? ' class="today"' : '') + '><b>' + esc(p[0]) + '</b><span>' + esc(p.slice(1).join(' ')) + '</span></div>'; }).join('');
+
+    /* kiszállítás-tervező → kártya a csokorba */
+    var dv = d.deliver;
+    $('dTxt').innerHTML = T('p', 'deliver.kicker', dv.kicker, 'k') + T('h2', 'deliver.title', dv.title, '', 1) + T('p', 'deliver.text', dv.text, 'lead', 0, 'data-ml');
+    $('dNote').innerHTML = T('span', 'deliver.note', dv.note);
+    function plan() {
+      $('occ').innerHTML = OCC.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (KD.o === i) + '">' + esc(x[0]) + '</button>'; }).join('');
+      $('where').innerHTML = WHERE.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (KD.w === i) + '">' + esc(x) + '</button>'; }).join('');
+      $('when').innerHTML = WHEN.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (KD.t === i) + '">' + esc(x) + '</button>'; }).join('');
+      var o = OCC[KD.o], ship = KD.w === 0 ? 'ingyenes' : KD.w === 1 ? 'egyeztetéssel' : 'nincs (bolti átvétel)';
+      $('tag').innerHTML = '<h3>' + esc(o[0]) + '</h3>' + (KD.w === 0 ? '<span class="free">Vecsésen ingyen visszük</span>' : '') +
+        '<dl><dt>Javaslat</dt><dd>' + esc(o[1]) + '</dd><dt>Hova</dt><dd>' + esc(WHERE[KD.w]) + '</dd><dt>Mikorra</dt><dd>' + esc(WHEN[KD.t]) + '</dd><dt>Kiszállítás</dt><dd>' + ship + '</dd></dl>' +
+        '<a class="btn p" href="#kapcsolat" id="dGo">Ezt kérem</a>';
+      $('dGo').onclick = function () { $('fMsg').value = o[0] + ' – ' + o[1] + '. ' + WHERE[KD.w] + ', ' + WHEN[KD.t].toLowerCase() + '. Cím és időpont: '; };
+    }
+    $('occ').onclick = function (e) { var b = e.target.closest('button'); if (b) { KD.o = +b.dataset.i; plan(); } };
+    $('where').onclick = function (e) { var b = e.target.closest('button'); if (b) { KD.w = +b.dataset.i; plan(); } };
+    $('when').onclick = function (e) { var b = e.target.closest('button'); if (b) { KD.t = +b.dataset.i; plan(); } };
+    plan();
+
+    var bq = d.bouquets;
+    $('bTxt').innerHTML = T('p', 'bouquets.kicker', bq.kicker, 'k') + T('h2', 'bouquets.title', bq.title, '', 1);
+    $('bRow').setAttribute('data-gallery', 'bouquets.items');
+    var ord = [0, 1, 2];
+    $('bRow').innerHTML = ord.map(function (i) { var y = bq.items[i], q = 'bouquets.items.' + i; return '<figure' + LI('bouquets.items', i) + '>' + SE.IMG(q + '.src', y.src, y.t) + T('figcaption', q + '.t', y.t) + '</figure>'; }).join('');
+
+    var w = d.wedding;
+    $('wTxt').innerHTML = T('p', 'wedding.kicker', w.kicker, 'k') + T('h2', 'wedding.title', w.title, '', 1) + T('p', 'wedding.text', w.text, 'lead', 0, 'data-ml');
+    $('rail').setAttribute('data-gallery', 'wedding.items');
+    $('rail').innerHTML = w.items.map(function (y, i) { var q = 'wedding.items.' + i; return '<figure' + LI('wedding.items', i) + '>' + SE.IMG(q + '.src', y.src, y.t) + T('figcaption', q + '.t', y.t) + '</figure>'; }).join('');
+
+    $('ctTxt').innerHTML = T('p', 'contact.kicker', c.kicker, 'k') + T('h2', 'contact.title', c.title, '', 1) + T('p', 'contact.text', c.text, 'lead', 0, 'data-ml') +
+      '<dl><dt>Cím</dt><dd>' + T('span', 'contact.address', c.address) + '</dd><dt>Telefon</dt><dd><a href="' + SE.tel(c.phone) + '">' + T('span', 'contact.phone', c.phone) + '</a></dd>' +
+      '<dt>E-mail</dt><dd><a href="mailto:' + esc(c.email) + '">' + T('span', 'contact.email', c.email) + '</a></dd></dl>';
+    var src = 'https://www.google.com/maps?q=' + encodeURIComponent(c.mapq) + '&output=embed';
+    $('foot').innerHTML = '<div><p class="nm">Gyöngy Virágbolt</p><p>' + T('span', 'footer.text', d.footer.text) + '</p><p>' + esc(c.address) + '<br>' + esc(c.phone) + '</p>' +
+      '<p><a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.mapq) + '" target="_blank" rel="noopener">Útvonalterv →</a> · <a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Facebook</a></p>' +
+      '<p style="font-size:.85rem">© ' + new Date().getFullYear() + ' · <a href="' + SE.dir('admin/') + '" rel="nofollow">Belépés</a></p></div>' +
+      '<div><iframe title="Térkép: Gyöngy Virágbolt" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + src + '"></iframe></div>';
+  } };
+</script>
+<script src="engine/se-config.js?v=my35ad5t"></script>
+<script src="engine/se-core.js?v=my35ad5t"></script>
+</body>
+</html>
